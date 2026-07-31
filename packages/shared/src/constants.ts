@@ -33,6 +33,12 @@ export const EVENT_NAMES = {
   COMPLAINT_RESOLVED: "ComplaintResolved",
   PSF_COMPLETED: "PsfCompleted",
   NPS_SUBMITTED: "NpsSubmitted",
+  SERVICE_APPOINTMENT_CREATED: "ServiceAppointmentCreated",
+  JOB_CARD_OPENED: "JobCardOpened",
+  JOB_CARD_CLOSED: "JobCardClosed",
+  WARRANTY_CLAIM_SUBMITTED: "WarrantyClaimSubmitted",
+  WORKSHOP_INVOICE_GENERATED: "WorkshopInvoiceGenerated",
+  SERVICE_COMPLETED: "ServiceCompleted",
 } as const;
 
 export type EventName = (typeof EVENT_NAMES)[keyof typeof EVENT_NAMES];

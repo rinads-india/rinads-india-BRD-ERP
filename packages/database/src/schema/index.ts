@@ -9,3 +9,4 @@ export * from './rto/index.js';
 export * from './billing/index.js';
 export * from './delivery/index.js';
 export * from './customercare/index.js';
+export * from './workshop/index.js';

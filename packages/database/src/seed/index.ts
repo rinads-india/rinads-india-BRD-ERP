@@ -1,6 +1,7 @@
 import { v5 as uuidv5 } from 'uuid';
 
 import { closeDatabase, db } from '../client.js';
+import { seedWorkshopData } from './workshop.js';
 import {
   bookingAmounts,
   bookings,
@@ -755,7 +756,8 @@ async function insertSeedData() {
 
 insertSeedData()
   .then(async () => {
-    console.info('Seeded BRD Group tenant hierarchy and Wave 1 sales spine sample data.');
+    await seedWorkshopData();
+    console.info('Seeded BRD Group tenant hierarchy, Wave 1 sales spine, and Wave 2 workshop sample data.');
     await closeDatabase();
   })
   .catch(async (error) => {

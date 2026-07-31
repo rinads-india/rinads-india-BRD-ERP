@@ -31,6 +31,27 @@ export const WAVE_1_EVENT_REGISTRY = {
   ComplaintResolved: { eventName: EVENT_NAMES.COMPLAINT_RESOLVED, aggregateType: "Complaint", schemaVersion: 1, topic: "care.complaints" },
   PsfCompleted: { eventName: EVENT_NAMES.PSF_COMPLETED, aggregateType: "PostSalesFollowup", schemaVersion: 1, topic: "care.psf" },
   NpsSubmitted: { eventName: EVENT_NAMES.NPS_SUBMITTED, aggregateType: "NpsSurvey", schemaVersion: 1, topic: "care.nps" },
+  ServiceAppointmentCreated: {
+    eventName: EVENT_NAMES.SERVICE_APPOINTMENT_CREATED,
+    aggregateType: "ServiceAppointment",
+    schemaVersion: 1,
+    topic: "workshop.appointments",
+  },
+  JobCardOpened: { eventName: EVENT_NAMES.JOB_CARD_OPENED, aggregateType: "JobCard", schemaVersion: 1, topic: "workshop.job_cards" },
+  JobCardClosed: { eventName: EVENT_NAMES.JOB_CARD_CLOSED, aggregateType: "JobCard", schemaVersion: 1, topic: "workshop.job_cards" },
+  WarrantyClaimSubmitted: {
+    eventName: EVENT_NAMES.WARRANTY_CLAIM_SUBMITTED,
+    aggregateType: "WarrantyClaim",
+    schemaVersion: 1,
+    topic: "workshop.warranty",
+  },
+  WorkshopInvoiceGenerated: {
+    eventName: EVENT_NAMES.WORKSHOP_INVOICE_GENERATED,
+    aggregateType: "WorkshopInvoice",
+    schemaVersion: 1,
+    topic: "workshop.billing",
+  },
+  ServiceCompleted: { eventName: EVENT_NAMES.SERVICE_COMPLETED, aggregateType: "JobCard", schemaVersion: 1, topic: "workshop.service_completion" },
 } as const satisfies Record<EventName, EventRegistryEntry>;
 
 export const getEventRegistryEntry = (eventName: EventName): EventRegistryEntry => WAVE_1_EVENT_REGISTRY[eventName];
