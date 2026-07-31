@@ -74,14 +74,14 @@ function nextStage(currentStage: BookingPipelineStageCode, action: BookingPipeli
       throw new Error("Booking pipeline is already at the final stage");
     }
 
-    return bookingPipelineStageOrder[index + 1];
+    return bookingPipelineStageOrder[index + 1]!;
   }
 
   if (index === 0) {
     throw new Error("Booking pipeline is already at the first stage");
   }
 
-  return bookingPipelineStageOrder[index - 1];
+  return bookingPipelineStageOrder[index - 1]!;
 }
 
 function updateStages(stages: readonly BookingPipelineStage[], targetStage: BookingPipelineStageCode): BookingPipelineStage[] {
@@ -104,15 +104,34 @@ function updateGhlStages(
 
   return stages.map((stage, index) => {
     const status = ghlStageStatusFor(index, currentIndex);
-
-    return {
+    const updatedStage: BookingPipelineGhlStage = {
       ...stage,
       status,
       owner: stage.code === targetStage && actor.name ? actor.name : stage.owner,
-      startedAt: status === "current" ? stage.startedAt ?? now : stage.startedAt,
-      completedAt: status === "complete" ? stage.completedAt ?? now : undefined,
-      blockers: stage.code === targetStage && action === "block" ? ["Stage blocked for management review"] : stage.blockers,
     };
+
+    if (status === "current") {
+      return {
+        ...updatedStage,
+        startedAt: stage.startedAt ?? now,
+      };
+    }
+
+    if (status === "complete") {
+      return {
+        ...updatedStage,
+        completedAt: stage.completedAt ?? now,
+      };
+    }
+
+    if (stage.code === targetStage && action === "block") {
+      return {
+        ...updatedStage,
+        blockers: ["Stage blocked for management review"],
+      };
+    }
+
+    return updatedStage;
   });
 }
 

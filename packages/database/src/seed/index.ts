@@ -1,6 +1,6 @@
 import { v5 as uuidv5 } from 'uuid';
 
-import { closeDatabase, db } from '../client.js';
+import { closeDatabase, db, isDatabaseConfigured } from '../client.js';
 import { seedAssetsData } from './assets.js';
 import { seedHrData } from './hr.js';
 import { seedMarketingData } from './marketing.js';
@@ -78,6 +78,12 @@ const sampleBookingId = id('booking:thrissur-grand-vitara');
 const sampleBookingAmountId = id('booking-amount:thrissur-grand-vitara');
 
 async function insertSeedData() {
+  if (!isDatabaseConfigured()) {
+    throw new Error('DATABASE_URL is required to seed BRD Group data');
+  }
+
+  console.info('Starting BRD Group seed data load with DATABASE_URL configured.');
+
   await db
     .insert(tenants)
     .values({

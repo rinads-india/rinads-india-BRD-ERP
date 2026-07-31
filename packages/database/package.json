@@ -3,16 +3,24 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
     },
     "./schema": {
-      "types": "./dist/schema/index.d.ts",
-      "default": "./dist/schema/index.js"
+      "types": "./src/schema/index.ts",
+      "default": "./src/schema/index.ts"
+    },
+    "./adapters": {
+      "types": "./src/adapters/index.ts",
+      "default": "./src/adapters/index.ts"
+    },
+    "./outbox": {
+      "types": "./src/outbox/outbox-publisher.ts",
+      "default": "./src/outbox/outbox-publisher.ts"
     }
   },
   "scripts": {
@@ -22,10 +30,16 @@
     "migrate": "drizzle-kit migrate",
     "migrate:run": "tsx src/migrate.ts",
     "seed": "tsx src/seed/index.ts",
+    "rls:apply": "tsx src/scripts/apply-rls.ts",
+    "db:ready": "tsx src/scripts/healthcheck.ts",
     "studio": "drizzle-kit studio",
     "clean": "rm -rf dist drizzle"
   },
   "dependencies": {
+    "@brd-one/domain-crm": "workspace:*",
+    "@brd-one/domain-sales": "workspace:*",
+    "@brd-one/events": "workspace:*",
+    "@brd-one/shared": "workspace:*",
     "dotenv": "latest",
     "drizzle-kit": "latest",
     "drizzle-orm": "latest",
