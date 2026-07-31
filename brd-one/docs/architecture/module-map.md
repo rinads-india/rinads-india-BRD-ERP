@@ -1,0 +1,67 @@
+# BRD ONE Module Map
+
+BRD ONE Wave 1 is a modular monolith: domain packages own business behavior,
+`packages/database` owns persistence schema, and `apps/web` hosts the web/API
+surface. Cross-domain automation flows through events, workflow, and the outbox.
+
+## Wave 1 production modules
+
+| Module | Package / path | Primary responsibility |
+| --- | --- | --- |
+| Web portal and API | `apps/web` | Next.js application, JWT-guarded v1 API routes, demo composition root, role-specific experiences. |
+| API contracts | `packages/api-contracts` | OpenAPI contract source and generated API artifacts. |
+| Database | `packages/database` | Drizzle schema, generated SQL migrations, seed data, RLS SQL, database scripts. |
+| Shared kernel | `packages/shared` | IDs, tenant context, money, phone, pagination, shared constants. |
+| Auth | `packages/auth` | Password policy, sessions, JWT, MFA, RBAC/ABAC helpers, SSO-ready primitives. |
+| Events | `packages/events` | Event bus contracts, registry, handlers, outbox primitives. |
+| Workflow | `packages/workflow` | Workflow definitions, task orchestration, approval lifecycle scaffolding. |
+| UI kit | `packages/ui` | Shared BRD ONE components and design tokens for product surfaces. |
+| Platform domain | `packages/domain-platform` | Tenants, organizations, identity, RBAC/ABAC, audit, notifications, documents, integrations, security, reporting. |
+| CRM domain | `packages/domain-crm` | Lead sources, leads, enquiries, customers, followups, communications, customer 360, attribution. |
+| Sales domain | `packages/domain-sales` | Quotations, test drives, exchange, bookings, targets, accessories sales, incentives, contests. |
+| Stock domain | `packages/domain-stock` | Vehicle catalog, inventory, allocation, transit, accessory stock. |
+| Finance domain | `packages/domain-finance` | Loan lifecycle, lenders, payment operations, reconciliation hooks. |
+| Insurance domain | `packages/domain-insurance` | Insurers, policy issuance, renewals, claims-ready policy records. |
+| RTO domain | `packages/domain-rto` | Registration cases, documents, fees, status tracking. |
+| Billing domain | `packages/domain-billing` | Invoices, invoice lines, accounts extensions, tax-ready billing records. |
+| Delivery domain | `packages/domain-delivery` | Delivery planning, checklist, handover, post-delivery readiness. |
+| Customer Care domain | `packages/domain-customercare` | PSF, NPS/CSI, complaints, escalations, resolutions. |
+| Configuration | `packages/config` | Environment and application configuration helpers. |
+| Infrastructure | `infra` | Docker, Kubernetes, CI/CD, and local platform scaffolding. |
+| Architecture decisions | `docs/adr` | ADRs for modular monolith, tenancy, events, RBAC/ABAC, Drizzle, and sales spine. |
+
+## Wave 1 database module coverage
+
+- Platform foundation: tenant hierarchy, organization tree, identity, RBAC,
+  ABAC, audit, activity, workflow, events, scheduler, search, localization,
+  feature flags, config, documents, storage, notifications, API gateway,
+  integrations, security, reports, dashboards, saved filters, exports.
+- Customer acquisition: source catalog, marketing attribution, leads,
+  duplicates, assignment, scoring, enquiries, communications, customer master,
+  customer 360 snapshots.
+- Sales spine: quotations, test drives, exchange, bookings, collections,
+  approvals, cancellations, retail commitments, targets, accessories,
+  incentives, contests.
+- Fulfillment and back office: stock catalog/inventory/allocation/transit,
+  finance/lenders/loans/payments, insurance, RTO, billing/invoicing, delivery,
+  customer care.
+
+## Future wave modules
+
+| Wave | Candidate modules |
+| --- | --- |
+| Wave 2 | Workshop service, repair orders, job cards, warranty, parts counter, service appointments, service billing. |
+| Wave 3 | OEM integrations, DMS adapters, telephony/WhatsApp providers, payment gateways, marketplace lead ingestion. |
+| Wave 4 | Advanced analytics, forecasting, incentive simulation, AI lead scoring, anomaly detection, executive BI. |
+| Wave 5 | Customer portal/mobile app, loyalty, referral programs, owner community, campaign automation. |
+| Wave 6 | Multi-country localization, group consolidation, franchise benchmarking, external partner APIs. |
+
+## Integration seams
+
+- API routes resolve dependencies through `apps/web/src/server/composition-root.ts`.
+- Domain services depend on ports and can run against in-memory adapters for demo
+  runtime or Drizzle adapters for production persistence.
+- Tenant isolation is enforced through PostgreSQL RLS scripts in
+  `packages/database/sql/rls`.
+- OpenAPI remains the external contract entry point in
+  `packages/api-contracts/openapi/v1/openapi.yaml`.

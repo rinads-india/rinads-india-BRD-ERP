@@ -12,6 +12,7 @@ export * from "./localization.js";
 export * from "./notifications.js";
 export * from "./organizations.js";
 export * from "./rbac.js";
+export * from "./reports.js";
 export * from "./scheduler.js";
 export * from "./search.js";
 export * from "./security.js";

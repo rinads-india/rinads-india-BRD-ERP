@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "ES2017",
+    "target": "ES2022",
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": false,
     "skipLibCheck": true,
@@ -19,7 +19,12 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@brd-one/domain-crm": ["../../packages/domain-crm/src/index.ts"],
+      "@brd-one/domain-customercare": ["../../packages/domain-customercare/src/index.ts"],
+      "@brd-one/domain-sales": ["../../packages/domain-sales/src/index.ts"],
+      "@brd-one/shared": ["../../packages/shared/src/index.ts"],
+      "@brd-one/ui": ["../../packages/ui/src/index.ts"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

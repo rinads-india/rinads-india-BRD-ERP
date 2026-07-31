@@ -12,6 +12,11 @@
     "clean": "rm -rf .next"
   },
   "dependencies": {
+    "@brd-one/domain-crm": "workspace:*",
+    "@brd-one/domain-customercare": "workspace:*",
+    "@brd-one/domain-sales": "workspace:*",
+    "@brd-one/shared": "workspace:*",
+    "@brd-one/ui": "workspace:*",
     "@hookform/resolvers": "latest",
     "@supabase/supabase-js": "latest",
     "@tanstack/react-query": "latest",

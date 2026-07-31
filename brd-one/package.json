@@ -9,6 +9,7 @@
     "pnpm": ">=10.0.0"
   },
   "scripts": {
+    "bootstrap": "bash scripts/bootstrap.sh",
     "dev": "turbo run dev --filter=@brd-one/web",
     "build": "turbo run build",
     "lint": "turbo run lint",
@@ -21,6 +22,7 @@
     "db:migrate": "pnpm --filter @brd-one/database migrate",
     "db:seed": "pnpm --filter @brd-one/database seed",
     "db:studio": "pnpm --filter @brd-one/database studio",
+    "db:count-tables": "node scripts/count-tables.mjs",
     "openapi:generate": "pnpm --filter @brd-one/api-contracts generate",
     "format": "prettier --write \"**/*.{ts,tsx,md,json,yml,yaml}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,md,json,yml,yaml}\"",
