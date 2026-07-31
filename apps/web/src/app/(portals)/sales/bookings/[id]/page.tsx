@@ -7,10 +7,18 @@ import { bookingStageHref } from '@/components/pipeline/stage-routes';
 import { WorkflowStepper } from '@/components/pipeline/workflow-stepper';
 import { Card, SectionHeader } from '@/components/ui/card';
 import { formatINR } from '@/lib/formatters';
-import { pipelineBooking } from '@/lib/fixtures/booking-pipeline';
+import { getPipelineBooking } from '@/server/booking-pipeline';
+import { notFound } from 'next/navigation';
 import { bookingSummary } from './stage-data';
 
-export default function BookingDetailPage() {
+export default async function BookingDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const pipelineBooking = await getPipelineBooking(id);
+
+  if (!pipelineBooking) {
+    notFound();
+  }
+
   return (
     <div className="space-y-8">
       <SectionHeader
@@ -25,7 +33,7 @@ export default function BookingDetailPage() {
           currentCode={pipelineBooking.currentStage}
           bookingId={pipelineBooking.id}
         />
-        <SummaryStrip summary={bookingSummary} />
+        <SummaryStrip summary={bookingSummary(pipelineBooking)} />
       </Card>
 
       <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">

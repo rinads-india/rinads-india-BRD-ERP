@@ -1,12 +1,14 @@
-export type PipelineStageCode =
-  | 'booking_verification'
-  | 'clearance_allocation'
-  | 'invoicing_accounts'
-  | 'insurance_rto'
-  | 'fitment_pdi'
-  | 'delivery'
-  | 'closed_won';
-export type PipelineStatus = 'complete' | 'in_progress' | 'pending' | 'approved';
+import type {
+  BookingPipelineBooking,
+  BookingPipelineDetail,
+  BookingPipelineListItem,
+  BookingPipelineStage,
+  BookingPipelineStageCode,
+  BookingPipelineStatus,
+} from '@brd-one/domain-sales';
+
+export type PipelineStageCode = BookingPipelineStageCode;
+export type PipelineStatus = BookingPipelineStatus;
 export type BookingPipelineStageStatus = 'complete' | 'current' | 'pending';
 export type BookingPipelineClearanceStatus = 'completed' | 'in_progress' | 'pending';
 
@@ -68,33 +70,8 @@ const BOOKING_PIPELINE_STAGES = [
   routeSegment: string;
 }[];
 
-export type PipelineStage = {
-  code: PipelineStageCode;
-  label: string;
-  status: PipelineStatus;
-  owner: string;
-  eta: string;
-  summary: string;
-};
-
-export type BookingListItem = {
-  id: string;
-  customer: string;
-  phone: string;
-  vehicle: string;
-  branch: string;
-  amount: number;
-  bookingDate: string;
-  expectedDelivery: string;
-  executive: string;
-  currentStage: PipelineStageCode;
-  stageLabel: string;
-  status: PipelineStatus;
-  tatDays: number;
-  sla: string;
-  ageHours: number;
-  slaRisk: string;
-};
+export type PipelineStage = BookingPipelineStage;
+export type BookingListItem = BookingPipelineListItem;
 
 export const pipelineStages: PipelineStage[] = [
   {
@@ -473,7 +450,7 @@ export const bookingPipelineDetail = {
       event: 'Finance DO moved to in progress; ICICI sanction validated.',
     },
   ],
-};
+} satisfies BookingPipelineDetail;
 
 export const pipelineBooking = {
   id: bookingPipelineDetail.bookingId,
@@ -622,7 +599,7 @@ export const pipelineBooking = {
     firstServiceDue: '2025-09-07',
     insuranceRenewal: '2026-08-06',
   },
-};
+} satisfies BookingPipelineBooking;
 
 export const bookingsList = [
   {

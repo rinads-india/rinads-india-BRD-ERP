@@ -1,14 +1,22 @@
 import { FileCheck2, ReceiptText } from 'lucide-react';
+import { notFound } from 'next/navigation';
 import { ActivityTimeline } from '@/components/pipeline/activity-timeline';
 import { StatusBadge } from '@/components/pipeline/status-badge';
 import { StageShell } from '@/components/pipeline/stage-shell';
 import { Card } from '@/components/ui/card';
 import { formatINR } from '@/lib/formatters';
-import { pipelineBooking } from '@/lib/fixtures/booking-pipeline';
+import { getPipelineBooking } from '@/server/booking-pipeline';
 import { bookingSummary, stageNavigation } from '../stage-data';
 
-export default function InvoicingStagePage() {
-  const navigation = stageNavigation(3);
+export default async function InvoicingStagePage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const pipelineBooking = await getPipelineBooking(id);
+
+  if (!pipelineBooking) {
+    notFound();
+  }
+
+  const navigation = stageNavigation(pipelineBooking, 3);
   const invoiceTotal = pipelineBooking.invoiceLines.reduce((sum, line) => sum + line.amount, 0);
 
   return (
@@ -17,7 +25,8 @@ export default function InvoicingStagePage() {
       stageNumber={3}
       description="Validate invoice lines, GST totals, payment receipts, account ledger, and documents before registration work begins."
       bookingId={pipelineBooking.id}
-      summary={bookingSummary}
+      stages={pipelineBooking.stages}
+      summary={bookingSummary(pipelineBooking)}
       previousHref={navigation.previousHref}
       nextHref={navigation.nextHref}
     >

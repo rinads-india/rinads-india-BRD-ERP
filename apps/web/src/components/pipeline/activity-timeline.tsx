@@ -6,7 +6,7 @@ export type ActivityTimelineItem = {
   actor: string;
 };
 
-export function ActivityTimeline({ items }: { items: ActivityTimelineItem[] }) {
+export function ActivityTimeline({ items }: { items: readonly ActivityTimelineItem[] }) {
   return (
     <div className="space-y-4">
       {items.map((item, index) => (

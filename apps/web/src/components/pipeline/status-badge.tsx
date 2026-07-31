@@ -1,14 +1,14 @@
+import type { BookingPipelineStatus } from '@brd-one/domain-sales';
 import { cn } from '@/lib/utils';
-import type { PipelineStatus } from '@/lib/fixtures/booking-pipeline';
 
-const labels: Record<PipelineStatus, string> = {
+const labels: Record<BookingPipelineStatus, string> = {
   complete: 'Complete',
   in_progress: 'In progress',
   pending: 'Pending',
   approved: 'Approved',
 };
 
-const styles: Record<PipelineStatus, string> = {
+const styles: Record<BookingPipelineStatus, string> = {
   complete: 'border-[#B87333]/25 bg-[#B87333]/12 text-[#B87333]',
   in_progress: 'border-[#0B3D3A]/25 bg-[#0B3D3A]/10 text-[#0B3D3A] dark:text-[#F4EBDD]',
   pending: 'border-border bg-secondary/70 text-muted-foreground',
@@ -20,7 +20,7 @@ export function StatusBadge({
   label,
   className,
 }: {
-  status: PipelineStatus;
+  status: BookingPipelineStatus;
   label?: string;
   className?: string;
 }) {

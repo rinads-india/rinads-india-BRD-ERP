@@ -6,13 +6,11 @@ import { DataTableShell } from '@/components/ui/data-table-shell';
 import { KpiCard } from '@/components/ui/kpi-card';
 import { SectionHeader } from '@/components/ui/card';
 import { formatINR } from '@/lib/formatters';
-import { bookingsList, pipelineStages } from '@/lib/fixtures/booking-pipeline';
+import { listPipelineBookings } from '@/server/booking-pipeline';
 
-function stageLabel(code: (typeof bookingsList)[number]['currentStage']) {
-  return pipelineStages.find((stage) => stage.code === code)?.label ?? code;
-}
+export default async function BookingsPage() {
+  const bookingsList = await listPipelineBookings();
 
-export default function BookingsPage() {
   const delivered = bookingsList.filter((booking) => booking.currentStage === 'closed_won').length;
   const inProcess = bookingsList.filter((booking) => booking.status === 'in_progress').length;
   const avgTat = Math.round(bookingsList.reduce((sum, booking) => sum + booking.tatDays, 0) / bookingsList.length);
@@ -72,7 +70,7 @@ export default function BookingsPage() {
                     href={bookingStageHref(booking.id, booking.currentStage)}
                     className="font-semibold text-[#B87333] underline-offset-4 hover:underline"
                   >
-                    {stageLabel(booking.currentStage)}
+                    {booking.stageLabel}
                   </Link>
                 </td>
                 <td className="px-5 py-4">

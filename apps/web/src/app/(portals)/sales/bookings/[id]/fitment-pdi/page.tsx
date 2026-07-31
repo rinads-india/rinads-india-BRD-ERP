@@ -1,12 +1,20 @@
 import { CheckCircle2, ClipboardCheck, FileCheck2 } from 'lucide-react';
+import { notFound } from 'next/navigation';
 import { StatusBadge } from '@/components/pipeline/status-badge';
 import { StageShell } from '@/components/pipeline/stage-shell';
 import { Card } from '@/components/ui/card';
-import { pipelineBooking } from '@/lib/fixtures/booking-pipeline';
+import { getPipelineBooking } from '@/server/booking-pipeline';
 import { bookingSummary, stageNavigation } from '../stage-data';
 
-export default function FitmentPdiStagePage() {
-  const navigation = stageNavigation(5);
+export default async function FitmentPdiStagePage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const pipelineBooking = await getPipelineBooking(id);
+
+  if (!pipelineBooking) {
+    notFound();
+  }
+
+  const navigation = stageNavigation(pipelineBooking, 5);
 
   return (
     <StageShell
@@ -14,7 +22,8 @@ export default function FitmentPdiStagePage() {
       stageNumber={5}
       description="Confirm accessories, workshop fitment, final PDI quality checks, and delivery documents before customer handover."
       bookingId={pipelineBooking.id}
-      summary={bookingSummary}
+      stages={pipelineBooking.stages}
+      summary={bookingSummary(pipelineBooking)}
       previousHref={navigation.previousHref}
       nextHref={navigation.nextHref}
     >

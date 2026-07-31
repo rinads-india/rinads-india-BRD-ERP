@@ -1,16 +1,24 @@
 import Link from 'next/link';
 import { Award, BellRing, FileArchive, PlusCircle, Trophy } from 'lucide-react';
+import { notFound } from 'next/navigation';
 import { ActivityTimeline } from '@/components/pipeline/activity-timeline';
 import { StatusBadge } from '@/components/pipeline/status-badge';
 import { StageShell } from '@/components/pipeline/stage-shell';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { formatINR } from '@/lib/formatters';
-import { pipelineBooking } from '@/lib/fixtures/booking-pipeline';
+import { getPipelineBooking } from '@/server/booking-pipeline';
 import { bookingSummary, stageNavigation } from '../stage-data';
 
-export default function ClosedWonStagePage() {
-  const navigation = stageNavigation(7);
+export default async function ClosedWonStagePage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const pipelineBooking = await getPipelineBooking(id);
+
+  if (!pipelineBooking) {
+    notFound();
+  }
+
+  const navigation = stageNavigation(pipelineBooking, 7);
 
   return (
     <StageShell
@@ -18,7 +26,8 @@ export default function ClosedWonStagePage() {
       stageNumber={7}
       description="Seal the won booking with lifecycle proof, NPS, document vault, revenue/profit, service reminders, and the next booking CTA."
       bookingId={pipelineBooking.id}
-      summary={bookingSummary}
+      stages={pipelineBooking.stages}
+      summary={bookingSummary(pipelineBooking)}
       previousHref={navigation.previousHref}
       nextHref={navigation.nextHref}
       nextLabel="Create New Booking"

@@ -1,17 +1,17 @@
+import type { BookingPipelineStatus } from '@brd-one/domain-sales';
 import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
-import type { PipelineStatus } from '@/lib/fixtures/booking-pipeline';
 import { StatusBadge } from './status-badge';
 
 export type ClearanceBoardItem = {
   title: string;
   owner: string;
-  status: PipelineStatus;
+  status: BookingPipelineStatus;
   progress: number;
   note: string;
 };
 
-export function ClearanceBoard({ items }: { items: ClearanceBoardItem[] }) {
+export function ClearanceBoard({ items }: { items: readonly ClearanceBoardItem[] }) {
   return (
     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
       {items.map((item) => (

@@ -1,3 +1,4 @@
+import type { BookingPipelineStage } from '@brd-one/domain-sales';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { ReactNode } from 'react';
@@ -6,7 +7,6 @@ import { SummaryStrip, type BookingSummaryStrip } from '@/components/pipeline/su
 import { bookingStageHref, pipelineStageOrder } from '@/components/pipeline/stage-routes';
 import { Button } from '@/components/ui/button';
 import { Card, SectionHeader } from '@/components/ui/card';
-import { pipelineStages } from '@/lib/fixtures/booking-pipeline';
 
 export function StageShell({
   title,
@@ -14,6 +14,7 @@ export function StageShell({
   stageOf = 7,
   description,
   bookingId,
+  stages,
   summary,
   children,
   previousHref,
@@ -25,6 +26,7 @@ export function StageShell({
   stageOf?: number;
   description: string;
   bookingId: string;
+  stages: readonly BookingPipelineStage[];
   summary: BookingSummaryStrip;
   children: ReactNode;
   previousHref?: string;
@@ -38,7 +40,7 @@ export function StageShell({
       <SectionHeader eyebrow={`Stage ${stageNumber} of ${stageOf}`} title={title} description={description} />
 
       <Card className="space-y-5">
-        <WorkflowStepper stages={pipelineStages} currentCode={currentCode} bookingId={bookingId} />
+        <WorkflowStepper stages={stages} currentCode={currentCode} bookingId={bookingId} />
         <SummaryStrip summary={summary} />
       </Card>
 

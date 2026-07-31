@@ -1,6 +1,6 @@
 import type { EventBus } from "@brd-one/events";
 import type { TenantContext, UserId, Uuid } from "@brd-one/shared";
-import type { QuotationEntity, TestDriveEntity, ExchangeEntity, BookingEntity, TargetEntity, AgingReport, AllocationPrioritySuggestion, Customer360Profile } from "./models.js";
+import type { QuotationEntity, TestDriveEntity, ExchangeEntity, BookingEntity, TargetEntity, AgingReport, AllocationPrioritySuggestion, Customer360Profile, BookingPipelineAction, BookingPipelineActor, BookingPipelineFilters, BookingPipelineRecord, BookingPipelineStageCode } from "./models.js";
 import type { QuotationcreateInput, QuotationreviseInput, QuotationsubmitforapprovalInput, QuotationacceptInput, TestdriverequestInput, TestdrivescheduleInput, TestdrivecompleteInput, TestdriverecordfeedbackInput, ExchangeevaluateInput, ExchangeapprovevaluationInput, ExchangesettleInput, BookingcreatebookingInput, BookingconfirmInput, BookingcancelInput, BookingcollectamountInput, BookingcreateretailcommitmentInput, TargetsettargetInput, TargetlistInput } from "../application/schemas.js";
 export type DomainEventPublisher = Pick<EventBus, "publish">;
 export type ServiceContext = TenantContext & { readonly actorId?: UserId; readonly correlationId?: Uuid };
@@ -28,6 +28,22 @@ export interface BookingRepository {
   cancel(context: ServiceContext, input: BookingcancelInput): Promise<BookingEntity>;
   collectAmount(context: ServiceContext, input: BookingcollectamountInput): Promise<BookingEntity>;
   createRetailCommitment(context: ServiceContext, input: BookingcreateretailcommitmentInput): Promise<BookingEntity>;
+}
+export interface BookingPipelineRepository {
+  getPipelineBooking(context: ServiceContext, id: string): Promise<BookingPipelineRecord | null>;
+  listPipelineBookings(context: ServiceContext, filters?: BookingPipelineFilters): Promise<readonly BookingPipelineRecord[]>;
+  savePipelineBooking(context: ServiceContext, record: BookingPipelineRecord): Promise<BookingPipelineRecord>;
+  appendPipelineActivity(
+    context: ServiceContext,
+    bookingId: string,
+    activity: {
+      readonly action: BookingPipelineAction;
+      readonly actor: BookingPipelineActor;
+      readonly fromStage: BookingPipelineStageCode;
+      readonly toStage: BookingPipelineStageCode;
+      readonly at: Date;
+    },
+  ): Promise<BookingPipelineRecord>;
 }
 export interface TargetRepository {
   setTarget(context: ServiceContext, input: TargetsettargetInput): Promise<TargetEntity>;

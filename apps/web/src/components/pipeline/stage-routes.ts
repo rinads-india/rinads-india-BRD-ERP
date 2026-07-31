@@ -1,6 +1,6 @@
-import type { PipelineStageCode } from '@/lib/fixtures/booking-pipeline';
+import type { BookingPipelineStageCode } from '@brd-one/domain-sales';
 
-export const pipelineStageOrder: PipelineStageCode[] = [
+export const pipelineStageOrder: BookingPipelineStageCode[] = [
   'booking_verification',
   'clearance_allocation',
   'invoicing_accounts',
@@ -10,7 +10,7 @@ export const pipelineStageOrder: PipelineStageCode[] = [
   'closed_won',
 ];
 
-export const pipelineStageRouteSegments: Record<PipelineStageCode, string> = {
+export const pipelineStageRouteSegments: Record<BookingPipelineStageCode, string> = {
   booking_verification: 'verification',
   clearance_allocation: 'clearance',
   invoicing_accounts: 'invoicing',
@@ -20,6 +20,6 @@ export const pipelineStageRouteSegments: Record<PipelineStageCode, string> = {
   closed_won: 'closed-won',
 };
 
-export function bookingStageHref(bookingId: string, code: PipelineStageCode) {
+export function bookingStageHref(bookingId: string, code: BookingPipelineStageCode) {
   return `/sales/bookings/${bookingId}/${pipelineStageRouteSegments[code]}`;
 }

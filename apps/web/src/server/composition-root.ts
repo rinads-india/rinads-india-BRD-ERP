@@ -18,7 +18,15 @@ import {
   type ServiceContext as CrmServiceContext,
 } from '@brd-one/domain-crm';
 import {
+  BookingPipelineService,
   BookingService,
+  type BookingPipelineAction,
+  type BookingPipelineActor,
+  type BookingPipelineBooking,
+  type BookingPipelineFilters,
+  type BookingPipelineListItem,
+  type BookingPipelineStageCode,
+  type BookingPipelineStageWorkspace,
   type BookingEntity,
   type BookingRepository,
   type BookingcancelInput,
@@ -40,6 +48,7 @@ import {
 } from '@brd-one/domain-customercare';
 import { createUuid, isUuid, type BranchId, type TenantId, type UserId, type Uuid } from '@brd-one/shared';
 import type { AuthContext } from '@/lib/auth';
+import { InMemoryBookingPipelineRepository } from '@/server/booking-pipeline-repo';
 
 type DemoContext = CrmServiceContext & SalesServiceContext & CareServiceContext;
 type DemoEntity = {
@@ -440,20 +449,24 @@ export class AppCompositionRoot {
   private readonly leadRepository: InMemoryLeadRepository;
   private readonly customerRepository: InMemoryCustomerRepository;
   private readonly bookingRepository: InMemoryBookingRepository;
+  private readonly bookingPipelineRepository: InMemoryBookingPipelineRepository;
   private readonly complaintRepository: InMemoryComplaintRepository;
   private readonly leadService: LeadService;
   private readonly customerService: CustomerService;
   private readonly bookingService: BookingService;
+  private readonly bookingPipelineService: BookingPipelineService;
   private readonly complaintService: ComplaintService;
 
   constructor(seedContext: DemoContext) {
     this.leadRepository = new InMemoryLeadRepository(seedContext);
     this.customerRepository = new InMemoryCustomerRepository(seedContext);
     this.bookingRepository = new InMemoryBookingRepository(seedContext);
+    this.bookingPipelineRepository = new InMemoryBookingPipelineRepository();
     this.complaintRepository = new InMemoryComplaintRepository(seedContext);
     this.leadService = new LeadService(this.leadRepository);
     this.customerService = new CustomerService(this.customerRepository);
     this.bookingService = new BookingService(this.bookingRepository);
+    this.bookingPipelineService = new BookingPipelineService(this.bookingPipelineRepository);
     this.complaintService = new ComplaintService(this.complaintRepository);
   }
 
@@ -507,6 +520,34 @@ export class AppCompositionRoot {
           ? new Date(data.expectedDeliveryDate)
           : undefined,
     } as unknown as BookingcreatebookingInput);
+  }
+
+  listPipelineBookings(
+    context: DemoContext,
+    filters: BookingPipelineFilters = {},
+  ): Promise<readonly BookingPipelineListItem[]> {
+    return this.bookingPipelineService.listPipelineBookings(context, filters);
+  }
+
+  getPipelineBooking(context: DemoContext, id: string): Promise<BookingPipelineBooking | null> {
+    return this.bookingPipelineService.getPipelineBooking(context, id);
+  }
+
+  advancePipelineStage(
+    context: DemoContext,
+    bookingId: string,
+    action: BookingPipelineAction,
+    actor: BookingPipelineActor,
+  ): Promise<BookingPipelineBooking> {
+    return this.bookingPipelineService.advanceStage(context, bookingId, action, actor);
+  }
+
+  getPipelineStageWorkspace(
+    context: DemoContext,
+    bookingId: string,
+    stageCode: BookingPipelineStageCode,
+  ): Promise<BookingPipelineStageWorkspace | null> {
+    return this.bookingPipelineService.getStageWorkspace(context, bookingId, stageCode);
   }
 
   listComplaints(context: DemoContext): readonly ComplaintEntity[] {

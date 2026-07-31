@@ -1,14 +1,22 @@
 import { CheckCircle2, FileCheck2, Gauge } from 'lucide-react';
+import { notFound } from 'next/navigation';
 import { StatusBadge } from '@/components/pipeline/status-badge';
 import { StageShell } from '@/components/pipeline/stage-shell';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { formatIndianPhone, formatINR } from '@/lib/formatters';
-import { pipelineBooking } from '@/lib/fixtures/booking-pipeline';
+import { getPipelineBooking } from '@/server/booking-pipeline';
 import { bookingSummary, stageNavigation } from '../stage-data';
 
-export default function VerificationStagePage() {
-  const navigation = stageNavigation(1);
+export default async function VerificationStagePage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const pipelineBooking = await getPipelineBooking(id);
+
+  if (!pipelineBooking) {
+    notFound();
+  }
+
+  const navigation = stageNavigation(pipelineBooking, 1);
 
   return (
     <StageShell
@@ -16,7 +24,8 @@ export default function VerificationStagePage() {
       stageNumber={1}
       description="Confirm customer identity, preferred vehicle, booking payment, credit readiness, KYC, and uploaded documents before parallel clearances begin."
       bookingId={pipelineBooking.id}
-      summary={bookingSummary}
+      stages={pipelineBooking.stages}
+      summary={bookingSummary(pipelineBooking)}
       nextHref={navigation.nextHref}
     >
       <div className="grid gap-6 xl:grid-cols-[1.15fr_0.85fr]">

@@ -1,14 +1,14 @@
 'use client';
 
+import type { BookingPipelineStageCode } from '@brd-one/domain-sales';
 import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import Link from 'next/link';
 import { bookingStageHref, pipelineStageOrder } from '@/components/pipeline/stage-routes';
 import { cn } from '@/lib/utils';
-import type { PipelineStageCode } from '@/lib/fixtures/booking-pipeline';
 
 export type WorkflowStepperStage = {
-  code: PipelineStageCode;
+  code: BookingPipelineStageCode;
   label: string;
 };
 
@@ -17,8 +17,8 @@ export function WorkflowStepper({
   currentCode,
   bookingId,
 }: {
-  stages: WorkflowStepperStage[];
-  currentCode: PipelineStageCode;
+  stages: readonly WorkflowStepperStage[];
+  currentCode: BookingPipelineStageCode;
   bookingId: string;
 }) {
   const currentIndex = pipelineStageOrder.indexOf(currentCode);

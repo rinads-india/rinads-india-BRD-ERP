@@ -1,12 +1,20 @@
+import { notFound } from 'next/navigation';
 import { ActivityTimeline } from '@/components/pipeline/activity-timeline';
 import { ClearanceBoard } from '@/components/pipeline/clearance-board';
 import { StageShell } from '@/components/pipeline/stage-shell';
 import { Card } from '@/components/ui/card';
-import { pipelineBooking } from '@/lib/fixtures/booking-pipeline';
+import { getPipelineBooking } from '@/server/booking-pipeline';
 import { bookingSummary, stageNavigation } from '../stage-data';
 
-export default function ClearanceStagePage() {
-  const navigation = stageNavigation(2);
+export default async function ClearanceStagePage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const pipelineBooking = await getPipelineBooking(id);
+
+  if (!pipelineBooking) {
+    notFound();
+  }
+
+  const navigation = stageNavigation(pipelineBooking, 2);
 
   return (
     <StageShell
@@ -14,7 +22,8 @@ export default function ClearanceStagePage() {
       stageNumber={2}
       description="Coordinate stock, exchange, finance, corporate, and document clearances in parallel before invoice generation."
       bookingId={pipelineBooking.id}
-      summary={bookingSummary}
+      stages={pipelineBooking.stages}
+      summary={bookingSummary(pipelineBooking)}
       previousHref={navigation.previousHref}
       nextHref={navigation.nextHref}
     >
