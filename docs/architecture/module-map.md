@@ -46,6 +46,15 @@ surface. Cross-domain automation flows through events, workflow, and the outbox.
   finance/lenders/loans/payments, insurance, RTO, billing/invoicing, delivery,
   customer care.
 
+## Booking delivery pipeline (Wave 1+)
+
+Operational booking-to-delivery uses a 7-stage GHL pipeline UI with nested 12 optimized activities and parallel clearances:
+
+- Workflow: `packages/workflow/src/definitions/booking-delivery-pipeline.ts`
+- Constants: `BOOKING_PIPELINE_STAGES` / `OPTIMIZED_PROCESS_ACTIVITIES` in `@brd-one/shared`
+- UI: `/sales/bookings` and `/sales/bookings/[id]/{verification|clearance|invoicing|insurance-rto|fitment-pdi|delivery|closed-won}`
+- ADR: [0007-booking-delivery-pipeline.md](../adr/0007-booking-delivery-pipeline.md)
+
 ## Future wave modules
 
 | Wave | Candidate modules |
