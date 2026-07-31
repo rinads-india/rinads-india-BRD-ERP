@@ -10,5 +10,7 @@ export * from './billing/index.js';
 export * from './delivery/index.js';
 export * from './customercare/index.js';
 export * from './workshop/index.js';
+export * from './marketing/index.js';
+export * from './hr/index.js';
 export * from './procurement/index.js';
 export * from './assets/index.js';

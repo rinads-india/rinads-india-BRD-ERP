@@ -347,7 +347,51 @@ packages/domain-assets:
         specifier: ^5.8.2
         version: 5.9.3
 
+  packages/domain-hr:
+    dependencies:
+      '@brd-one/events':
+        specifier: workspace:*
+        version: link:../events
+      '@brd-one/shared':
+        specifier: workspace:*
+        version: link:../shared
+      zod:
+        specifier: ^4.0.15
+        version: 4.4.3
+    devDependencies:
+      '@brd-one/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/node':
+        specifier: ^22.13.10
+        version: 22.20.1
+      typescript:
+        specifier: ^5.8.2
+        version: 5.9.3
+
   packages/domain-insurance:
+    dependencies:
+      '@brd-one/events':
+        specifier: workspace:*
+        version: link:../events
+      '@brd-one/shared':
+        specifier: workspace:*
+        version: link:../shared
+      zod:
+        specifier: ^4.0.15
+        version: 4.4.3
+    devDependencies:
+      '@brd-one/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/node':
+        specifier: ^22.13.10
+        version: 22.20.1
+      typescript:
+        specifier: ^5.8.2
+        version: 5.9.3
+
+  packages/domain-marketing:
     dependencies:
       '@brd-one/events':
         specifier: workspace:*

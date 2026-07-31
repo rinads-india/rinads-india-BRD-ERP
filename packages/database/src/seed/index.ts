@@ -2,6 +2,8 @@ import { v5 as uuidv5 } from 'uuid';
 
 import { closeDatabase, db } from '../client.js';
 import { seedAssetsData } from './assets.js';
+import { seedHrData } from './hr.js';
+import { seedMarketingData } from './marketing.js';
 import { seedProcurementData } from './procurement.js';
 import { seedWorkshopData } from './workshop.js';
 import {
@@ -761,7 +763,9 @@ insertSeedData()
     await seedWorkshopData();
     await seedProcurementData();
     await seedAssetsData();
-    console.info('Seeded BRD Group tenant hierarchy, Wave 1 sales spine, Wave 2 workshop, and Wave 3 procurement/assets sample data.');
+    await seedMarketingData();
+    await seedHrData();
+    console.info('Seeded BRD Group tenant hierarchy, Wave 1 sales spine, Wave 2 workshop, and Wave 3 procurement/assets/Marketing/HR sample data.');
     await closeDatabase();
   })
   .catch(async (error) => {

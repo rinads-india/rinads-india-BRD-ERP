@@ -1,0 +1,530 @@
+import { v5 as uuidv5 } from 'uuid';
+
+import { db } from '../client.js';
+import {
+  attendanceDaily,
+  attendanceDevices,
+  candidateApplications,
+  candidates,
+  employeeProfiles,
+  employees,
+  goals,
+  holidays,
+  jobRequisitions,
+  leaveBalances,
+  leavePolicies,
+  leaveRequests,
+  leaveTypes,
+  orgPositions,
+  payrollRunEmployees,
+  payrollRuns,
+  performanceCycles,
+  positionAssignments,
+  salaryComponents,
+  salaryStructures,
+  shiftDefinitions,
+  trainingPrograms,
+} from '../schema/index.js';
+
+const SEED_NAMESPACE = '7c8a16d0-3df2-5dc0-8f7f-4fcf7f58f6b9';
+const id = (name: string) => uuidv5(`brd-one:${name}`, SEED_NAMESPACE);
+
+const tenantId = id('tenant:brd-group');
+const branchId = id('branch:thrissur');
+const dealerPrincipalUserId = id('user:dealer-principal');
+const salesManagerUserId = id('user:sales-manager');
+const salesConsultantUserId = id('user:sales-consultant');
+const hrManagerEmployeeId = id('hr:employee:hr-manager');
+const salesManagerEmployeeId = id('hr:employee:sales-manager');
+const salesConsultantEmployeeId = id('hr:employee:sales-consultant');
+const hrPositionId = id('hr:position:hr-manager');
+const salesManagerPositionId = id('hr:position:sales-manager');
+const salesConsultantPositionId = id('hr:position:sales-consultant');
+const earnedLeaveTypeId = id('hr:leave-type:earned-leave');
+const salaryStructureId = id('hr:salary-structure:nexa-sales-consultant');
+const payrollRunId = id('hr:payroll-run:2026-08');
+const candidateId = id('hr:candidate:arun-kumar');
+const requisitionId = id('hr:job-requisition:sales-consultant');
+const applicationId = id('hr:candidate-application:arun-kumar-sales');
+const performanceCycleId = id('hr:performance-cycle:fy27-h1');
+
+export async function seedHrData() {
+  await db.insert(employees).values([
+    {
+      id: hrManagerEmployeeId,
+      tenantId,
+      branchId,
+      employeeCode: 'BRD0500',
+      firstName: 'HR',
+      lastName: 'Manager',
+      displayName: 'HR Manager',
+      workEmail: 'hr.manager@brdgroup.in',
+      mobileNumber: '+919876543216',
+      employeeType: 'employee',
+      employmentCategory: 'permanent',
+      departmentId: id('department:sales'),
+      managerEmployeeId: salesManagerEmployeeId,
+      joiningDate: '2025-04-01',
+      status: 'active',
+    },
+    {
+      id: salesManagerEmployeeId,
+      tenantId,
+      branchId,
+      employeeCode: 'BRD0100',
+      userId: salesManagerUserId,
+      firstName: 'Sales',
+      lastName: 'Manager',
+      displayName: 'Sales Manager',
+      workEmail: 'sales.manager@brdgroup.in',
+      mobileNumber: '+919876543211',
+      employeeType: 'employee',
+      employmentCategory: 'permanent',
+      departmentId: id('department:sales'),
+      managerEmployeeId: hrManagerEmployeeId,
+      joiningDate: '2024-04-01',
+      confirmationDate: '2024-10-01',
+      status: 'active',
+    },
+    {
+      id: salesConsultantEmployeeId,
+      tenantId,
+      branchId,
+      employeeCode: 'BRD0200',
+      userId: salesConsultantUserId,
+      firstName: 'Sales',
+      lastName: 'Consultant',
+      displayName: 'Sales Consultant',
+      workEmail: 'sales.consultant@brdgroup.in',
+      mobileNumber: '+919876543212',
+      employeeType: 'employee',
+      employmentCategory: 'permanent',
+      departmentId: id('department:sales'),
+      managerEmployeeId: salesManagerEmployeeId,
+      joiningDate: '2026-04-01',
+      status: 'active',
+    },
+  ]).onConflictDoNothing();
+
+  await db.insert(employeeProfiles).values([
+    {
+      id: id('hr:employee-profile:sales-manager'),
+      tenantId,
+      branchId,
+      employeeId: salesManagerEmployeeId,
+      gender: 'not_specified',
+      dateOfBirth: '1988-05-12',
+      bloodGroup: 'O+',
+      maritalStatus: 'married',
+      nationality: 'Indian',
+      preferredLanguage: 'en-IN',
+      aadhaarLast4: '1234',
+      panNumberMasked: 'ABCDE****F',
+      uanNumber: '100200300400',
+      status: 'active',
+    },
+    {
+      id: id('hr:employee-profile:sales-consultant'),
+      tenantId,
+      branchId,
+      employeeId: salesConsultantEmployeeId,
+      gender: 'not_specified',
+      dateOfBirth: '1996-09-20',
+      bloodGroup: 'B+',
+      maritalStatus: 'single',
+      nationality: 'Indian',
+      preferredLanguage: 'ml-IN',
+      aadhaarLast4: '5678',
+      panNumberMasked: 'FGHIJ****K',
+      uanNumber: '100200300401',
+      status: 'active',
+    },
+  ]).onConflictDoNothing();
+
+  await db.insert(orgPositions).values([
+    {
+      id: hrPositionId,
+      tenantId,
+      branchId,
+      positionCode: 'POS-HR-MGR',
+      positionTitle: 'HR Manager',
+      departmentId: id('department:sales'),
+      jobLevel: 'manager',
+      jobGrade: 'M2',
+      headcountBudget: 1,
+      costCenterCode: 'HR-ADMIN',
+      isLeadershipRole: true,
+      status: 'active',
+    },
+    {
+      id: salesManagerPositionId,
+      tenantId,
+      branchId,
+      positionCode: 'POS-SALES-MGR',
+      positionTitle: 'NEXA Sales Manager',
+      departmentId: id('department:sales'),
+      reportsToPositionId: hrPositionId,
+      jobLevel: 'manager',
+      jobGrade: 'M2',
+      headcountBudget: 1,
+      costCenterCode: 'SALES-NEXA',
+      isLeadershipRole: true,
+      status: 'active',
+    },
+    {
+      id: salesConsultantPositionId,
+      tenantId,
+      branchId,
+      positionCode: 'POS-SALES-CONS',
+      positionTitle: 'NEXA Sales Consultant',
+      departmentId: id('department:sales'),
+      reportsToPositionId: salesManagerPositionId,
+      jobLevel: 'executive',
+      jobGrade: 'E2',
+      headcountBudget: 8,
+      costCenterCode: 'SALES-NEXA',
+      status: 'active',
+    },
+  ]).onConflictDoNothing();
+
+  await db.insert(positionAssignments).values({
+    id: id('hr:position-assignment:sales-consultant'),
+    tenantId,
+    branchId,
+    employeeId: salesConsultantEmployeeId,
+    orgPositionId: salesConsultantPositionId,
+    assignmentType: 'primary',
+    effectiveFrom: '2026-04-01',
+    reportingManagerId: salesManagerEmployeeId,
+    workLocationBranchId: branchId,
+    ftePercent: '100.00',
+    status: 'active',
+  }).onConflictDoNothing();
+
+  await db.insert(attendanceDevices).values({
+    id: id('hr:attendance-device:thrissur-showroom'),
+    tenantId,
+    branchId,
+    deviceCode: 'ATT-TSR-SHOWROOM-01',
+    deviceName: 'Thrissur showroom biometric',
+    deviceType: 'biometric',
+    providerName: 'eSSL',
+    serialNumber: 'ESSL-TSR-0001',
+    locationName: 'BRD NEXA Thrissur reception',
+    ipAddress: '10.10.20.15',
+    lastHeartbeatAt: new Date('2026-08-20T04:30:00.000Z'),
+    isPrimary: true,
+    status: 'active',
+  }).onConflictDoNothing();
+
+  await db.insert(shiftDefinitions).values({
+    id: id('hr:shift:nexa-showroom'),
+    tenantId,
+    branchId,
+    shiftCode: 'SHIFT-NEXA-0930',
+    shiftName: 'NEXA showroom 09:30-18:30',
+    shiftType: 'day',
+    startsAt: '09:30',
+    endsAt: '18:30',
+    breakMinutes: 60,
+    graceLateMinutes: 10,
+    graceEarlyOutMinutes: 10,
+    minHalfDayHours: '4.00',
+    minFullDayHours: '8.00',
+    weeklyOffPattern: { weeklyOff: 'sunday' },
+    status: 'active',
+  }).onConflictDoNothing();
+
+  await db.insert(attendanceDaily).values({
+    id: id('hr:attendance-daily:sales-consultant:2026-08-20'),
+    tenantId,
+    branchId,
+    employeeId: salesConsultantEmployeeId,
+    attendanceDate: '2026-08-20',
+    shiftDefinitionId: id('hr:shift:nexa-showroom'),
+    firstInAt: new Date('2026-08-20T04:03:00.000Z'),
+    lastOutAt: new Date('2026-08-20T13:12:00.000Z'),
+    grossHours: '9.15',
+    netWorkingHours: '8.15',
+    breakHours: '1.00',
+    lateMinutes: 3,
+    earlyOutMinutes: 0,
+    overtimeHours: '0.15',
+    attendanceStatus: 'present',
+    regularized: false,
+    status: 'final',
+  }).onConflictDoNothing();
+
+  await db.insert(leaveTypes).values({
+    id: earnedLeaveTypeId,
+    tenantId,
+    branchId,
+    leaveTypeCode: 'EL',
+    leaveTypeName: 'Earned Leave',
+    leaveCategory: 'earned',
+    paidType: 'paid',
+    maxConsecutiveDays: '15.00',
+    allowHalfDay: true,
+    allowCarryForward: true,
+    allowEncashment: true,
+    requiresDocument: false,
+    sortOrder: 10,
+    status: 'active',
+  }).onConflictDoNothing();
+
+  await db.insert(leavePolicies).values({
+    id: id('hr:leave-policy:earned-leave:permanent'),
+    tenantId,
+    branchId,
+    leaveTypeId: earnedLeaveTypeId,
+    policyCode: 'EL-PERM-FY27',
+    policyName: 'Earned leave permanent employees FY27',
+    employmentCategory: 'permanent',
+    annualEntitlementDays: '18.00',
+    accrualFrequency: 'monthly',
+    accrualDays: '1.50',
+    carryForwardLimitDays: '30.00',
+    encashmentLimitDays: '15.00',
+    minServiceDays: 90,
+    effectiveFrom: '2026-04-01',
+    effectiveTo: '2027-03-31',
+    status: 'active',
+  }).onConflictDoNothing();
+
+  await db.insert(leaveBalances).values({
+    id: id('hr:leave-balance:sales-consultant:el:fy27'),
+    tenantId,
+    branchId,
+    employeeId: salesConsultantEmployeeId,
+    leaveTypeId: earnedLeaveTypeId,
+    balanceYear: 'FY2026-27',
+    openingBalanceDays: '0.00',
+    accruedDays: '7.50',
+    usedDays: '1.00',
+    encashedDays: '0.00',
+    lapsedDays: '0.00',
+    closingBalanceDays: '6.50',
+    lastAccruedOn: '2026-08-31',
+    status: 'active',
+  }).onConflictDoNothing();
+
+  await db.insert(leaveRequests).values({
+    id: id('hr:leave-request:sales-consultant:onam'),
+    tenantId,
+    branchId,
+    employeeId: salesConsultantEmployeeId,
+    leaveTypeId: earnedLeaveTypeId,
+    requestNumber: 'LR-TSR-2026-0001',
+    fromDate: '2026-08-26',
+    toDate: '2026-08-26',
+    requestedDays: '1.00',
+    reason: 'Onam family function.',
+    requestedAt: new Date('2026-08-20T05:00:00.000Z'),
+    status: 'approved',
+  }).onConflictDoNothing();
+
+  await db.insert(holidays).values({
+    id: id('hr:holiday:onam:2026'),
+    tenantId,
+    branchId,
+    holidayCode: 'HOL-ONAM-2026',
+    holidayName: 'Thiruvonam',
+    holidayDate: '2026-08-27',
+    holidayType: 'festival',
+    stateCode: 'KL',
+    isOptional: false,
+    description: 'Kerala state festival holiday for BRD Group branches.',
+    status: 'active',
+  }).onConflictDoNothing();
+
+  await db.insert(salaryStructures).values({
+    id: salaryStructureId,
+    tenantId,
+    branchId,
+    structureCode: 'SAL-NEXA-SC-E2',
+    structureName: 'NEXA Sales Consultant E2',
+    jobGrade: 'E2',
+    payFrequency: 'monthly',
+    annualCtcAmount: '420000.00',
+    monthlyGrossAmount: '35000.00',
+    effectiveFrom: '2026-04-01',
+    approvedBy: dealerPrincipalUserId,
+    status: 'active',
+  }).onConflictDoNothing();
+
+  await db.insert(salaryComponents).values([
+    {
+      id: id('hr:salary-component:basic'),
+      tenantId,
+      branchId,
+      componentCode: 'BASIC',
+      componentName: 'Basic Salary',
+      componentType: 'earning',
+      calculationType: 'percent_of_gross',
+      defaultPercent: '45.00',
+      taxable: true,
+      pfApplicable: true,
+      esiApplicable: true,
+      payslipDisplayOrder: 10,
+      status: 'active',
+    },
+    {
+      id: id('hr:salary-component:pf'),
+      tenantId,
+      branchId,
+      componentCode: 'PF-EMP',
+      componentName: 'Employee Provident Fund',
+      componentType: 'deduction',
+      calculationType: 'statutory',
+      defaultPercent: '12.00',
+      taxable: false,
+      pfApplicable: true,
+      esiApplicable: false,
+      payslipDisplayOrder: 90,
+      status: 'active',
+    },
+  ]).onConflictDoNothing();
+
+  await db.insert(payrollRuns).values({
+    id: payrollRunId,
+    tenantId,
+    branchId,
+    runNumber: 'PAY-TSR-2026-08',
+    payrollMonth: '2026-08',
+    runType: 'regular',
+    payPeriodStart: '2026-08-01',
+    payPeriodEnd: '2026-08-31',
+    paymentDate: '2026-08-31',
+    employeeCount: 3,
+    grossAmount: '145000.00',
+    deductionAmount: '18500.00',
+    netPayAmount: '126500.00',
+    statutoryAmount: '27800.00',
+    processedBy: hrManagerEmployeeId,
+    processedAt: new Date('2026-08-30T06:30:00.000Z'),
+    approvedBy: dealerPrincipalUserId,
+    approvedAt: new Date('2026-08-30T09:30:00.000Z'),
+    status: 'completed',
+  }).onConflictDoNothing();
+
+  await db.insert(payrollRunEmployees).values({
+    id: id('hr:payroll-run-employee:sales-consultant:2026-08'),
+    tenantId,
+    branchId,
+    payrollRunId,
+    employeeId: salesConsultantEmployeeId,
+    employeeCode: 'BRD0200',
+    paidDays: '30.00',
+    lopDays: '1.00',
+    grossEarnings: '35000.00',
+    totalDeductions: '4200.00',
+    netPay: '30800.00',
+    employerContributions: '4200.00',
+    bankAccountMasked: 'XXXXXX1234',
+    status: 'paid',
+  }).onConflictDoNothing();
+
+  await db.insert(jobRequisitions).values({
+    id: requisitionId,
+    tenantId,
+    branchId,
+    requisitionNumber: 'REQ-NEXA-SC-2026-01',
+    positionTitle: 'NEXA Sales Consultant',
+    departmentId: id('department:sales'),
+    hiringManagerId: salesManagerEmployeeId,
+    orgPositionId: salesConsultantPositionId,
+    headcount: 2,
+    employmentType: 'full_time',
+    minExperienceYears: '1.00',
+    maxBudgetCtc: '480000.00',
+    targetJoiningDate: '2026-09-01',
+    justification: 'Additional consultants for festival campaign walk-in and digital lead volume.',
+    approvedBy: dealerPrincipalUserId,
+    approvedAt: new Date('2026-08-01T05:30:00.000Z'),
+    status: 'approved',
+  }).onConflictDoNothing();
+
+  await db.insert(candidates).values({
+    id: candidateId,
+    tenantId,
+    branchId,
+    candidateNumber: 'CAN-2026-0001',
+    firstName: 'Arun',
+    lastName: 'Kumar',
+    mobileNumber: '+919876543217',
+    email: 'arun.kumar@example.com',
+    currentCity: 'Thrissur',
+    totalExperienceYears: '2.50',
+    currentEmployer: 'Local Auto Retailer',
+    currentCtcAmount: '360000.00',
+    expectedCtcAmount: '450000.00',
+    sourceChannel: 'employee_referral',
+    status: 'offered',
+  }).onConflictDoNothing();
+
+  await db.insert(candidateApplications).values({
+    id: applicationId,
+    tenantId,
+    branchId,
+    candidateId,
+    jobRequisitionId: requisitionId,
+    applicationNumber: 'APP-2026-0001',
+    appliedAt: new Date('2026-08-05T04:30:00.000Z'),
+    currentStage: 'offer',
+    recruiterId: hrManagerEmployeeId,
+    screeningScore: '86.00',
+    noticePeriodDays: 15,
+    status: 'selected',
+  }).onConflictDoNothing();
+
+  await db.insert(performanceCycles).values({
+    id: performanceCycleId,
+    tenantId,
+    branchId,
+    cycleCode: 'PERF-FY27-H1',
+    cycleName: 'FY27 H1 Performance Cycle',
+    cycleType: 'half_yearly',
+    fiscalYear: 'FY2026-27',
+    startsOn: '2026-04-01',
+    endsOn: '2026-09-30',
+    goalSubmissionDueOn: '2026-04-15',
+    selfReviewDueOn: '2026-10-05',
+    managerReviewDueOn: '2026-10-15',
+    calibrationDueOn: '2026-10-25',
+    status: 'active',
+  }).onConflictDoNothing();
+
+  await db.insert(goals).values({
+    id: id('hr:goal:sales-consultant:bookings'),
+    tenantId,
+    branchId,
+    performanceCycleId,
+    employeeId: salesConsultantEmployeeId,
+    goalCode: 'GOAL-BRD0200-FY27H1-BOOKINGS',
+    goalTitle: 'Deliver 36 NEXA bookings in H1',
+    goalCategory: 'sales',
+    measurementType: 'count',
+    targetValue: '36.00',
+    weightPercent: '45.00',
+    dueOn: '2026-09-30',
+    approvedBy: salesManagerEmployeeId,
+    approvedAt: new Date('2026-04-10T05:30:00.000Z'),
+    status: 'approved',
+  }).onConflictDoNothing();
+
+  await db.insert(trainingPrograms).values({
+    id: id('hr:training-program:nexa-sales-process'),
+    tenantId,
+    branchId,
+    programCode: 'TRG-NEXA-SALES-PROCESS',
+    programName: 'NEXA consultative sales process',
+    programType: 'sales_enablement',
+    providerName: 'Maruti Suzuki NEXA Academy',
+    oemCertificationCode: 'MSIL-NEXA-SALES-L1',
+    targetRole: 'NEXA Sales Consultant',
+    durationHours: '8.00',
+    validityMonths: 24,
+    costPerParticipant: '2500.00',
+    status: 'active',
+  }).onConflictDoNothing();
+}

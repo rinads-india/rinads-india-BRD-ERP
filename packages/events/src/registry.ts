@@ -96,6 +96,54 @@ DemoVehicleAssigned: {
 },
 AssetTransferred: { eventName: EVENT_NAMES.ASSET_TRANSFERRED, aggregateType: "AssetTransfer", schemaVersion: 1, topic: "assets.movements" },
 AssetDisposed: { eventName: EVENT_NAMES.ASSET_DISPOSED, aggregateType: "AssetDisposal", schemaVersion: 1, topic: "assets.disposals" },
+  CampaignLaunched: {
+    eventName: EVENT_NAMES.CAMPAIGN_LAUNCHED,
+    aggregateType: "Campaign",
+    schemaVersion: 1,
+    topic: "marketing.campaigns",
+  },
+  LeadAttributed: {
+    eventName: EVENT_NAMES.LEAD_ATTRIBUTED,
+    aggregateType: "LeadAttribution",
+    schemaVersion: 1,
+    topic: "marketing.attribution",
+  },
+  MarketingEventCompleted: {
+    eventName: EVENT_NAMES.MARKETING_EVENT_COMPLETED,
+    aggregateType: "MarketingEvent",
+    schemaVersion: 1,
+    topic: "marketing.events",
+  },
+  EmployeeOnboarded: {
+    eventName: EVENT_NAMES.EMPLOYEE_ONBOARDED,
+    aggregateType: "Employee",
+    schemaVersion: 1,
+    topic: "hr.employees",
+  },
+  LeaveRequested: {
+    eventName: EVENT_NAMES.LEAVE_REQUESTED,
+    aggregateType: "LeaveRequest",
+    schemaVersion: 1,
+    topic: "hr.leave",
+  },
+  LeaveApproved: {
+    eventName: EVENT_NAMES.LEAVE_APPROVED,
+    aggregateType: "LeaveRequest",
+    schemaVersion: 1,
+    topic: "hr.leave",
+  },
+  PayrollRunCompleted: {
+    eventName: EVENT_NAMES.PAYROLL_RUN_COMPLETED,
+    aggregateType: "PayrollRun",
+    schemaVersion: 1,
+    topic: "hr.payroll",
+  },
+  CandidateHired: {
+    eventName: EVENT_NAMES.CANDIDATE_HIRED,
+    aggregateType: "Candidate",
+    schemaVersion: 1,
+    topic: "hr.recruitment",
+  },
 } as const satisfies Record<EventName, EventRegistryEntry>;
 
 export const getEventRegistryEntry = (eventName: EventName): EventRegistryEntry => WAVE_1_EVENT_REGISTRY[eventName];

@@ -1,0 +1,20 @@
+import { defineWorkflow } from "../definition.js";
+
+export const payrollRunWorkflow = defineWorkflow("payroll-run", "Payroll Run")
+  .step({ code: "draft", name: "Payroll draft generated", type: "start", roles: ["hr.payroll"], slaHours: 4 })
+  .step({ code: "attendance_lock", name: "Attendance and leave lock", type: "task", roles: ["hr.operations"], slaHours: 8 })
+  .step({ code: "payroll_calculation", name: "Payroll calculation", type: "system", roles: ["hr.payroll"], slaHours: 4 })
+  .step({ code: "finance_review", name: "Finance review", type: "approval", roles: ["finance.manager"], slaHours: 8 })
+  .step({ code: "management_approval", name: "Management approval", type: "approval", roles: ["dealer.principal"], slaHours: 8 })
+  .step({ code: "bank_release", name: "Bank release", type: "task", roles: ["accounts.payable"], slaHours: 4 })
+  .step({ code: "completed", name: "Payroll completed", type: "end", roles: ["hr.payroll"], final: true })
+  .step({ code: "held", name: "Payroll held", type: "end", roles: ["finance.manager"], final: true })
+  .transition({ from: "draft", to: "attendance_lock", action: "start", roles: ["hr.payroll"] })
+  .transition({ from: "attendance_lock", to: "payroll_calculation", action: "lock_attendance", roles: ["hr.operations", "hr.manager"] })
+  .transition({ from: "payroll_calculation", to: "finance_review", action: "submit", roles: ["hr.payroll"] })
+  .transition({ from: "finance_review", to: "management_approval", action: "approve", roles: ["finance.manager"] })
+  .transition({ from: "finance_review", to: "held", action: "hold", roles: ["finance.manager"] })
+  .transition({ from: "management_approval", to: "bank_release", action: "approve", roles: ["dealer.principal"] })
+  .transition({ from: "management_approval", to: "held", action: "hold", roles: ["dealer.principal"] })
+  .transition({ from: "bank_release", to: "completed", action: "release", roles: ["accounts.payable"] })
+  .build();
