@@ -2,6 +2,7 @@ openapi: 3.1.0
 info:
   title: BRD ONE Wave 1 API
   version: 1.0.0
+  summary: REST contracts for Wave 1 automotive dealership domains.
 servers:
   - url: /api/v1
 paths:
@@ -9,8 +10,14 @@ paths:
     post:
       operationId: createLead
       tags: [crm]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -20,8 +27,14 @@ paths:
     post:
       operationId: assignLead
       tags: [crm]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -31,8 +44,14 @@ paths:
     post:
       operationId: scoreLead
       tags: [crm]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -42,8 +61,14 @@ paths:
     post:
       operationId: detectLeadDuplicates
       tags: [crm]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -53,8 +78,14 @@ paths:
     post:
       operationId: convertLeadToEnquiry
       tags: [crm]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -64,8 +95,14 @@ paths:
     post:
       operationId: mergeLeads
       tags: [crm]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -75,8 +112,14 @@ paths:
     post:
       operationId: createEnquiry
       tags: [crm]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -86,6 +129,12 @@ paths:
     patch:
       operationId: updateEnquiryStatus
       tags: [crm]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
         '200':
           description: Success
@@ -97,8 +146,14 @@ paths:
     post:
       operationId: markEnquiryLost
       tags: [crm]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -108,8 +163,14 @@ paths:
     post:
       operationId: addEnquiryLine
       tags: [crm]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -119,8 +180,14 @@ paths:
     post:
       operationId: createCustomer
       tags: [crm]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -130,6 +197,12 @@ paths:
     patch:
       operationId: updateCustomer
       tags: [crm]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
         '200':
           description: Success
@@ -141,8 +214,14 @@ paths:
     post:
       operationId: addFamilyMember
       tags: [crm]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -152,8 +231,14 @@ paths:
     post:
       operationId: addCustomerAddress
       tags: [crm]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -174,8 +259,14 @@ paths:
     post:
       operationId: scheduleFollowup
       tags: [crm]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -185,8 +276,14 @@ paths:
     post:
       operationId: completeFollowup
       tags: [crm]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -196,8 +293,14 @@ paths:
     post:
       operationId: rescheduleFollowup
       tags: [crm]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -218,8 +321,14 @@ paths:
     post:
       operationId: recordCommunication
       tags: [crm]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -240,8 +349,14 @@ paths:
     post:
       operationId: createQuotation
       tags: [sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -251,8 +366,14 @@ paths:
     post:
       operationId: reviseQuotation
       tags: [sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -262,8 +383,14 @@ paths:
     post:
       operationId: submitQuotationForApproval
       tags: [sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -273,8 +400,14 @@ paths:
     post:
       operationId: acceptQuotation
       tags: [sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -284,8 +417,14 @@ paths:
     post:
       operationId: requestTestDrive
       tags: [sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -295,8 +434,14 @@ paths:
     post:
       operationId: scheduleTestDrive
       tags: [sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -306,8 +451,14 @@ paths:
     post:
       operationId: completeTestDrive
       tags: [sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -317,8 +468,14 @@ paths:
     post:
       operationId: recordTestDriveFeedback
       tags: [sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -328,8 +485,14 @@ paths:
     post:
       operationId: evaluateExchange
       tags: [sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -339,8 +502,14 @@ paths:
     post:
       operationId: approveExchangeValuation
       tags: [sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -350,8 +519,14 @@ paths:
     post:
       operationId: settleExchange
       tags: [sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -361,8 +536,14 @@ paths:
     post:
       operationId: createBooking
       tags: [sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -372,8 +553,14 @@ paths:
     post:
       operationId: confirmBooking
       tags: [sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -383,8 +570,14 @@ paths:
     post:
       operationId: cancelBooking
       tags: [sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -394,8 +587,14 @@ paths:
     post:
       operationId: collectBookingAmount
       tags: [sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -405,8 +604,14 @@ paths:
     post:
       operationId: createRetailCommitment
       tags: [sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -416,14 +621,19 @@ paths:
     post:
       operationId: setTarget
       tags: [sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/Envelope"
-  /sales/targets:
     get:
       operationId: listTargets
       tags: [sales]
@@ -438,14 +648,19 @@ paths:
     post:
       operationId: upsertCatalog
       tags: [stock]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/Envelope"
-  /stock/catalog:
     get:
       operationId: listCatalog
       tags: [stock]
@@ -460,8 +675,14 @@ paths:
     post:
       operationId: receiveStock
       tags: [stock]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -471,8 +692,14 @@ paths:
     post:
       operationId: moveYard
       tags: [stock]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -482,8 +709,14 @@ paths:
     post:
       operationId: recordDamage
       tags: [stock]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -504,8 +737,14 @@ paths:
     post:
       operationId: requestAllocation
       tags: [stock]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -515,8 +754,14 @@ paths:
     post:
       operationId: allocateVin
       tags: [stock]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -526,8 +771,14 @@ paths:
     post:
       operationId: blockAllocation
       tags: [stock]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -537,8 +788,14 @@ paths:
     post:
       operationId: releaseAllocation
       tags: [stock]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -559,8 +816,14 @@ paths:
     post:
       operationId: createTransit
       tags: [stock]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -570,6 +833,12 @@ paths:
     patch:
       operationId: updateTransitStatus
       tags: [stock]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
         '200':
           description: Success
@@ -581,8 +850,14 @@ paths:
     post:
       operationId: startPdi
       tags: [stock]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -592,8 +867,14 @@ paths:
     post:
       operationId: completePdi
       tags: [stock]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -603,14 +884,19 @@ paths:
     post:
       operationId: createLender
       tags: [finance]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/Envelope"
-  /finance/lenders:
     get:
       operationId: listLenders
       tags: [finance]
@@ -625,8 +911,14 @@ paths:
     post:
       operationId: submitLoanApplication
       tags: [finance]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -636,8 +928,14 @@ paths:
     post:
       operationId: cibilCheck
       tags: [finance]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -647,8 +945,14 @@ paths:
     post:
       operationId: approveLoan
       tags: [finance]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -658,8 +962,14 @@ paths:
     post:
       operationId: sanctionLoan
       tags: [finance]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -669,8 +979,14 @@ paths:
     post:
       operationId: disburseLoan
       tags: [finance]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -680,8 +996,14 @@ paths:
     post:
       operationId: settleLoan
       tags: [finance]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -691,8 +1013,14 @@ paths:
     post:
       operationId: bookLoanCommission
       tags: [finance]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -702,8 +1030,14 @@ paths:
     post:
       operationId: createInsuranceQuote
       tags: [insurance]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -713,8 +1047,14 @@ paths:
     post:
       operationId: acceptInsuranceQuote
       tags: [insurance]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -724,8 +1064,14 @@ paths:
     post:
       operationId: issuePolicy
       tags: [insurance]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -735,8 +1081,14 @@ paths:
     post:
       operationId: cancelPolicy
       tags: [insurance]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -746,8 +1098,14 @@ paths:
     post:
       operationId: raiseClaim
       tags: [insurance]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -757,6 +1115,12 @@ paths:
     patch:
       operationId: updateClaimStatus
       tags: [insurance]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
         '200':
           description: Success
@@ -768,8 +1132,14 @@ paths:
     post:
       operationId: scheduleRenewal
       tags: [insurance]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -779,6 +1149,12 @@ paths:
     patch:
       operationId: markRenewal
       tags: [insurance]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
         '200':
           description: Success
@@ -790,8 +1166,14 @@ paths:
     post:
       operationId: submitRegistration
       tags: [rto]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -801,6 +1183,12 @@ paths:
     patch:
       operationId: updateRegistrationStatus
       tags: [rto]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
         '200':
           description: Success
@@ -812,8 +1200,14 @@ paths:
     post:
       operationId: orderHsrp
       tags: [rto]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -823,8 +1217,14 @@ paths:
     post:
       operationId: fitHsrp
       tags: [rto]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -834,8 +1234,14 @@ paths:
     post:
       operationId: createHypothecation
       tags: [rto]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -845,6 +1251,12 @@ paths:
     patch:
       operationId: updateHypothecationStatus
       tags: [rto]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
         '200':
           description: Success
@@ -856,8 +1268,14 @@ paths:
     post:
       operationId: issueFastag
       tags: [rto]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -867,8 +1285,14 @@ paths:
     post:
       operationId: activateFastag
       tags: [rto]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -878,8 +1302,14 @@ paths:
     post:
       operationId: initiateRcTransfer
       tags: [rto]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -889,6 +1319,12 @@ paths:
     patch:
       operationId: updateRcTransferStatus
       tags: [rto]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
         '200':
           description: Success
@@ -900,8 +1336,14 @@ paths:
     post:
       operationId: createInvoice
       tags: [billing]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -911,8 +1353,14 @@ paths:
     post:
       operationId: issueInvoice
       tags: [billing]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -922,8 +1370,14 @@ paths:
     post:
       operationId: createReceipt
       tags: [billing]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -933,8 +1387,14 @@ paths:
     post:
       operationId: createCreditNote
       tags: [billing]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -944,8 +1404,14 @@ paths:
     post:
       operationId: generateEInvoice
       tags: [billing]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -955,8 +1421,14 @@ paths:
     post:
       operationId: createDeliveryPlan
       tags: [delivery]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -966,8 +1438,14 @@ paths:
     post:
       operationId: markDeliveryReady
       tags: [delivery]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -977,8 +1455,14 @@ paths:
     post:
       operationId: scheduleDeliveryAppointment
       tags: [delivery]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -988,8 +1472,14 @@ paths:
     post:
       operationId: completeDeliveryAppointment
       tags: [delivery]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -999,8 +1489,14 @@ paths:
     post:
       operationId: completeHandover
       tags: [delivery]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -1010,8 +1506,14 @@ paths:
     post:
       operationId: issueGatePass
       tags: [delivery]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -1021,8 +1523,14 @@ paths:
     post:
       operationId: useGatePass
       tags: [delivery]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -1032,8 +1540,14 @@ paths:
     post:
       operationId: schedulePsf
       tags: [customercare]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -1043,8 +1557,14 @@ paths:
     post:
       operationId: completePsf
       tags: [customercare]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -1054,8 +1574,14 @@ paths:
     post:
       operationId: recordNps
       tags: [customercare]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -1065,8 +1591,14 @@ paths:
     post:
       operationId: raiseComplaint
       tags: [customercare]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -1076,8 +1608,14 @@ paths:
     post:
       operationId: escalateComplaint
       tags: [customercare]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -1087,8 +1625,14 @@ paths:
     post:
       operationId: resolveComplaint
       tags: [customercare]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -1098,8 +1642,14 @@ paths:
     post:
       operationId: closeComplaint
       tags: [customercare]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
       responses:
-        '200':
+        '201':
           description: Success
           content:
             application/json:
@@ -1110,11 +1660,16 @@ components:
     Uuid: { type: string, format: uuid }
     IndianMobile: { type: string, pattern: "^\+91[6-9]\d{9}$" }
     Money: { type: object, required: [currency, paise], properties: { currency: { const: INR }, paise: { type: string, pattern: "^-?\d+$" } } }
-    Envelope: { type: object, properties: { data: true, error: { type: [object, "null"] } } }
+    Command: { type: object, additionalProperties: true }
+    Envelope: { type: object, required: [data], properties: { data: true, error: { type: [object, "null"] } } }
     Lead: { type: object, required: [id, firstName, mobile, source, status], properties: { id: { $ref: "#/components/schemas/Uuid" }, firstName: { type: string }, mobile: { $ref: "#/components/schemas/IndianMobile" }, email: { type: [string, "null"], format: email }, source: { enum: [walk_in, phone, website, marketplace, referral, campaign, social, service, field] }, status: { type: string } } }
     Enquiry: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, enquiryNumber: { type: string }, status: { type: string } } }
     Customer: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, customerCode: { type: string }, displayName: { type: string }, mobile: { $ref: "#/components/schemas/IndianMobile" } } }
     Booking: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, bookingNumber: { type: string }, status: { type: string }, bookedAmount: { $ref: "#/components/schemas/Money" } } }
     VehicleInventory: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, vin: { type: string }, status: { type: string } } }
+    LoanApplication: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, status: { type: string }, amount: { $ref: "#/components/schemas/Money" } } }
+    InsurancePolicy: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, policyNumber: { type: string }, status: { type: string } } }
+    Registration: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, status: { type: string }, registrationNumber: { type: [string, "null"] } } }
     Invoice: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, invoiceNumber: { type: string }, total: { $ref: "#/components/schemas/Money" } } }
+    DeliveryPlan: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, bookingId: { $ref: "#/components/schemas/Uuid" }, status: { type: string } } }
     Complaint: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, complaintNumber: { type: string }, severity: { enum: [low, medium, high, critical] }, status: { type: string }, slaDueAt: { type: string, format: date-time } } }
