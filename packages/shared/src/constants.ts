@@ -10,6 +10,8 @@ export const MODULE_CODES = {
   BILLING: "BILLING",
   DELIVERY: "DELIVERY",
   CUSTOMER_CARE: "CUSTOMER_CARE",
+  PROCUREMENT: "PROCUREMENT",
+  ASSETS: "ASSETS",
 } as const;
 
 export type ModuleCode = (typeof MODULE_CODES)[keyof typeof MODULE_CODES];
@@ -39,6 +41,15 @@ export const EVENT_NAMES = {
   WARRANTY_CLAIM_SUBMITTED: "WarrantyClaimSubmitted",
   WORKSHOP_INVOICE_GENERATED: "WorkshopInvoiceGenerated",
   SERVICE_COMPLETED: "ServiceCompleted",
+  PURCHASE_REQUISITION_CREATED: "PurchaseRequisitionCreated",
+  PURCHASE_ORDER_APPROVED: "PurchaseOrderApproved",
+  GRN_POSTED: "GrnPosted",
+  VENDOR_BILL_MATCHED: "VendorBillMatched",
+  VENDOR_PAYMENT_EXECUTED: "VendorPaymentExecuted",
+  ASSET_REGISTERED: "AssetRegistered",
+  DEMO_VEHICLE_ASSIGNED: "DemoVehicleAssigned",
+  ASSET_TRANSFERRED: "AssetTransferred",
+  ASSET_DISPOSED: "AssetDisposed",
 } as const;
 
 export type EventName = (typeof EVENT_NAMES)[keyof typeof EVENT_NAMES];

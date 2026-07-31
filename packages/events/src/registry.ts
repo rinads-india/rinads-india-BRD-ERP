@@ -52,6 +52,50 @@ export const WAVE_1_EVENT_REGISTRY = {
     topic: "workshop.billing",
   },
   ServiceCompleted: { eventName: EVENT_NAMES.SERVICE_COMPLETED, aggregateType: "JobCard", schemaVersion: 1, topic: "workshop.service_completion" },
+PurchaseRequisitionCreated: {
+  eventName: EVENT_NAMES.PURCHASE_REQUISITION_CREATED,
+  aggregateType: "PurchaseRequisition",
+  schemaVersion: 1,
+  topic: "procurement.requisitions",
+},
+PurchaseOrderApproved: {
+  eventName: EVENT_NAMES.PURCHASE_ORDER_APPROVED,
+  aggregateType: "PurchaseOrder",
+  schemaVersion: 1,
+  topic: "procurement.purchase_orders",
+},
+GrnPosted: {
+  eventName: EVENT_NAMES.GRN_POSTED,
+  aggregateType: "GoodsReceiptNote",
+  schemaVersion: 1,
+  topic: "procurement.grn",
+},
+VendorBillMatched: {
+  eventName: EVENT_NAMES.VENDOR_BILL_MATCHED,
+  aggregateType: "VendorBill",
+  schemaVersion: 1,
+  topic: "procurement.vendor_bills",
+},
+VendorPaymentExecuted: {
+  eventName: EVENT_NAMES.VENDOR_PAYMENT_EXECUTED,
+  aggregateType: "VendorPayment",
+  schemaVersion: 1,
+  topic: "procurement.vendor_payments",
+},
+AssetRegistered: {
+  eventName: EVENT_NAMES.ASSET_REGISTERED,
+  aggregateType: "FixedAsset",
+  schemaVersion: 1,
+  topic: "assets.register",
+},
+DemoVehicleAssigned: {
+  eventName: EVENT_NAMES.DEMO_VEHICLE_ASSIGNED,
+  aggregateType: "DemoVehicleAssignment",
+  schemaVersion: 1,
+  topic: "assets.demo_fleet",
+},
+AssetTransferred: { eventName: EVENT_NAMES.ASSET_TRANSFERRED, aggregateType: "AssetTransfer", schemaVersion: 1, topic: "assets.movements" },
+AssetDisposed: { eventName: EVENT_NAMES.ASSET_DISPOSED, aggregateType: "AssetDisposal", schemaVersion: 1, topic: "assets.disposals" },
 } as const satisfies Record<EventName, EventRegistryEntry>;
 
 export const getEventRegistryEntry = (eventName: EventName): EventRegistryEntry => WAVE_1_EVENT_REGISTRY[eventName];
