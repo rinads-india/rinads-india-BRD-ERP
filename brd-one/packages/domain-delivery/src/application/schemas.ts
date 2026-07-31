@@ -1,0 +1,28 @@
+import { inrMoneySchema, indianPhoneSchema, userIdSchema, uuidSchema } from "@brd-one/shared";
+import { z } from "zod";
+const emailSchema = z.string().trim().email();
+const indianMobileSchema = indianPhoneSchema;
+const metadataSchema = z.record(z.string(), z.unknown()).default({});
+const moneyPaiseSchema = inrMoneySchema.transform((money) => money.paise);
+const leadSourceSchema = z.enum(["walk_in", "phone", "website", "marketplace", "referral", "campaign", "social", "service", "field"]);
+const gstinSchema = z.string().trim().regex(/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/);
+const enquiryLineSchema = z.object({ modelCode: z.string().trim().min(1).max(80), variantCode: z.string().trim().min(1).max(80).nullable().default(null), colorCode: z.string().trim().min(1).max(80).nullable().default(null), quantity: z.number().int().positive().default(1), expectedPurchaseDate: z.coerce.date().nullable().default(null) });
+const gstLineSchema = z.object({ itemCode: z.string().trim().min(1).max(80), description: z.string().trim().min(1).max(240), quantity: z.number().int().positive(), unitPricePaise: moneyPaiseSchema, discountPaise: moneyPaiseSchema.default(0n), gstRateBps: z.number().int().min(0).max(2800).default(1800) });
+const vinSchema = z.string().trim().regex(/^[A-HJ-NPR-Z0-9]{17}$/);
+const invoiceLineSchema = gstLineSchema.extend({ hsnSac: z.string().trim().min(4).max(8), interstate: z.boolean().default(false) });
+const invoiceCreateSchemaBase = z.object({ customerId: uuidSchema, supplyStateCode: z.string().regex(/^[0-9]{2}$/), placeOfSupplyStateCode: z.string().regex(/^[0-9]{2}$/), lines: z.array(invoiceLineSchema).min(1) });
+
+export const deliveryplanCreateSchema = z.object({ referenceId: uuidSchema.optional(), code: z.string().trim().min(1).max(80).optional(), name: z.string().trim().min(1).max(180).optional(), amountPaise: moneyPaiseSchema.optional(), remarks: z.string().trim().max(1000).optional() });
+export type DeliveryplancreateInput = z.infer<typeof deliveryplanCreateSchema>;
+export const deliveryplanMarkreadySchema = z.object({ referenceId: uuidSchema.optional(), code: z.string().trim().min(1).max(80).optional(), name: z.string().trim().min(1).max(180).optional(), amountPaise: moneyPaiseSchema.optional(), remarks: z.string().trim().max(1000).optional() });
+export type DeliveryplanmarkreadyInput = z.infer<typeof deliveryplanMarkreadySchema>;
+export const deliveryappointmentScheduleSchema = z.object({ deliveryappointmentId: uuidSchema.optional(), id: uuidSchema.optional(), status: z.string().trim().min(1).max(80).optional(), amountPaise: moneyPaiseSchema.optional(), dueAt: z.coerce.date().optional(), occurredAt: z.coerce.date().default(() => new Date()), reason: z.string().trim().max(500).optional(), remarks: z.string().trim().max(1000).optional() });
+export type DeliveryappointmentscheduleInput = z.infer<typeof deliveryappointmentScheduleSchema>;
+export const deliveryappointmentCompleteSchema = z.object({ deliveryappointmentId: uuidSchema.optional(), id: uuidSchema.optional(), status: z.string().trim().min(1).max(80).optional(), amountPaise: moneyPaiseSchema.optional(), dueAt: z.coerce.date().optional(), occurredAt: z.coerce.date().default(() => new Date()), reason: z.string().trim().max(500).optional(), remarks: z.string().trim().max(1000).optional() });
+export type DeliveryappointmentcompleteInput = z.infer<typeof deliveryappointmentCompleteSchema>;
+export const handoverCompleteSchema = z.object({ handoverId: uuidSchema.optional(), id: uuidSchema.optional(), status: z.string().trim().min(1).max(80).optional(), amountPaise: moneyPaiseSchema.optional(), dueAt: z.coerce.date().optional(), occurredAt: z.coerce.date().default(() => new Date()), reason: z.string().trim().max(500).optional(), remarks: z.string().trim().max(1000).optional() });
+export type HandovercompleteInput = z.infer<typeof handoverCompleteSchema>;
+export const gatepassIssueSchema = z.object({ gatepassId: uuidSchema.optional(), id: uuidSchema.optional(), status: z.string().trim().min(1).max(80).optional(), amountPaise: moneyPaiseSchema.optional(), dueAt: z.coerce.date().optional(), occurredAt: z.coerce.date().default(() => new Date()), reason: z.string().trim().max(500).optional(), remarks: z.string().trim().max(1000).optional() });
+export type GatepassissueInput = z.infer<typeof gatepassIssueSchema>;
+export const gatepassUseSchema = z.object({ gatepassId: uuidSchema.optional(), id: uuidSchema.optional(), status: z.string().trim().min(1).max(80).optional(), amountPaise: moneyPaiseSchema.optional(), dueAt: z.coerce.date().optional(), occurredAt: z.coerce.date().default(() => new Date()), reason: z.string().trim().max(500).optional(), remarks: z.string().trim().max(1000).optional() });
+export type GatepassuseInput = z.infer<typeof gatepassUseSchema>;

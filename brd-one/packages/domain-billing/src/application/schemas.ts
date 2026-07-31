@@ -1,0 +1,15 @@
+import { inrMoneySchema, uuidSchema } from "@brd-one/shared";
+import { z } from "zod";
+const moneyPaiseSchema = inrMoneySchema.transform((money) => money.paise);
+export const invoiceLineInputSchema = z.object({ itemCode: z.string().trim().min(1).max(80), description: z.string().trim().min(1).max(240), hsnSac: z.string().trim().min(4).max(8), quantity: z.number().int().positive(), unitPricePaise: moneyPaiseSchema, discountPaise: moneyPaiseSchema.default(0n), gstRateBps: z.number().int().min(0).max(2800), interstate: z.boolean().default(false) });
+export const invoiceCreateSchema = z.object({ customerId: uuidSchema, supplyStateCode: z.string().regex(/^[0-9]{2}$/), placeOfSupplyStateCode: z.string().regex(/^[0-9]{2}$/), lines: z.array(invoiceLineInputSchema).min(1) });
+export const invoiceIssueSchema = z.object({ invoiceId: uuidSchema, issuedAt: z.coerce.date().default(() => new Date()) });
+export const receiptCreateSchema = z.object({ invoiceId: uuidSchema, amountPaise: moneyPaiseSchema.refine((value) => value > 0n), mode: z.enum(["cash", "upi", "card", "bank_transfer", "cheque"]), referenceNumber: z.string().trim().min(1).max(120), receivedAt: z.coerce.date().default(() => new Date()) });
+export const creditNoteCreateSchema = z.object({ invoiceId: uuidSchema, amountPaise: moneyPaiseSchema.refine((value) => value > 0n), reason: z.string().trim().min(1).max(500) });
+export const eInvoiceGenerateSchema = z.object({ invoiceId: uuidSchema, irn: z.string().trim().min(1).max(120), ackNumber: z.string().trim().min(1).max(120), qrCode: z.string().trim().min(1) });
+export type InvoiceLineInput = z.infer<typeof invoiceLineInputSchema>;
+export type InvoiceCreateInput = z.infer<typeof invoiceCreateSchema>;
+export type InvoiceIssueInput = z.infer<typeof invoiceIssueSchema>;
+export type ReceiptCreateInput = z.infer<typeof receiptCreateSchema>;
+export type CreditNoteCreateInput = z.infer<typeof creditNoteCreateSchema>;
+export type EInvoiceGenerateInput = z.infer<typeof eInvoiceGenerateSchema>;

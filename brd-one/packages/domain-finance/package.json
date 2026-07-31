@@ -1,0 +1,29 @@
+{
+  "name": "@brd-one/domain-finance",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@brd-one/events": "workspace:*",
+    "@brd-one/shared": "workspace:*",
+    "zod": "^4.0.15"
+  },
+  "devDependencies": {
+    "@brd-one/typescript-config": "workspace:*",
+    "@types/node": "^22.13.10",
+    "typescript": "^5.8.2"
+  }
+}

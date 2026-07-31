@@ -1,0 +1,1120 @@
+openapi: 3.1.0
+info:
+  title: BRD ONE Wave 1 API
+  version: 1.0.0
+servers:
+  - url: /api/v1
+paths:
+  /crm/leads:
+    post:
+      operationId: createLead
+      tags: [crm]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /crm/leads/{leadId}/assign:
+    post:
+      operationId: assignLead
+      tags: [crm]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /crm/leads/{leadId}/score:
+    post:
+      operationId: scoreLead
+      tags: [crm]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /crm/leads/detect-duplicates:
+    post:
+      operationId: detectLeadDuplicates
+      tags: [crm]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /crm/leads/{leadId}/convert-to-enquiry:
+    post:
+      operationId: convertLeadToEnquiry
+      tags: [crm]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /crm/leads/merge:
+    post:
+      operationId: mergeLeads
+      tags: [crm]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /crm/enquiries:
+    post:
+      operationId: createEnquiry
+      tags: [crm]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /crm/enquiries/{enquiryId}/status:
+    patch:
+      operationId: updateEnquiryStatus
+      tags: [crm]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /crm/enquiries/{enquiryId}/lost:
+    post:
+      operationId: markEnquiryLost
+      tags: [crm]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /crm/enquiries/{enquiryId}/lines:
+    post:
+      operationId: addEnquiryLine
+      tags: [crm]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /crm/customers:
+    post:
+      operationId: createCustomer
+      tags: [crm]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /crm/customers/{customerId}:
+    patch:
+      operationId: updateCustomer
+      tags: [crm]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /crm/customers/{customerId}/family-members:
+    post:
+      operationId: addFamilyMember
+      tags: [crm]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /crm/customers/{customerId}/addresses:
+    post:
+      operationId: addCustomerAddress
+      tags: [crm]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /crm/customers/{customerId}/360:
+    get:
+      operationId: getCustomer360
+      tags: [crm]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /crm/followups:
+    post:
+      operationId: scheduleFollowup
+      tags: [crm]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /crm/followups/{followupId}/complete:
+    post:
+      operationId: completeFollowup
+      tags: [crm]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /crm/followups/{followupId}/reschedule:
+    post:
+      operationId: rescheduleFollowup
+      tags: [crm]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /crm/followups/overdue:
+    get:
+      operationId: listOverdueFollowups
+      tags: [crm]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /crm/communications:
+    post:
+      operationId: recordCommunication
+      tags: [crm]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /crm/communications/customer/{customerId}:
+    get:
+      operationId: listCustomerCommunications
+      tags: [crm]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /sales/quotations:
+    post:
+      operationId: createQuotation
+      tags: [sales]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /sales/quotations/{quotationId}/revise:
+    post:
+      operationId: reviseQuotation
+      tags: [sales]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /sales/quotations/{quotationId}/submit-for-approval:
+    post:
+      operationId: submitQuotationForApproval
+      tags: [sales]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /sales/quotations/{quotationId}/accept:
+    post:
+      operationId: acceptQuotation
+      tags: [sales]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /sales/test-drives:
+    post:
+      operationId: requestTestDrive
+      tags: [sales]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /sales/test-drives/{testDriveId}/schedule:
+    post:
+      operationId: scheduleTestDrive
+      tags: [sales]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /sales/test-drives/{testDriveId}/complete:
+    post:
+      operationId: completeTestDrive
+      tags: [sales]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /sales/test-drives/{testDriveId}/feedback:
+    post:
+      operationId: recordTestDriveFeedback
+      tags: [sales]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /sales/exchanges:
+    post:
+      operationId: evaluateExchange
+      tags: [sales]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /sales/exchanges/{exchangeId}/approve-valuation:
+    post:
+      operationId: approveExchangeValuation
+      tags: [sales]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /sales/exchanges/{exchangeId}/settle:
+    post:
+      operationId: settleExchange
+      tags: [sales]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /sales/bookings:
+    post:
+      operationId: createBooking
+      tags: [sales]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /sales/bookings/{bookingId}/confirm:
+    post:
+      operationId: confirmBooking
+      tags: [sales]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /sales/bookings/{bookingId}/cancel:
+    post:
+      operationId: cancelBooking
+      tags: [sales]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /sales/bookings/{bookingId}/collect-amount:
+    post:
+      operationId: collectBookingAmount
+      tags: [sales]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /sales/bookings/{bookingId}/retail-commitment:
+    post:
+      operationId: createRetailCommitment
+      tags: [sales]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /sales/targets:
+    post:
+      operationId: setTarget
+      tags: [sales]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /sales/targets:
+    get:
+      operationId: listTargets
+      tags: [sales]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /stock/catalog:
+    post:
+      operationId: upsertCatalog
+      tags: [stock]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /stock/catalog:
+    get:
+      operationId: listCatalog
+      tags: [stock]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /stock/vehicles:
+    post:
+      operationId: receiveStock
+      tags: [stock]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /stock/vehicles/{vehicleInventoryId}/move-yard:
+    post:
+      operationId: moveYard
+      tags: [stock]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /stock/vehicles/{vehicleInventoryId}/damage:
+    post:
+      operationId: recordDamage
+      tags: [stock]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /stock/vehicles/aging-report:
+    get:
+      operationId: agingReport
+      tags: [stock]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /stock/allocations/request:
+    post:
+      operationId: requestAllocation
+      tags: [stock]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /stock/allocations/allocate-vin:
+    post:
+      operationId: allocateVin
+      tags: [stock]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /stock/allocations/{allocationId}/block:
+    post:
+      operationId: blockAllocation
+      tags: [stock]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /stock/allocations/{allocationId}/release:
+    post:
+      operationId: releaseAllocation
+      tags: [stock]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /stock/allocations/suggest-priority:
+    get:
+      operationId: suggestAllocationPriority
+      tags: [stock]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /stock/transits:
+    post:
+      operationId: createTransit
+      tags: [stock]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /stock/transits/{transitId}/status:
+    patch:
+      operationId: updateTransitStatus
+      tags: [stock]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /stock/pdi/start:
+    post:
+      operationId: startPdi
+      tags: [stock]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /stock/pdi/{pdiId}/complete:
+    post:
+      operationId: completePdi
+      tags: [stock]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /finance/lenders:
+    post:
+      operationId: createLender
+      tags: [finance]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /finance/lenders:
+    get:
+      operationId: listLenders
+      tags: [finance]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /finance/loan-applications:
+    post:
+      operationId: submitLoanApplication
+      tags: [finance]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /finance/loan-applications/{applicationId}/cibil-check:
+    post:
+      operationId: cibilCheck
+      tags: [finance]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /finance/loan-applications/{applicationId}/approve:
+    post:
+      operationId: approveLoan
+      tags: [finance]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /finance/loan-applications/{applicationId}/sanction:
+    post:
+      operationId: sanctionLoan
+      tags: [finance]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /finance/loan-applications/{applicationId}/disburse:
+    post:
+      operationId: disburseLoan
+      tags: [finance]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /finance/loan-applications/{applicationId}/settle:
+    post:
+      operationId: settleLoan
+      tags: [finance]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /finance/loan-applications/{applicationId}/commission:
+    post:
+      operationId: bookLoanCommission
+      tags: [finance]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /insurance/quotes:
+    post:
+      operationId: createInsuranceQuote
+      tags: [insurance]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /insurance/quotes/{quoteId}/accept:
+    post:
+      operationId: acceptInsuranceQuote
+      tags: [insurance]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /insurance/policies:
+    post:
+      operationId: issuePolicy
+      tags: [insurance]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /insurance/policies/{policyId}/cancel:
+    post:
+      operationId: cancelPolicy
+      tags: [insurance]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /insurance/claims:
+    post:
+      operationId: raiseClaim
+      tags: [insurance]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /insurance/claims/{claimId}/status:
+    patch:
+      operationId: updateClaimStatus
+      tags: [insurance]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /insurance/renewals:
+    post:
+      operationId: scheduleRenewal
+      tags: [insurance]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /insurance/renewals/{renewalId}/status:
+    patch:
+      operationId: markRenewal
+      tags: [insurance]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /rto/registrations:
+    post:
+      operationId: submitRegistration
+      tags: [rto]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /rto/registrations/{registrationId}/status:
+    patch:
+      operationId: updateRegistrationStatus
+      tags: [rto]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /rto/hsrp:
+    post:
+      operationId: orderHsrp
+      tags: [rto]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /rto/hsrp/{hsrpId}/fit:
+    post:
+      operationId: fitHsrp
+      tags: [rto]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /rto/hypothecations:
+    post:
+      operationId: createHypothecation
+      tags: [rto]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /rto/hypothecations/{hypothecationId}/status:
+    patch:
+      operationId: updateHypothecationStatus
+      tags: [rto]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /rto/fastags:
+    post:
+      operationId: issueFastag
+      tags: [rto]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /rto/fastags/{fastagId}/activate:
+    post:
+      operationId: activateFastag
+      tags: [rto]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /rto/rc-transfers:
+    post:
+      operationId: initiateRcTransfer
+      tags: [rto]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /rto/rc-transfers/{transferId}/status:
+    patch:
+      operationId: updateRcTransferStatus
+      tags: [rto]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /billing/invoices:
+    post:
+      operationId: createInvoice
+      tags: [billing]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /billing/invoices/{invoiceId}/issue:
+    post:
+      operationId: issueInvoice
+      tags: [billing]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /billing/receipts:
+    post:
+      operationId: createReceipt
+      tags: [billing]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /billing/credit-notes:
+    post:
+      operationId: createCreditNote
+      tags: [billing]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /billing/e-invoices:
+    post:
+      operationId: generateEInvoice
+      tags: [billing]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /delivery/plans:
+    post:
+      operationId: createDeliveryPlan
+      tags: [delivery]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /delivery/plans/{deliveryPlanId}/ready:
+    post:
+      operationId: markDeliveryReady
+      tags: [delivery]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /delivery/appointments:
+    post:
+      operationId: scheduleDeliveryAppointment
+      tags: [delivery]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /delivery/appointments/{appointmentId}/complete:
+    post:
+      operationId: completeDeliveryAppointment
+      tags: [delivery]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /delivery/handovers:
+    post:
+      operationId: completeHandover
+      tags: [delivery]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /delivery/gate-passes:
+    post:
+      operationId: issueGatePass
+      tags: [delivery]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /delivery/gate-passes/{gatePassId}/use:
+    post:
+      operationId: useGatePass
+      tags: [delivery]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /customercare/psf:
+    post:
+      operationId: schedulePsf
+      tags: [customercare]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /customercare/psf/{psfId}/complete:
+    post:
+      operationId: completePsf
+      tags: [customercare]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /customercare/nps:
+    post:
+      operationId: recordNps
+      tags: [customercare]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /customercare/complaints:
+    post:
+      operationId: raiseComplaint
+      tags: [customercare]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /customercare/complaints/{complaintId}/escalate:
+    post:
+      operationId: escalateComplaint
+      tags: [customercare]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /customercare/complaints/{complaintId}/resolve:
+    post:
+      operationId: resolveComplaint
+      tags: [customercare]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /customercare/complaints/{complaintId}/close:
+    post:
+      operationId: closeComplaint
+      tags: [customercare]
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+components:
+  schemas:
+    Uuid: { type: string, format: uuid }
+    IndianMobile: { type: string, pattern: "^\+91[6-9]\d{9}$" }
+    Money: { type: object, required: [currency, paise], properties: { currency: { const: INR }, paise: { type: string, pattern: "^-?\d+$" } } }
+    Envelope: { type: object, properties: { data: true, error: { type: [object, "null"] } } }
+    Lead: { type: object, required: [id, firstName, mobile, source, status], properties: { id: { $ref: "#/components/schemas/Uuid" }, firstName: { type: string }, mobile: { $ref: "#/components/schemas/IndianMobile" }, email: { type: [string, "null"], format: email }, source: { enum: [walk_in, phone, website, marketplace, referral, campaign, social, service, field] }, status: { type: string } } }
+    Enquiry: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, enquiryNumber: { type: string }, status: { type: string } } }
+    Customer: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, customerCode: { type: string }, displayName: { type: string }, mobile: { $ref: "#/components/schemas/IndianMobile" } } }
+    Booking: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, bookingNumber: { type: string }, status: { type: string }, bookedAmount: { $ref: "#/components/schemas/Money" } } }
+    VehicleInventory: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, vin: { type: string }, status: { type: string } } }
+    Invoice: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, invoiceNumber: { type: string }, total: { $ref: "#/components/schemas/Money" } } }
+    Complaint: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, complaintNumber: { type: string }, severity: { enum: [low, medium, high, critical] }, status: { type: string }, slaDueAt: { type: string, format: date-time } } }
