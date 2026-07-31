@@ -1721,6 +1721,102 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Envelope"
+  /marketing/campaigns:
+    get:
+      operationId: listMarketingCampaigns
+      tags: [marketing]
+      parameters:
+        - in: query
+          name: branch
+          schema: { type: string }
+        - in: query
+          name: owner
+          schema: { type: string }
+        - in: query
+          name: status
+          schema: { enum: [active, planned, paused, completed] }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+      responses:
+        '200':
+          description: Marketing campaign list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /hr/employees:
+    get:
+      operationId: listHrEmployees
+      tags: [hr]
+      parameters:
+        - in: query
+          name: branch
+          schema: { type: string }
+        - in: query
+          name: department
+          schema: { type: string }
+        - in: query
+          name: status
+          schema: { enum: [active, probation, notice] }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+      responses:
+        '200':
+          description: HR employee list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /procurement/purchase-orders:
+    get:
+      operationId: listProcurementPurchaseOrders
+      tags: [procurement]
+      parameters:
+        - in: query
+          name: branch
+          schema: { type: string }
+        - in: query
+          name: vendorId
+          schema: { type: string }
+        - in: query
+          name: status
+          schema: { enum: [issued, partially_received, received, closed] }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+      responses:
+        '200':
+          description: Procurement purchase order list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /assets/fixed-assets:
+    get:
+      operationId: listFixedAssets
+      tags: [assets]
+      parameters:
+        - in: query
+          name: branch
+          schema: { type: string }
+        - in: query
+          name: category
+          schema: { type: string }
+        - in: query
+          name: status
+          schema: { enum: [active, maintenance, retired] }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+      responses:
+        '200':
+          description: Fixed asset list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
   /customercare/psf:
     post:
       operationId: schedulePsf
@@ -1859,6 +1955,10 @@ components:
     WorkshopJobCard: { type: object, properties: { id: { type: string }, roNumber: { type: string }, customer: { type: string }, vehicle: { type: string }, regNo: { type: string }, advisor: { type: string }, technician: { type: string }, bay: { type: string }, status: { type: string }, estimate: { type: number } } }
     WorkshopBay: { type: object, properties: { id: { type: string }, name: { type: string }, technician: { type: string }, jobCardId: { type: string }, utilization: { type: number }, status: { type: string } } }
     WarrantyClaim: { type: object, properties: { id: { type: string }, jobCardId: { type: string }, customer: { type: string }, vehicle: { type: string }, component: { type: string }, amount: { type: number }, oemReference: { type: string }, status: { type: string }, ageingDays: { type: integer } } }
+    MarketingCampaign: { type: object, properties: { id: { type: string }, name: { type: string }, branch: { type: string }, channel: { type: string }, status: { enum: [active, planned, paused, completed] }, owner: { type: string }, budget: { type: number }, spend: { type: number }, leads: { type: integer }, bookings: { type: integer }, cpl: { type: number }, roi: { type: number } } }
+    HrEmployee: { type: object, properties: { id: { type: string }, employeeCode: { type: string }, name: { type: string }, branch: { type: string }, department: { type: string }, role: { type: string }, manager: { type: string }, status: { enum: [active, probation, notice] }, attendancePercent: { type: number }, ctc: { type: number } } }
+    ProcurementPurchaseOrder: { type: object, properties: { id: { type: string }, vendorId: { type: string }, vendor: { type: string }, branch: { type: string }, category: { type: string }, orderDate: { type: string, format: date }, expectedDate: { type: string, format: date }, amount: { type: number }, receivedValue: { type: number }, status: { enum: [issued, partially_received, received, closed] }, buyer: { type: string } } }
+    FixedAsset: { type: object, properties: { id: { type: string }, assetTag: { type: string }, name: { type: string }, category: { type: string }, branch: { type: string }, custodian: { type: string }, purchaseDate: { type: string, format: date }, acquisitionValue: { type: number }, bookValue: { type: number }, status: { enum: [active, maintenance, retired] }, insuranceDue: { type: string, format: date } } }
     VehicleInventory: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, vin: { type: string }, status: { type: string } } }
     LoanApplication: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, status: { type: string }, amount: { $ref: "#/components/schemas/Money" } } }
     InsurancePolicy: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, policyNumber: { type: string }, status: { type: string } } }

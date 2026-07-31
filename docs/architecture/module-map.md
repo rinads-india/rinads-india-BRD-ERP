@@ -27,6 +27,10 @@ surface. Cross-domain automation flows through events, workflow, and the outbox.
 | Delivery domain | `packages/domain-delivery` | Delivery planning, checklist, handover, post-delivery readiness. |
 | Customer Care domain | `packages/domain-customercare` | PSF, NPS/CSI, complaints, escalations, resolutions. |
 | Workshop portal foundation | `apps/web/src/app/(portals)/workshop` | Wave 2 service dashboard, appointments, job cards, bay board, warranty UI, and OpenAPI anchors. |
+| Marketing portal foundation | `apps/web/src/app/(portals)/marketing` | Wave 3 campaign dashboard, campaign detail, event pipeline, attribution UI, fixture seed data, and OpenAPI/API anchors. |
+| HR portal foundation | `apps/web/src/app/(portals)/hr` | Wave 3 headcount, attendance, leave, payroll, employee, and recruitment UI with fixture seed data and API anchors. |
+| Procurement portal foundation | `apps/web/src/app/(portals)/procurement` | Wave 3 purchase-to-pay UI covering vendors, requisitions, purchase orders, GRNs, payments, and API anchors. |
+| Assets portal foundation | `apps/web/src/app/(portals)/assets` | Wave 3 fixed assets, demo fleet, facilities maintenance, IT inventory UI, fixture seed data, and API anchors. |
 | Configuration | `packages/config` | Environment and application configuration helpers. |
 | Infrastructure | `infra` | Docker, Kubernetes, CI/CD, and local platform scaffolding. |
 | Architecture decisions | `docs/adr` | ADRs for modular monolith, tenancy, events, RBAC/ABAC, Drizzle, and sales spine. |
@@ -66,15 +70,29 @@ The workshop module foundation is delivered as an in-progress Wave 2 surface:
 - OpenAPI anchors: `/workshop/dashboard`, `/workshop/appointments`, `/workshop/job-cards`, `/workshop/bays`, `/workshop/warranty`
 - ADR: [0008-workshop-module.md](../adr/0008-workshop-module.md)
 
+## Wave 3 back-office foundation
+
+Wave 3 delivers fixture-backed back-office portals and v1 API anchors while domain packages land in parallel:
+
+- Marketing UI: `/marketing`, `/marketing/campaigns`, `/marketing/campaigns/[id]`, `/marketing/events`, `/marketing/attribution`
+- HR UI: `/hr`, `/hr/employees`, `/hr/attendance`, `/hr/leave`, `/hr/payroll`, `/hr/recruitment`
+- Procurement UI: `/procurement`, `/procurement/vendors`, `/procurement/requisitions`, `/procurement/orders`, `/procurement/grn`, `/procurement/payments`
+- Assets UI: `/assets`, `/assets/register`, `/assets/demo-fleet`, `/assets/facilities`, `/assets/it`
+- Seed data: `apps/web/src/lib/fixtures/{marketing,hr,procurement,assets}.ts`
+- API anchors: `/api/v1/marketing/campaigns`, `/api/v1/hr/employees`, `/api/v1/procurement/purchase-orders`, `/api/v1/assets/fixed-assets`
+- OpenAPI anchors: `/marketing/campaigns`, `/hr/employees`, `/procurement/purchase-orders`, `/assets/fixed-assets`
+- ADR: [0009-wave3-backoffice.md](../adr/0009-wave3-backoffice.md)
+
 ## Future wave modules
 
 | Wave | Candidate modules |
 | --- | --- |
 | Wave 2 | Workshop service foundation delivered; repair orders/job cards, warranty, parts counter, service appointments, and service billing domain hardening in progress. |
-| Wave 3 | OEM integrations, DMS adapters, telephony/WhatsApp providers, payment gateways, marketplace lead ingestion. |
-| Wave 4 | Advanced analytics, forecasting, incentive simulation, AI lead scoring, anomaly detection, executive BI. |
-| Wave 5 | Customer portal/mobile app, loyalty, referral programs, owner community, campaign automation. |
-| Wave 6 | Multi-country localization, group consolidation, franchise benchmarking, external partner APIs. |
+| Wave 3 | Back-office portal foundation delivered; marketing, HR, procurement, and assets domain hardening in progress. |
+| Wave 4 | OEM integrations, DMS adapters, telephony/WhatsApp providers, payment gateways, marketplace lead ingestion. |
+| Wave 5 | Advanced analytics, forecasting, incentive simulation, AI lead scoring, anomaly detection, executive BI. |
+| Wave 6 | Customer portal/mobile app, loyalty, referral programs, owner community, campaign automation. |
+| Wave 7 | Multi-country localization, group consolidation, franchise benchmarking, external partner APIs. |
 
 ## Integration seams
 

@@ -3,14 +3,21 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   BarChart3,
+  Banknote,
   Building2,
   CalendarCheck2,
   CarFront,
   ClipboardList,
+  CreditCard,
   Gauge,
   Headphones,
   LayoutDashboard,
+  Laptop,
+  Megaphone,
+  PackageCheck,
   ShieldCheck,
+  ShoppingCart,
+  UserCheck,
   UsersRound,
   Wrench,
   X,
@@ -47,6 +54,46 @@ const sections = [
       { label: 'Job Cards', href: '/workshop/job-cards', icon: ClipboardList },
       { label: 'Bays', href: '/workshop/bays', icon: Gauge },
       { label: 'Warranty', href: '/workshop/warranty', icon: ShieldCheck },
+    ],
+  },
+  {
+    title: 'Marketing',
+    items: [
+      { label: 'Dashboard', href: '/marketing', icon: Megaphone },
+      { label: 'Campaigns', href: '/marketing/campaigns', icon: ClipboardList },
+      { label: 'Events', href: '/marketing/events', icon: CalendarCheck2 },
+      { label: 'Attribution', href: '/marketing/attribution', icon: BarChart3 },
+    ],
+  },
+  {
+    title: 'HR',
+    items: [
+      { label: 'Dashboard', href: '/hr', icon: UsersRound },
+      { label: 'Employees', href: '/hr/employees', icon: UserCheck },
+      { label: 'Attendance', href: '/hr/attendance', icon: CalendarCheck2 },
+      { label: 'Payroll', href: '/hr/payroll', icon: Banknote },
+      { label: 'Recruitment', href: '/hr/recruitment', icon: ClipboardList },
+    ],
+  },
+  {
+    title: 'Procurement',
+    items: [
+      { label: 'Dashboard', href: '/procurement', icon: ShoppingCart },
+      { label: 'Vendors', href: '/procurement/vendors', icon: Building2 },
+      { label: 'Requisitions', href: '/procurement/requisitions', icon: ClipboardList },
+      { label: 'Orders', href: '/procurement/orders', icon: ShoppingCart },
+      { label: 'GRN', href: '/procurement/grn', icon: PackageCheck },
+      { label: 'Payments', href: '/procurement/payments', icon: CreditCard },
+    ],
+  },
+  {
+    title: 'Assets',
+    items: [
+      { label: 'Dashboard', href: '/assets', icon: Building2 },
+      { label: 'Register', href: '/assets/register', icon: ClipboardList },
+      { label: 'Demo fleet', href: '/assets/demo-fleet', icon: CarFront },
+      { label: 'Facilities', href: '/assets/facilities', icon: Wrench },
+      { label: 'IT assets', href: '/assets/it', icon: Laptop },
     ],
   },
   {

@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
     '@brd-one/domain-finance',
     '@brd-one/domain-insurance',
     '@brd-one/domain-platform',
+    '@brd-one/domain-procurement',
     '@brd-one/domain-rto',
     '@brd-one/domain-sales',
     '@brd-one/domain-stock',
