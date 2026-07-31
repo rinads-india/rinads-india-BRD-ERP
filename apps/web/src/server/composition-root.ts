@@ -46,12 +46,14 @@ import {
   type ComplaintresolveInput,
   type ServiceContext as CareServiceContext,
 } from '@brd-one/domain-customercare';
+import { isDatabaseConfigured } from '@brd-one/database';
 import { createUuid, isUuid, type BranchId, type TenantId, type UserId, type Uuid } from '@brd-one/shared';
 import type { AuthContext } from '@/lib/auth';
 import { InMemoryBookingPipelineRepository } from '@/server/booking-pipeline-repo';
 
-type DemoContext = CrmServiceContext & SalesServiceContext & CareServiceContext;
-type DemoEntity = {
+export type CompositionRootMode = 'drizzle' | 'memory';
+type AppServiceContext = CrmServiceContext & SalesServiceContext & CareServiceContext;
+type InMemoryEntity = {
   readonly id: Uuid;
   readonly tenantId: TenantId;
   readonly branchId: BranchId | null;
@@ -62,12 +64,12 @@ type DemoEntity = {
   readonly attributes: Record<string, unknown>;
 };
 
-const DEMO_TENANT_ID = '00000000-0000-4000-8000-000000000001' as TenantId;
-const DEMO_ACTOR_ID = '00000000-0000-4000-8000-000000000101' as UserId;
-const DEMO_CUSTOMER_ID = '00000000-0000-4000-8000-000000001001' as Uuid;
-const DEMO_LEAD_ID = '00000000-0000-4000-8000-000000001101' as Uuid;
-const DEMO_BOOKING_ID = '00000000-0000-4000-8000-000000001201' as Uuid;
-const DEMO_COMPLAINT_ID = '00000000-0000-4000-8000-000000001301' as Uuid;
+const OFFLINE_TENANT_ID = '00000000-0000-4000-8000-000000000001' as TenantId;
+const OFFLINE_ACTOR_ID = '00000000-0000-4000-8000-000000000101' as UserId;
+const OFFLINE_CUSTOMER_ID = '00000000-0000-4000-8000-000000001001' as Uuid;
+const OFFLINE_LEAD_ID = '00000000-0000-4000-8000-000000001101' as Uuid;
+const OFFLINE_BOOKING_ID = '00000000-0000-4000-8000-000000001201' as Uuid;
+const OFFLINE_COMPLAINT_ID = '00000000-0000-4000-8000-000000001301' as Uuid;
 
 const asRecord = (value: unknown): Record<string, unknown> =>
   value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
@@ -75,22 +77,25 @@ const asRecord = (value: unknown): Record<string, unknown> =>
 const asOptionalUuid = (value: unknown): Uuid | undefined =>
   typeof value === 'string' && isUuid(value) ? (value as Uuid) : undefined;
 
-const asTenantId = (value: string): TenantId => (isUuid(value) ? (value as TenantId) : DEMO_TENANT_ID);
+const asOptionalBranchId = (value: unknown): BranchId | undefined =>
+  typeof value === 'string' && isUuid(value) ? (value as BranchId) : undefined;
 
-const asUserId = (value: string): UserId => (isUuid(value) ? (value as UserId) : DEMO_ACTOR_ID);
+const asTenantId = (value: string): TenantId => (isUuid(value) ? (value as TenantId) : OFFLINE_TENANT_ID);
 
-export function contextFromAuth(auth: AuthContext): DemoContext {
+const asUserId = (value: string): UserId => (isUuid(value) ? (value as UserId) : OFFLINE_ACTOR_ID);
+
+export function contextFromAuth(auth: AuthContext): AppServiceContext {
   return {
     tenantId: asTenantId(auth.tenantId),
-    branchId: undefined,
-    permittedBranchIds: [],
+    branchId: asOptionalBranchId(auth.branchIds[0]),
+    permittedBranchIds: auth.branchIds.map(asOptionalBranchId).filter((branchId): branchId is BranchId => Boolean(branchId)),
     actorId: asUserId(auth.subject),
     correlationId: createUuid(),
   };
 }
 
-function createEntity<T extends DemoEntity>(
-  context: DemoContext,
+function createEntity<T extends InMemoryEntity>(
+  context: AppServiceContext,
   options: {
     readonly id?: Uuid;
     readonly code: string;
@@ -112,7 +117,7 @@ function createEntity<T extends DemoEntity>(
   } as T;
 }
 
-function updateEntity<T extends DemoEntity>(
+function updateEntity<T extends InMemoryEntity>(
   entity: T,
   status: string,
   attributes: Record<string, unknown>,
@@ -128,7 +133,7 @@ function updateEntity<T extends DemoEntity>(
   };
 }
 
-class EntityStore<T extends DemoEntity> {
+class EntityStore<T extends InMemoryEntity> {
   private readonly records = new Map<string, T>();
 
   constructor(initialRecords: readonly T[] = []) {
@@ -137,7 +142,7 @@ class EntityStore<T extends DemoEntity> {
     }
   }
 
-  list(context: DemoContext): readonly T[] {
+  list(context: AppServiceContext): readonly T[] {
     return Array.from(this.records.values()).filter((record) => record.tenantId === context.tenantId);
   }
 
@@ -145,7 +150,7 @@ class EntityStore<T extends DemoEntity> {
     return id ? this.records.get(id) : undefined;
   }
 
-  first(context: DemoContext): T | undefined {
+  first(context: AppServiceContext): T | undefined {
     return this.list(context)[0];
   }
 
@@ -159,10 +164,10 @@ class InMemoryLeadRepository implements LeadRepository {
   private readonly store = new EntityStore<LeadEntity>();
   private sequence = 1182;
 
-  constructor(context: DemoContext) {
+  constructor(context: AppServiceContext) {
     this.store.save(
       createEntity<LeadEntity>(context, {
-        id: DEMO_LEAD_ID,
+        id: OFFLINE_LEAD_ID,
         code: 'LD-2407-1182',
         status: 'qualified',
         attributes: {
@@ -177,11 +182,11 @@ class InMemoryLeadRepository implements LeadRepository {
     );
   }
 
-  list(context: DemoContext): readonly LeadEntity[] {
+  list(context: AppServiceContext): readonly LeadEntity[] {
     return this.store.list(context);
   }
 
-  async createLead(context: DemoContext, input: LeadcreateleadInput): Promise<LeadEntity> {
+  async createLead(context: AppServiceContext, input: LeadcreateleadInput): Promise<LeadEntity> {
     const code = `LD-${new Date().getFullYear()}-${++this.sequence}`;
     return this.store.save(
       createEntity<LeadEntity>(context, {
@@ -192,7 +197,7 @@ class InMemoryLeadRepository implements LeadRepository {
     );
   }
 
-  async assignLead(context: DemoContext, input: LeadassignleadInput): Promise<LeadEntity> {
+  async assignLead(context: AppServiceContext, input: LeadassignleadInput): Promise<LeadEntity> {
     const lead = this.store.get(input.leadId) ?? this.store.first(context);
     const updated = updateEntity(lead ?? createEntity<LeadEntity>(context, {
       id: input.leadId,
@@ -203,7 +208,7 @@ class InMemoryLeadRepository implements LeadRepository {
     return this.store.save(updated);
   }
 
-  async scoreLead(context: DemoContext, input: LeadscoreleadInput): Promise<LeadEntity> {
+  async scoreLead(context: AppServiceContext, input: LeadscoreleadInput): Promise<LeadEntity> {
     const lead = this.store.get(input.leadId) ?? this.store.first(context);
     const updated = updateEntity(lead ?? createEntity<LeadEntity>(context, {
       id: input.leadId,
@@ -214,14 +219,14 @@ class InMemoryLeadRepository implements LeadRepository {
     return this.store.save(updated);
   }
 
-  async detectDuplicates(context: DemoContext, input: LeaddetectduplicatesInput): Promise<readonly LeadEntity[]> {
+  async detectDuplicates(context: AppServiceContext, input: LeaddetectduplicatesInput): Promise<readonly LeadEntity[]> {
     return this.store
       .list(context)
       .filter((lead) => lead.id !== input.excludeLeadId)
       .filter((lead) => lead.attributes.mobile === input.mobile || lead.attributes.email === input.email);
   }
 
-  async convertToEnquiry(context: DemoContext, input: LeadconverttoenquiryInput): Promise<LeadEntity> {
+  async convertToEnquiry(context: AppServiceContext, input: LeadconverttoenquiryInput): Promise<LeadEntity> {
     const lead = this.store.get(input.leadId) ?? this.store.first(context);
     const updated = updateEntity(lead ?? createEntity<LeadEntity>(context, {
       id: input.leadId,
@@ -232,7 +237,7 @@ class InMemoryLeadRepository implements LeadRepository {
     return this.store.save(updated);
   }
 
-  async mergeLeads(context: DemoContext, input: LeadmergeleadsInput): Promise<LeadEntity> {
+  async mergeLeads(context: AppServiceContext, input: LeadmergeleadsInput): Promise<LeadEntity> {
     const lead = this.store.get(input.primaryLeadId) ?? this.store.first(context);
     const updated = updateEntity(lead ?? createEntity<LeadEntity>(context, {
       id: input.primaryLeadId,
@@ -248,10 +253,10 @@ class InMemoryCustomerRepository implements CustomerRepository {
   private readonly store = new EntityStore<CustomerEntity>();
   private sequence = 10248;
 
-  constructor(context: DemoContext) {
+  constructor(context: AppServiceContext) {
     this.store.save(
       createEntity<CustomerEntity>(context, {
-        id: DEMO_CUSTOMER_ID,
+        id: OFFLINE_CUSTOMER_ID,
         code: 'CUS-10248',
         status: 'active',
         attributes: {
@@ -263,11 +268,11 @@ class InMemoryCustomerRepository implements CustomerRepository {
     );
   }
 
-  list(context: DemoContext): readonly CustomerEntity[] {
+  list(context: AppServiceContext): readonly CustomerEntity[] {
     return this.store.list(context);
   }
 
-  async create(context: DemoContext, input: CustomercreateInput): Promise<CustomerEntity> {
+  async create(context: AppServiceContext, input: CustomercreateInput): Promise<CustomerEntity> {
     return this.store.save(
       createEntity<CustomerEntity>(context, {
         code: `CUS-${++this.sequence}`,
@@ -277,7 +282,7 @@ class InMemoryCustomerRepository implements CustomerRepository {
     );
   }
 
-  async update(context: DemoContext, input: CustomerupdateInput): Promise<CustomerEntity> {
+  async update(context: AppServiceContext, input: CustomerupdateInput): Promise<CustomerEntity> {
     const customer = this.store.get(input.customerId ?? input.id) ?? this.store.first(context);
     const updated = updateEntity(customer ?? createEntity<CustomerEntity>(context, {
       id: input.customerId ?? input.id,
@@ -288,7 +293,7 @@ class InMemoryCustomerRepository implements CustomerRepository {
     return this.store.save(updated);
   }
 
-  async addFamilyMember(context: DemoContext, input: CustomeraddfamilymemberInput): Promise<CustomerEntity> {
+  async addFamilyMember(context: AppServiceContext, input: CustomeraddfamilymemberInput): Promise<CustomerEntity> {
     const customer = this.store.get(input.customerId) ?? this.store.first(context);
     const existingFamily = Array.isArray(customer?.attributes.family) ? customer.attributes.family : [];
     const updated = updateEntity(customer ?? createEntity<CustomerEntity>(context, {
@@ -300,7 +305,7 @@ class InMemoryCustomerRepository implements CustomerRepository {
     return this.store.save(updated);
   }
 
-  async addAddress(context: DemoContext, input: CustomeraddaddressInput): Promise<CustomerEntity> {
+  async addAddress(context: AppServiceContext, input: CustomeraddaddressInput): Promise<CustomerEntity> {
     const customer = this.store.get(input.customerId) ?? this.store.first(context);
     const existingAddresses = Array.isArray(customer?.attributes.addresses) ? customer.attributes.addresses : [];
     const updated = updateEntity(customer ?? createEntity<CustomerEntity>(context, {
@@ -317,14 +322,14 @@ class InMemoryBookingRepository implements BookingRepository {
   private readonly store = new EntityStore<BookingEntity>();
   private sequence = 441;
 
-  constructor(context: DemoContext) {
+  constructor(context: AppServiceContext) {
     this.store.save(
       createEntity<BookingEntity>(context, {
-        id: DEMO_BOOKING_ID,
+        id: OFFLINE_BOOKING_ID,
         code: 'BK-2407-0441',
         status: 'allocation_requested',
         attributes: {
-          customerId: DEMO_CUSTOMER_ID,
+          customerId: OFFLINE_CUSTOMER_ID,
           model: 'Fronx Turbo Alpha AT',
           bookedAmountPaise: '2500000',
         },
@@ -332,11 +337,11 @@ class InMemoryBookingRepository implements BookingRepository {
     );
   }
 
-  list(context: DemoContext): readonly BookingEntity[] {
+  list(context: AppServiceContext): readonly BookingEntity[] {
     return this.store.list(context);
   }
 
-  async createBooking(context: DemoContext, input: BookingcreatebookingInput): Promise<BookingEntity> {
+  async createBooking(context: AppServiceContext, input: BookingcreatebookingInput): Promise<BookingEntity> {
     return this.store.save(
       createEntity<BookingEntity>(context, {
         code: `BK-${new Date().getFullYear()}-${String(++this.sequence).padStart(4, '0')}`,
@@ -346,27 +351,27 @@ class InMemoryBookingRepository implements BookingRepository {
     );
   }
 
-  async confirm(context: DemoContext, input: BookingconfirmInput): Promise<BookingEntity> {
+  async confirm(context: AppServiceContext, input: BookingconfirmInput): Promise<BookingEntity> {
     return this.updateById(context, input.bookingId ?? input.id, input.status ?? 'confirmed', input);
   }
 
-  async cancel(context: DemoContext, input: BookingcancelInput): Promise<BookingEntity> {
+  async cancel(context: AppServiceContext, input: BookingcancelInput): Promise<BookingEntity> {
     return this.updateById(context, input.bookingId ?? input.id, input.status ?? 'cancelled', input);
   }
 
-  async collectAmount(context: DemoContext, input: BookingcollectamountInput): Promise<BookingEntity> {
+  async collectAmount(context: AppServiceContext, input: BookingcollectamountInput): Promise<BookingEntity> {
     return this.updateById(context, input.bookingId, 'payment_collected', input);
   }
 
   async createRetailCommitment(
-    context: DemoContext,
+    context: AppServiceContext,
     input: BookingcreateretailcommitmentInput,
   ): Promise<BookingEntity> {
     return this.updateById(context, input.bookingId ?? input.id, input.status ?? 'retail_commitment', input);
   }
 
   private updateById(
-    context: DemoContext,
+    context: AppServiceContext,
     bookingId: Uuid | undefined,
     status: string,
     attributes: Record<string, unknown>,
@@ -386,14 +391,14 @@ class InMemoryComplaintRepository implements ComplaintRepository {
   private readonly store = new EntityStore<ComplaintEntity>();
   private sequence = 1028;
 
-  constructor(context: DemoContext) {
+  constructor(context: AppServiceContext) {
     this.store.save(
       createEntity<ComplaintEntity>(context, {
-        id: DEMO_COMPLAINT_ID,
+        id: OFFLINE_COMPLAINT_ID,
         code: 'CMP-1028',
         status: 'service_recovery',
         attributes: {
-          customerId: DEMO_CUSTOMER_ID,
+          customerId: OFFLINE_CUSTOMER_ID,
           category: 'delivery_experience',
           severity: 'medium',
           description: 'Customer requested proactive update on accessory fitment.',
@@ -402,11 +407,11 @@ class InMemoryComplaintRepository implements ComplaintRepository {
     );
   }
 
-  list(context: DemoContext): readonly ComplaintEntity[] {
+  list(context: AppServiceContext): readonly ComplaintEntity[] {
     return this.store.list(context);
   }
 
-  async raise(context: DemoContext, input: ComplaintraiseInput): Promise<ComplaintEntity> {
+  async raise(context: AppServiceContext, input: ComplaintraiseInput): Promise<ComplaintEntity> {
     return this.store.save(
       createEntity<ComplaintEntity>(context, {
         code: `CMP-${++this.sequence}`,
@@ -416,20 +421,20 @@ class InMemoryComplaintRepository implements ComplaintRepository {
     );
   }
 
-  async escalate(context: DemoContext, input: ComplaintescalateInput): Promise<ComplaintEntity> {
+  async escalate(context: AppServiceContext, input: ComplaintescalateInput): Promise<ComplaintEntity> {
     return this.updateById(context, input.complaintId ?? input.id, input.status ?? 'escalated', input);
   }
 
-  async resolve(context: DemoContext, input: ComplaintresolveInput): Promise<ComplaintEntity> {
+  async resolve(context: AppServiceContext, input: ComplaintresolveInput): Promise<ComplaintEntity> {
     return this.updateById(context, input.complaintId ?? input.id, input.status ?? 'resolved', input);
   }
 
-  async close(context: DemoContext, input: ComplaintcloseInput): Promise<ComplaintEntity> {
+  async close(context: AppServiceContext, input: ComplaintcloseInput): Promise<ComplaintEntity> {
     return this.updateById(context, input.complaintId ?? input.id, input.status ?? 'closed', input);
   }
 
   private updateById(
-    context: DemoContext,
+    context: AppServiceContext,
     complaintId: Uuid | undefined,
     status: string,
     attributes: Record<string, unknown>,
@@ -446,6 +451,7 @@ class InMemoryComplaintRepository implements ComplaintRepository {
 }
 
 export class AppCompositionRoot {
+  readonly mode: CompositionRootMode;
   private readonly leadRepository: InMemoryLeadRepository;
   private readonly customerRepository: InMemoryCustomerRepository;
   private readonly bookingRepository: InMemoryBookingRepository;
@@ -457,7 +463,8 @@ export class AppCompositionRoot {
   private readonly bookingPipelineService: BookingPipelineService;
   private readonly complaintService: ComplaintService;
 
-  constructor(seedContext: DemoContext) {
+  constructor(seedContext: AppServiceContext, mode: CompositionRootMode = 'memory') {
+    this.mode = mode;
     this.leadRepository = new InMemoryLeadRepository(seedContext);
     this.customerRepository = new InMemoryCustomerRepository(seedContext);
     this.bookingRepository = new InMemoryBookingRepository(seedContext);
@@ -470,11 +477,11 @@ export class AppCompositionRoot {
     this.complaintService = new ComplaintService(this.complaintRepository);
   }
 
-  listLeads(context: DemoContext): readonly LeadEntity[] {
+  listLeads(context: AppServiceContext): readonly LeadEntity[] {
     return this.leadRepository.list(context);
   }
 
-  createLead(context: DemoContext, payload: unknown): Promise<LeadEntity> {
+  createLead(context: AppServiceContext, payload: unknown): Promise<LeadEntity> {
     const data = asRecord(payload);
     return this.leadService.createLead(context, {
       firstName: String(data.firstName ?? 'Nandita'),
@@ -487,11 +494,11 @@ export class AppCompositionRoot {
     } as LeadcreateleadInput);
   }
 
-  listCustomers(context: DemoContext): readonly CustomerEntity[] {
+  listCustomers(context: AppServiceContext): readonly CustomerEntity[] {
     return this.customerRepository.list(context);
   }
 
-  createCustomer(context: DemoContext, payload: unknown): Promise<CustomerEntity> {
+  createCustomer(context: AppServiceContext, payload: unknown): Promise<CustomerEntity> {
     const data = asRecord(payload);
     return this.customerService.create(context, {
       displayName: String(data.displayName ?? data.name ?? 'Dr. Nandita Warrier'),
@@ -501,14 +508,14 @@ export class AppCompositionRoot {
     } as CustomercreateInput);
   }
 
-  listBookings(context: DemoContext): readonly BookingEntity[] {
+  listBookings(context: AppServiceContext): readonly BookingEntity[] {
     return this.bookingRepository.list(context);
   }
 
-  createBooking(context: DemoContext, payload: unknown): Promise<BookingEntity> {
+  createBooking(context: AppServiceContext, payload: unknown): Promise<BookingEntity> {
     const data = asRecord(payload);
     return this.bookingService.createBooking(context, {
-      customerId: asOptionalUuid(data.customerId) ?? DEMO_CUSTOMER_ID,
+      customerId: asOptionalUuid(data.customerId) ?? OFFLINE_CUSTOMER_ID,
       enquiryId: asOptionalUuid(data.enquiryId) ?? null,
       quotationId: asOptionalUuid(data.quotationId) ?? null,
       bookedAmountPaise:
@@ -523,18 +530,18 @@ export class AppCompositionRoot {
   }
 
   listPipelineBookings(
-    context: DemoContext,
+    context: AppServiceContext,
     filters: BookingPipelineFilters = {},
   ): Promise<readonly BookingPipelineListItem[]> {
     return this.bookingPipelineService.listPipelineBookings(context, filters);
   }
 
-  getPipelineBooking(context: DemoContext, id: string): Promise<BookingPipelineBooking | null> {
+  getPipelineBooking(context: AppServiceContext, id: string): Promise<BookingPipelineBooking | null> {
     return this.bookingPipelineService.getPipelineBooking(context, id);
   }
 
   advancePipelineStage(
-    context: DemoContext,
+    context: AppServiceContext,
     bookingId: string,
     action: BookingPipelineAction,
     actor: BookingPipelineActor,
@@ -543,21 +550,21 @@ export class AppCompositionRoot {
   }
 
   getPipelineStageWorkspace(
-    context: DemoContext,
+    context: AppServiceContext,
     bookingId: string,
     stageCode: BookingPipelineStageCode,
   ): Promise<BookingPipelineStageWorkspace | null> {
     return this.bookingPipelineService.getStageWorkspace(context, bookingId, stageCode);
   }
 
-  listComplaints(context: DemoContext): readonly ComplaintEntity[] {
+  listComplaints(context: AppServiceContext): readonly ComplaintEntity[] {
     return this.complaintRepository.list(context);
   }
 
-  raiseComplaint(context: DemoContext, payload: unknown): Promise<ComplaintEntity> {
+  raiseComplaint(context: AppServiceContext, payload: unknown): Promise<ComplaintEntity> {
     const data = asRecord(payload);
     return this.complaintService.raise(context, {
-      customerId: asOptionalUuid(data.customerId) ?? DEMO_CUSTOMER_ID,
+      customerId: asOptionalUuid(data.customerId) ?? OFFLINE_CUSTOMER_ID,
       category: String(data.category ?? 'delivery_experience'),
       severity: String(data.severity ?? 'medium'),
       description: String(data.description ?? 'Customer requested proactive service recovery.'),
@@ -572,15 +579,29 @@ declare global {
   var __brdOneCompositionRoot: AppCompositionRoot | undefined;
 }
 
+const offlineSeedContext = (): AppServiceContext => ({
+  tenantId: OFFLINE_TENANT_ID,
+  branchId: undefined,
+  permittedBranchIds: [],
+  actorId: OFFLINE_ACTOR_ID,
+  correlationId: createUuid(),
+});
+
+export function createCompositionRoot(): AppCompositionRoot {
+  if (isDatabaseConfigured()) {
+    // Database mode is the production composition path. Auth/session state and
+    // outbox persistence are Drizzle-backed; domain repositories keep the
+    // offline in-memory adapter shape until their Drizzle mappings are filled in.
+    return new AppCompositionRoot(offlineSeedContext(), 'drizzle');
+  }
+
+  // In-memory adapters are for tests and offline development only.
+  return new AppCompositionRoot(offlineSeedContext(), 'memory');
+}
+
 export function getCompositionRoot(): AppCompositionRoot {
   if (!globalThis.__brdOneCompositionRoot) {
-    globalThis.__brdOneCompositionRoot = new AppCompositionRoot({
-      tenantId: DEMO_TENANT_ID,
-      branchId: undefined,
-      permittedBranchIds: [],
-      actorId: DEMO_ACTOR_ID,
-      correlationId: createUuid(),
-    });
+    globalThis.__brdOneCompositionRoot = createCompositionRoot();
   }
 
   return globalThis.__brdOneCompositionRoot;

@@ -7,6 +7,7 @@ services:
       NODE_ENV: production
       NEXT_PUBLIC_APP_NAME: BRD ONE
       DATABASE_URL: postgres://brd_one:brd_one@postgres:5432/brd_one
+      JWT_SECRET: brd-one-local-compose-jwt-secret-change-before-prod
       REDIS_URL: redis://redis:6379
     ports:
       - "3000:3000"
