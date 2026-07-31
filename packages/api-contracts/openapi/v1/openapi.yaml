@@ -617,6 +617,88 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Envelope"
+  /bookings/pipeline:
+    get:
+      operationId: listPipelineBookings
+      tags: [sales]
+      parameters:
+        - in: query
+          name: stage
+          schema: { $ref: "#/components/schemas/BookingPipelineStageCode" }
+        - in: query
+          name: status
+          schema: { $ref: "#/components/schemas/BookingPipelineStatus" }
+        - in: query
+          name: branch
+          schema: { type: string }
+        - in: query
+          name: query
+          schema: { type: string }
+      responses:
+        '200':
+          description: Pipeline booking list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /bookings/pipeline/{bookingId}:
+    get:
+      operationId: getPipelineBooking
+      tags: [sales]
+      parameters:
+        - in: path
+          name: bookingId
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Pipeline booking detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /bookings/pipeline/{bookingId}/advance:
+    post:
+      operationId: advancePipelineBookingStage
+      tags: [sales]
+      parameters:
+        - in: path
+          name: bookingId
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BookingPipelineAdvanceCommand"
+      responses:
+        '202':
+          description: Stage action accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /bookings/pipeline/{bookingId}/stages/{stageCode}:
+    get:
+      operationId: getPipelineStageWorkspace
+      tags: [sales]
+      parameters:
+        - in: path
+          name: bookingId
+          required: true
+          schema: { type: string }
+        - in: path
+          name: stageCode
+          required: true
+          schema: { $ref: "#/components/schemas/BookingPipelineStageCode" }
+      responses:
+        '200':
+          description: Pipeline stage workspace
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
   /sales/targets:
     post:
       operationId: setTarget
@@ -1536,6 +1618,109 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Envelope"
+  /workshop/dashboard:
+    get:
+      operationId: getWorkshopDashboard
+      tags: [workshop]
+      responses:
+        '200':
+          description: Workshop KPI dashboard
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /workshop/appointments:
+    get:
+      operationId: listWorkshopAppointments
+      tags: [workshop]
+      responses:
+        '200':
+          description: Service appointment list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+    post:
+      operationId: createWorkshopAppointment
+      tags: [workshop]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
+      responses:
+        '202':
+          description: Appointment accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /workshop/job-cards:
+    get:
+      operationId: listWorkshopJobCards
+      tags: [workshop]
+      responses:
+        '200':
+          description: Workshop job-card list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+    post:
+      operationId: createWorkshopJobCard
+      tags: [workshop]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Command"
+      responses:
+        '202':
+          description: Job card accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /workshop/job-cards/{jobCardId}:
+    get:
+      operationId: getWorkshopJobCard
+      tags: [workshop]
+      parameters:
+        - in: path
+          name: jobCardId
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Workshop job-card detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /workshop/bays:
+    get:
+      operationId: listWorkshopBays
+      tags: [workshop]
+      responses:
+        '200':
+          description: Workshop bay board
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /workshop/warranty:
+    get:
+      operationId: listWorkshopWarrantyClaims
+      tags: [workshop]
+      responses:
+        '200':
+          description: Warranty claim queue
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
   /customercare/psf:
     post:
       operationId: schedulePsf
@@ -1666,6 +1851,14 @@ components:
     Enquiry: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, enquiryNumber: { type: string }, status: { type: string } } }
     Customer: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, customerCode: { type: string }, displayName: { type: string }, mobile: { $ref: "#/components/schemas/IndianMobile" } } }
     Booking: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, bookingNumber: { type: string }, status: { type: string }, bookedAmount: { $ref: "#/components/schemas/Money" } } }
+    BookingPipelineStageCode: { enum: [booking_verification, clearance_allocation, invoicing_accounts, insurance_rto, fitment_pdi, delivery, closed_won] }
+    BookingPipelineStatus: { enum: [complete, in_progress, pending, approved] }
+    BookingPipelineAdvanceCommand: { type: object, properties: { action: { enum: [advance, reopen, block], default: advance }, actor: { type: object, properties: { id: { type: string }, name: { type: string }, role: { type: string } } } } }
+    BookingPipelineListItem: { type: object, required: [id, customer, vehicle, currentStage, status], properties: { id: { type: string }, customer: { type: string }, vehicle: { type: string }, branch: { type: string }, amount: { type: number }, currentStage: { $ref: "#/components/schemas/BookingPipelineStageCode" }, status: { $ref: "#/components/schemas/BookingPipelineStatus" } } }
+    WorkshopAppointment: { type: object, properties: { id: { type: string }, customer: { type: string }, vehicle: { type: string }, regNo: { type: string }, appointmentAt: { type: string, format: date-time }, advisor: { type: string }, status: { type: string } } }
+    WorkshopJobCard: { type: object, properties: { id: { type: string }, roNumber: { type: string }, customer: { type: string }, vehicle: { type: string }, regNo: { type: string }, advisor: { type: string }, technician: { type: string }, bay: { type: string }, status: { type: string }, estimate: { type: number } } }
+    WorkshopBay: { type: object, properties: { id: { type: string }, name: { type: string }, technician: { type: string }, jobCardId: { type: string }, utilization: { type: number }, status: { type: string } } }
+    WarrantyClaim: { type: object, properties: { id: { type: string }, jobCardId: { type: string }, customer: { type: string }, vehicle: { type: string }, component: { type: string }, amount: { type: number }, oemReference: { type: string }, status: { type: string }, ageingDays: { type: integer } } }
     VehicleInventory: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, vin: { type: string }, status: { type: string } } }
     LoanApplication: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, status: { type: string }, amount: { $ref: "#/components/schemas/Money" } } }
     InsurancePolicy: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, policyNumber: { type: string }, status: { type: string } } }

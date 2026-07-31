@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   BarChart3,
   Building2,
+  CalendarCheck2,
   CarFront,
   ClipboardList,
   Gauge,
@@ -11,6 +12,7 @@ import {
   LayoutDashboard,
   ShieldCheck,
   UsersRound,
+  Wrench,
   X,
 } from 'lucide-react';
 import Link from 'next/link';
@@ -35,6 +37,16 @@ const sections = [
       { label: 'Org hierarchy', href: '/admin', icon: Building2 },
       { label: 'Customers', href: '/sales/customers/CUS-10248', icon: UsersRound },
       { label: 'Bookings', href: '/sales/bookings', icon: CarFront },
+    ],
+  },
+  {
+    title: 'Workshop',
+    items: [
+      { label: 'Dashboard', href: '/workshop', icon: Wrench },
+      { label: 'Appointments', href: '/workshop/appointments', icon: CalendarCheck2 },
+      { label: 'Job Cards', href: '/workshop/job-cards', icon: ClipboardList },
+      { label: 'Bays', href: '/workshop/bays', icon: Gauge },
+      { label: 'Warranty', href: '/workshop/warranty', icon: ShieldCheck },
     ],
   },
   {

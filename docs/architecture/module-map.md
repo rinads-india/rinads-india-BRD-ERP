@@ -26,6 +26,7 @@ surface. Cross-domain automation flows through events, workflow, and the outbox.
 | Billing domain | `packages/domain-billing` | Invoices, invoice lines, accounts extensions, tax-ready billing records. |
 | Delivery domain | `packages/domain-delivery` | Delivery planning, checklist, handover, post-delivery readiness. |
 | Customer Care domain | `packages/domain-customercare` | PSF, NPS/CSI, complaints, escalations, resolutions. |
+| Workshop portal foundation | `apps/web/src/app/(portals)/workshop` | Wave 2 service dashboard, appointments, job cards, bay board, warranty UI, and OpenAPI anchors. |
 | Configuration | `packages/config` | Environment and application configuration helpers. |
 | Infrastructure | `infra` | Docker, Kubernetes, CI/CD, and local platform scaffolding. |
 | Architecture decisions | `docs/adr` | ADRs for modular monolith, tenancy, events, RBAC/ABAC, Drizzle, and sales spine. |
@@ -52,14 +53,24 @@ Operational booking-to-delivery uses a 7-stage GHL pipeline UI with nested 12 op
 
 - Workflow: `packages/workflow/src/definitions/booking-delivery-pipeline.ts`
 - Constants: `BOOKING_PIPELINE_STAGES` / `OPTIMIZED_PROCESS_ACTIVITIES` in `@brd-one/shared`
+- Domain/API seam: `BookingPipelineService`, `BookingPipelineRepository`, `/api/v1/bookings/pipeline`
 - UI: `/sales/bookings` and `/sales/bookings/[id]/{verification|clearance|invoicing|insurance-rto|fitment-pdi|delivery|closed-won}`
 - ADR: [0007-booking-delivery-pipeline.md](../adr/0007-booking-delivery-pipeline.md)
+
+## Wave 2 workshop foundation
+
+The workshop module foundation is delivered as an in-progress Wave 2 surface:
+
+- UI: `/workshop`, `/workshop/appointments`, `/workshop/job-cards`, `/workshop/job-cards/[id]`, `/workshop/bays`, `/workshop/warranty`
+- Seed data: `apps/web/src/lib/fixtures/workshop.ts`
+- OpenAPI anchors: `/workshop/dashboard`, `/workshop/appointments`, `/workshop/job-cards`, `/workshop/bays`, `/workshop/warranty`
+- ADR: [0008-workshop-module.md](../adr/0008-workshop-module.md)
 
 ## Future wave modules
 
 | Wave | Candidate modules |
 | --- | --- |
-| Wave 2 | Workshop service, repair orders, job cards, warranty, parts counter, service appointments, service billing. |
+| Wave 2 | Workshop service foundation delivered; repair orders/job cards, warranty, parts counter, service appointments, and service billing domain hardening in progress. |
 | Wave 3 | OEM integrations, DMS adapters, telephony/WhatsApp providers, payment gateways, marketplace lead ingestion. |
 | Wave 4 | Advanced analytics, forecasting, incentive simulation, AI lead scoring, anomaly detection, executive BI. |
 | Wave 5 | Customer portal/mobile app, loyalty, referral programs, owner community, campaign automation. |
