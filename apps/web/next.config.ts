@@ -2,12 +2,33 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   transpilePackages: [
+    '@brd-one/auth',
+    '@brd-one/config',
+    '@brd-one/domain-billing',
     '@brd-one/domain-crm',
     '@brd-one/domain-customercare',
+    '@brd-one/domain-delivery',
+    '@brd-one/domain-finance',
+    '@brd-one/domain-insurance',
+    '@brd-one/domain-platform',
+    '@brd-one/domain-rto',
     '@brd-one/domain-sales',
+    '@brd-one/domain-stock',
+    '@brd-one/domain-workshop',
+    '@brd-one/events',
     '@brd-one/shared',
     '@brd-one/ui',
+    '@brd-one/workflow',
   ],
+  webpack: (config) => {
+    config.resolve.extensionAlias = {
+      '.js': ['.ts', '.tsx', '.js', '.jsx'],
+      '.jsx': ['.tsx', '.jsx'],
+      '.mjs': ['.mts', '.mjs'],
+      '.cjs': ['.cts', '.cjs'],
+    };
+    return config;
+  },
 };
 
 export default nextConfig;

@@ -8,6 +8,13 @@
       "when": 1785507243441,
       "tag": "0000_bouncy_hex",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1785524040399,
+      "tag": "0001_chunky_firebird",
+      "breakpoints": true
     }
   ]
 }
