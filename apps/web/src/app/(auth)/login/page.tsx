@@ -3,6 +3,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ArrowRight, Building2, KeyRound } from 'lucide-react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { Button } from '@/components/ui/button';
@@ -18,6 +20,9 @@ const loginSchema = z.object({
 type LoginForm = z.infer<typeof loginSchema>;
 
 export default function LoginPage() {
+  const router = useRouter();
+  const [formError, setFormError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const {
     register,
     handleSubmit,
@@ -27,12 +32,42 @@ export default function LoginPage() {
     defaultValues: {
       tenant: 'BRD Group',
       email: 'dealer.principal@brdgroup.in',
-      password: 'DemoPass123',
+      password: 'DemoPass123!',
     },
   });
 
-  function onSubmit() {
-    window.location.href = '/mfa';
+  async function onSubmit(values: LoginForm) {
+    setIsSubmitting(true);
+    setFormError(null);
+
+    try {
+      const response = await fetch('/api/v1/auth/login', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({
+          tenantSlug: values.tenant,
+          email: values.email,
+          password: values.password,
+        }),
+      });
+      const payload = (await response.json()) as {
+        ok?: boolean;
+        data?: { sessionId?: string };
+        error?: { message?: string };
+      };
+
+      if (!response.ok || !payload.ok || !payload.data?.sessionId) {
+        throw new Error(payload.error?.message ?? 'Unable to start sign-in');
+      }
+
+      router.push(`/mfa?sessionId=${encodeURIComponent(payload.data.sessionId)}`);
+    } catch (error) {
+      setFormError(error instanceof Error ? error.message : 'Unable to start sign-in');
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -87,8 +122,10 @@ export default function LoginPage() {
                 ) : null}
               </label>
 
+              {formError ? <p className="rounded-2xl bg-destructive/10 p-3 text-sm text-destructive">{formError}</p> : null}
+
               <Button type="submit" variant="copper" className="w-full">
-                Verify identity <ArrowRight className="size-4" />
+                {isSubmitting ? 'Verifying...' : 'Verify identity'} <ArrowRight className="size-4" />
               </Button>
             </form>
           </Card>

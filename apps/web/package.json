@@ -12,6 +12,8 @@
     "clean": "rm -rf .next"
   },
   "dependencies": {
+    "@brd-one/auth": "workspace:*",
+    "@brd-one/database": "workspace:*",
     "@brd-one/domain-crm": "workspace:*",
     "@brd-one/domain-customercare": "workspace:*",
     "@brd-one/domain-sales": "workspace:*",
@@ -22,6 +24,7 @@
     "@tanstack/react-query": "latest",
     "class-variance-authority": "latest",
     "clsx": "latest",
+    "drizzle-orm": "^0.45.2",
     "framer-motion": "latest",
     "lucide-react": "latest",
     "next": "15",

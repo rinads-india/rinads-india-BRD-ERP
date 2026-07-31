@@ -25,7 +25,7 @@ function validationError(error: z.ZodError) {
 }
 
 export async function GET(request: NextRequest) {
-  const auth = requireJwt(request);
+  const auth = await requireJwt(request);
 
   if (auth instanceof Response) {
     return auth;

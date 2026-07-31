@@ -11,9 +11,11 @@ import { contextFromAuth, getCompositionRoot } from '@/server/composition-root';
 
 const serverContext = () =>
   contextFromAuth({
-    subject: 'usr_001',
-    tenantId: 'brd-group',
+    subject: '00000000-0000-4000-8000-000000000101',
+    tenantId: '00000000-0000-4000-8000-000000000001',
     scopes: ['sales:write'],
+    roles: ['sales.admin'],
+    branchIds: ['00000000-0000-4000-8000-000000000201'],
   });
 
 export function listPipelineBookings(

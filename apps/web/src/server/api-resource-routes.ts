@@ -113,7 +113,7 @@ function createResource(
 }
 
 export async function handleResourceGet(request: NextRequest, resource: ResourceName) {
-  const auth = requireJwt(request);
+  const auth = await requireJwt(request);
 
   if (auth instanceof Response) {
     return auth;
@@ -129,7 +129,7 @@ export async function handleResourceGet(request: NextRequest, resource: Resource
 }
 
 export async function handleResourcePost(request: NextRequest, resource: ResourceName) {
-  const auth = requireJwt(request);
+  const auth = await requireJwt(request);
 
   if (auth instanceof Response) {
     return auth;

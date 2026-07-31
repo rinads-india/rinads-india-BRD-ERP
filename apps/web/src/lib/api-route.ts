@@ -101,7 +101,7 @@ function validationError(error: z.ZodError) {
 }
 
 export async function handleDomainGet(request: NextRequest, domain: string) {
-  const auth = requireJwt(request);
+  const auth = await requireJwt(request);
 
   if (auth instanceof Response) {
     return auth;
@@ -121,7 +121,7 @@ export async function handleDomainGet(request: NextRequest, domain: string) {
 }
 
 export async function handleDomainPost(request: NextRequest, domain: string) {
-  const auth = requireJwt(request);
+  const auth = await requireJwt(request);
 
   if (auth instanceof Response) {
     return auth;

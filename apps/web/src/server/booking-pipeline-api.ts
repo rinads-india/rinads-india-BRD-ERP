@@ -93,8 +93,8 @@ function applicationError(error: unknown) {
   );
 }
 
-function authenticated(request: NextRequest) {
-  const auth = requireJwt(request);
+async function authenticated(request: NextRequest) {
+  const auth = await requireJwt(request);
   if (auth instanceof Response) return auth;
   return {
     auth,
@@ -104,7 +104,7 @@ function authenticated(request: NextRequest) {
 }
 
 export async function handlePipelineList(request: NextRequest) {
-  const session = authenticated(request);
+  const session = await authenticated(request);
   if (session instanceof Response) return session;
 
   const { searchParams } = request.nextUrl;
@@ -130,7 +130,7 @@ export async function handlePipelineList(request: NextRequest) {
 }
 
 export async function handlePipelineGet(request: NextRequest, id: string) {
-  const session = authenticated(request);
+  const session = await authenticated(request);
   if (session instanceof Response) return session;
 
   const booking = await session.root.getPipelineBooking(session.context, id);
@@ -144,7 +144,7 @@ export async function handlePipelineGet(request: NextRequest, id: string) {
 }
 
 export async function handlePipelineAdvance(request: NextRequest, id: string) {
-  const session = authenticated(request);
+  const session = await authenticated(request);
   if (session instanceof Response) return session;
 
   const json = await request.json().catch(() => ({}));
@@ -182,7 +182,7 @@ export async function handlePipelineStageWorkspace(
   id: string,
   stage: string,
 ) {
-  const session = authenticated(request);
+  const session = await authenticated(request);
   if (session instanceof Response) return session;
 
   const parsedStage = stageSchema.safeParse(stage);
