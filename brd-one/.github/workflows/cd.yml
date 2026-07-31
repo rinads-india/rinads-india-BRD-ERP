@@ -1,0 +1,44 @@
+name: CD
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: Image tag to publish
+        required: true
+        default: latest
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-and-push-web:
+    name: Build and push web image
+    runs-on: ubuntu-latest
+    # Protect production/staging in repository settings before enabling deploy steps.
+    environment: production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build web image
+        run: |
+          docker build \
+            -f infra/docker/Dockerfile.web \
+            -t ghcr.io/${{ github.repository_owner }}/brd-one-web:${{ inputs.image_tag }} \
+            .
+
+      - name: Push web image
+        run: docker push ghcr.io/${{ github.repository_owner }}/brd-one-web:${{ inputs.image_tag }}
+
+      # Deployment placeholder:
+      # Add a protected-environment approval gate and then apply infra/k8s manifests
+      # with image pinning, smoke checks, and rollback automation.

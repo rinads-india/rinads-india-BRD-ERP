@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: brd-one
+  labels:
+    app.kubernetes.io/name: brd-one
+    app.kubernetes.io/part-of: brd-one

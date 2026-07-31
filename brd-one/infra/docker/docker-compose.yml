@@ -1,0 +1,69 @@
+services:
+  web:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.web
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_APP_NAME: BRD ONE
+      DATABASE_URL: postgres://brd_one:brd_one@postgres:5432/brd_one
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: brd_one
+      POSTGRES_USER: brd_one
+      POSTGRES_PASSWORD: brd_one
+    ports:
+      - "5432:5432"
+    volumes:
+      - brd_one_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U brd_one -d brd_one"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - brd_one_redis:/data
+
+  n8n:
+    image: n8nio/n8n:latest
+    environment:
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_PORT: 5432
+      DB_POSTGRESDB_DATABASE: brd_one
+      DB_POSTGRESDB_USER: brd_one
+      DB_POSTGRESDB_PASSWORD: brd_one
+      QUEUE_BULL_REDIS_HOST: redis
+    ports:
+      - "5678:5678"
+    volumes:
+      - brd_one_n8n:/home/node/.n8n
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+volumes:
+  brd_one_postgres:
+  brd_one_redis:
+  brd_one_n8n:

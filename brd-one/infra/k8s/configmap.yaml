@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: brd-one-web-config
+  namespace: brd-one
+  labels:
+    app.kubernetes.io/name: brd-one-web
+data:
+  NODE_ENV: production
+  NEXT_PUBLIC_APP_NAME: BRD ONE
+  NEXT_PUBLIC_DEFAULT_TENANT: brd-group
+  REDIS_URL: redis://redis.brd-one.svc.cluster.local:6379
