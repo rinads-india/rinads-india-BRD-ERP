@@ -9,17 +9,36 @@ import { useUiStore } from '@/stores/ui-store';
 export function PortalHeader() {
   const user = useAuthStore((state) => state.user);
   const toggleSidebar = useUiStore((state) => state.toggleSidebar);
+  const toggleMobileNav = useUiStore((state) => state.toggleMobileNav);
   const setCommandOpen = useUiStore((state) => state.setCommandOpen);
   const { theme, setTheme } = useTheme();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border/70 bg-background/82 px-4 py-3 backdrop-blur-xl md:px-8">
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/82 px-4 py-3 backdrop-blur-xl md:px-8">
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <Button variant="ghost" size="sm" onClick={toggleSidebar} aria-label="Toggle sidebar">
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="lg:hidden"
+            onClick={toggleMobileNav}
+            aria-label="Open navigation menu"
+          >
+            <Menu className="size-5" />
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="hidden lg:inline-flex"
+            onClick={toggleSidebar}
+            aria-label="Collapse sidebar"
+          >
             <Menu className="size-5" />
           </Button>
           <button
+            type="button"
             onClick={() => setCommandOpen(true)}
             className="hidden min-w-[340px] items-center justify-between rounded-full border border-border bg-card/85 px-4 py-2.5 text-sm text-muted-foreground shadow-sm transition hover:border-[#B87333]/50 md:flex"
           >

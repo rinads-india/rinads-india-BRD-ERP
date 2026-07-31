@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   BarChart3,
   Building2,
@@ -11,9 +11,11 @@ import {
   LayoutDashboard,
   ShieldCheck,
   UsersRound,
+  X,
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import { useUiStore } from '@/stores/ui-store';
 
@@ -44,63 +46,140 @@ const sections = [
   },
 ];
 
-export function Sidebar() {
+function Brand({ collapsed = false }: { collapsed?: boolean }) {
+  return (
+    <Link href="/" className="flex items-center gap-3 rounded-3xl px-2 py-3">
+      <div className="grid size-12 place-items-center rounded-2xl border border-[#B87333]/40 bg-[#F4EBDD]/10 font-display text-xl">
+        B
+      </div>
+      <div className={cn('transition-opacity', collapsed && 'opacity-0')}>
+        <p className="font-display text-2xl font-semibold leading-none">BRD ONE</p>
+        <p className="mt-1 text-xs uppercase tracking-[0.24em] text-[#F4EBDD]/58">Dealer OS</p>
+      </div>
+    </Link>
+  );
+}
+
+function NavSections({
+  collapsed = false,
+  onNavigate,
+}: {
+  collapsed?: boolean;
+  onNavigate?: () => void;
+}) {
   const pathname = usePathname();
-  const collapsed = useUiStore((state) => state.sidebarCollapsed);
 
   return (
-    <motion.aside
-      initial={{ x: -24, opacity: 0 }}
-      animate={{ x: 0, opacity: 1, width: collapsed ? 92 : 284 }}
-      transition={{ duration: 0.35, ease: 'easeOut' }}
-      className="sticky top-0 hidden h-screen shrink-0 border-r border-white/20 bg-[#0B3D3A] p-4 text-[#F4EBDD] shadow-command lg:block"
-    >
-      <Link href="/" className="flex items-center gap-3 rounded-3xl px-2 py-3">
-        <div className="grid size-12 place-items-center rounded-2xl border border-[#B87333]/40 bg-[#F4EBDD]/10 font-display text-xl">
-          B
-        </div>
-        <div className={cn('transition-opacity', collapsed && 'opacity-0')}>
-          <p className="font-display text-2xl font-semibold leading-none">BRD ONE</p>
-          <p className="mt-1 text-xs uppercase tracking-[0.24em] text-[#F4EBDD]/58">Dealer OS</p>
-        </div>
-      </Link>
+    <nav className="mt-8 space-y-7">
+      {sections.map((section) => (
+        <div key={section.title}>
+          <p
+            className={cn(
+              'mb-3 px-3 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-[#F4EBDD]/45',
+              collapsed && 'sr-only',
+            )}
+          >
+            {section.title}
+          </p>
+          <div className="space-y-1">
+            {section.items.map((item) => {
+              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+              const Icon = item.icon;
 
-      <nav className="mt-8 space-y-7">
-        {sections.map((section) => (
-          <div key={section.title}>
-            <p
-              className={cn(
-                'mb-3 px-3 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-[#F4EBDD]/45',
-                collapsed && 'sr-only',
-              )}
-            >
-              {section.title}
-            </p>
-            <div className="space-y-1">
-              {section.items.map((item) => {
-                const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
-                const Icon = item.icon;
-
-                return (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    className={cn(
-                      'flex items-center gap-3 rounded-2xl px-3 py-3 text-sm font-semibold text-[#F4EBDD]/74 transition hover:bg-white/10 hover:text-white',
-                      active && 'bg-[#B87333] text-white shadow-lg shadow-black/10',
-                    )}
-                  >
-                    <Icon className="size-5 shrink-0" />
-                    <span className={cn('transition-opacity', collapsed && 'opacity-0')}>
-                      {item.label}
-                    </span>
-                  </Link>
-                );
-              })}
-            </div>
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={onNavigate}
+                  className={cn(
+                    'flex items-center gap-3 rounded-2xl px-3 py-3 text-sm font-semibold text-[#F4EBDD]/74 transition hover:bg-white/10 hover:text-white',
+                    active && 'bg-[#B87333] text-white shadow-lg shadow-black/10',
+                  )}
+                >
+                  <Icon className="size-5 shrink-0" />
+                  <span className={cn('transition-opacity', collapsed && 'opacity-0')}>
+                    {item.label}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
-        ))}
-      </nav>
-    </motion.aside>
+        </div>
+      ))}
+    </nav>
+  );
+}
+
+export function Sidebar() {
+  const collapsed = useUiStore((state) => state.sidebarCollapsed);
+  const mobileNavOpen = useUiStore((state) => state.mobileNavOpen);
+  const setMobileNavOpen = useUiStore((state) => state.setMobileNavOpen);
+
+  useEffect(() => {
+    if (!mobileNavOpen) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileNavOpen(false);
+    };
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileNavOpen, setMobileNavOpen]);
+
+  return (
+    <>
+      <motion.aside
+        initial={{ x: -24, opacity: 0 }}
+        animate={{ x: 0, opacity: 1, width: collapsed ? 92 : 284 }}
+        transition={{ duration: 0.35, ease: 'easeOut' }}
+        className="sticky top-0 hidden h-screen shrink-0 border-r border-white/20 bg-[#0B3D3A] p-4 text-[#F4EBDD] shadow-command lg:block"
+      >
+        <Brand collapsed={collapsed} />
+        <NavSections collapsed={collapsed} />
+      </motion.aside>
+
+      <AnimatePresence>
+        {mobileNavOpen ? (
+          <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true">
+            <motion.button
+              type="button"
+              aria-label="Close navigation menu"
+              className="absolute inset-0 bg-[#0B3D3A]/55 backdrop-blur-sm"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMobileNavOpen(false)}
+            />
+            <motion.aside
+              initial={{ x: -320 }}
+              animate={{ x: 0 }}
+              exit={{ x: -320 }}
+              transition={{ duration: 0.28, ease: 'easeOut' }}
+              className="relative flex h-full w-[min(88vw,20rem)] flex-col border-r border-white/20 bg-[#0B3D3A] p-4 text-[#F4EBDD] shadow-command"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <Brand />
+                <button
+                  type="button"
+                  aria-label="Close menu"
+                  onClick={() => setMobileNavOpen(false)}
+                  className="mt-2 grid size-10 place-items-center rounded-full bg-white/10 text-[#F4EBDD] transition hover:bg-white/15"
+                >
+                  <X className="size-5" />
+                </button>
+              </div>
+              <div className="flex-1 overflow-y-auto pb-8">
+                <NavSections onNavigate={() => setMobileNavOpen(false)} />
+              </div>
+            </motion.aside>
+          </div>
+        ) : null}
+      </AnimatePresence>
+    </>
   );
 }
