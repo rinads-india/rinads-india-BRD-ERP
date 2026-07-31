@@ -34,12 +34,12 @@ const sections = [
       { label: 'Admin', href: '/admin', icon: ShieldCheck },
       { label: 'Org hierarchy', href: '/admin', icon: Building2 },
       { label: 'Customers', href: '/sales/customers/CUS-10248', icon: UsersRound },
+      { label: 'Bookings', href: '/sales/bookings', icon: CarFront },
     ],
   },
   {
     title: 'Experience',
     items: [
-      { label: 'Bookings', href: '/sales/bookings/BK-2407-0441', icon: CarFront },
       { label: 'Customer portal', href: '/customer', icon: Headphones },
       { label: 'KPIs', href: '/executive', icon: BarChart3 },
     ],

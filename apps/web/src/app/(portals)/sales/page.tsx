@@ -17,7 +17,7 @@ const modules = [
   { title: 'Leads', href: '/sales/leads', icon: UsersRound, copy: 'Capture, score, assign, and age every enquiry.' },
   { title: 'Quotations', href: '/sales/leads', icon: IndianRupee, copy: 'Variant offers, accessories, exchange, finance.' },
   { title: 'Test drives', href: '/sales/leads', icon: CalendarCheck2, copy: 'Slots, demos, feedback, next action.' },
-  { title: 'Bookings', href: '/sales/bookings/BK-2407-0441', icon: CarFront, copy: 'Payment, VIN allocation, invoice, delivery.' },
+  { title: 'Bookings', href: '/sales/bookings', icon: CarFront, copy: 'Seven-stage booking pipeline from verification to closed won.' },
 ];
 
 export default function SalesPage() {
