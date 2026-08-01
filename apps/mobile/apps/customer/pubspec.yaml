@@ -1,0 +1,23 @@
+name: brd_one_customer_app
+description: BRD ONE customer Flutter app shell.
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  brd_one_core:
+    path: ../../packages/brd_one_core
+  brd_one_ui:
+    path: ../../packages/brd_one_ui
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: any
+
+flutter:
+  uses-material-design: true

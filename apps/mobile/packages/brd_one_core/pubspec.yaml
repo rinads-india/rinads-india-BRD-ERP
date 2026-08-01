@@ -1,0 +1,23 @@
+name: brd_one_core
+description: Shared BRD ONE mobile core package for auth, API access, models, and repositories.
+version: 0.1.0
+publish_to: "none"
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: any
+  flutter_secure_storage: any
+  flutter_riverpod: any
+  intl: any
+  equatable: any
+  json_annotation: any
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: any

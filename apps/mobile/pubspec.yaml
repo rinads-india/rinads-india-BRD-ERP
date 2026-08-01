@@ -1,19 +1,9 @@
-name: brd_one_mobile
-description: BRD ONE mobile shell for shared API contract consumers.
+name: brd_one_mobile_workspace
+description: BRD ONE Flutter workspace for shared mobile apps and packages.
 publish_to: "none"
-version: 0.1.0+1
 
 environment:
   sdk: ">=3.4.0 <4.0.0"
 
-dependencies:
-  flutter:
-    sdk: flutter
-
 dev_dependencies:
-  flutter_test:
-    sdk: flutter
-  flutter_lints: ^4.0.0
-
-flutter:
-  uses-material-design: true
+  melos: any
