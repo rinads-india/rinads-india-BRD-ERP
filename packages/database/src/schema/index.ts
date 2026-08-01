@@ -14,3 +14,6 @@ export * from './marketing/index.js';
 export * from './hr/index.js';
 export * from './procurement/index.js';
 export * from './assets/index.js';
+export * from './oem/index.js';
+export * from './loyalty/index.js';
+export * from './fleet/index.js';

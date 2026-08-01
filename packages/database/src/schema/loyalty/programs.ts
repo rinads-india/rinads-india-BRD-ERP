@@ -1,0 +1,936 @@
+import { sql } from 'drizzle-orm';
+import {
+  boolean,
+  date,
+  index,
+  integer,
+  jsonb,
+  numeric,
+  pgTable,
+  text,
+  timestamp,
+  uniqueIndex,
+  uuid,
+  varchar,
+} from 'drizzle-orm/pg-core';
+
+import { auditColumns, type JsonRecord } from '../_base.js';
+
+const money = (name: string) => numeric(name, { precision: 14, scale: 2 }).default('0').notNull();
+const rate = (name: string) => numeric(name, { precision: 7, scale: 2 }).default('0').notNull();
+const quantity = (name: string) =>
+  numeric(name, { precision: 12, scale: 3 }).default('0').notNull();
+const jsonRecord = (name: string) =>
+  jsonb(name)
+    .$type<JsonRecord>()
+    .default(sql`'{}'::jsonb`)
+    .notNull();
+
+export const loyaltyPrograms = pgTable(
+  'loyalty_programs',
+  {
+    ...auditColumns(),
+    businessCode: varchar('business_code', { length: 80 }).notNull(),
+    displayName: varchar('display_name', { length: 180 }).default('Loyalty Programs').notNull(),
+    externalReference: varchar('external_reference', { length: 120 }),
+    effectiveFrom: date('effective_from'),
+    effectiveTo: date('effective_to'),
+    programCode: varchar('program_code', { length: 80 }).notNull(),
+    tierCode: varchar('tier_code', { length: 64 }),
+    benefitCode: varchar('benefit_code', { length: 64 }),
+    partnerCode: varchar('partner_code', { length: 64 }),
+    earnRatePerRupee: rate('earn_rate_per_rupee'),
+    burnRatePerPoint: rate('burn_rate_per_point'),
+    minimumSpendAmount: money('minimum_spend_amount'),
+    maximumRewardAmount: money('maximum_reward_amount'),
+    validityDays: integer('validity_days').default(365).notNull(),
+    isStackable: boolean('is_stackable').default(false).notNull(),
+    eligibilityRules: jsonRecord('eligibility_rules'),
+    ownerUserId: uuid('owner_user_id'),
+    approvedBy: uuid('approved_by'),
+    approvedAt: timestamp('approved_at', { withTimezone: true }),
+    sortOrder: integer('sort_order').default(0).notNull(),
+    isActive: boolean('is_active').default(true).notNull(),
+    status: varchar('status', { length: 32 }).default('active').notNull(),
+    remarks: text('remarks'),
+    details: jsonRecord('details'),
+  },
+  (table) => ({
+    codeUq: uniqueIndex('loyalty_programs_business_code_uidx').on(
+      table.tenantId,
+      table.branchId,
+      table.businessCode,
+    ),
+    tenantBranchIdx: index('loyalty_programs_tenant_branch_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.deletedAt,
+    ),
+    statusIdx: index('loyalty_programs_status_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.status,
+      table.deletedAt,
+    ),
+    ownerIdx: index('loyalty_programs_owner_idx').on(table.tenantId, table.ownerUserId),
+    effectiveIdx: index('loyalty_programs_effective_idx').on(
+      table.tenantId,
+      table.effectiveFrom,
+      table.effectiveTo,
+    ),
+  }),
+);
+
+export const loyaltyTiers = pgTable(
+  'loyalty_tiers',
+  {
+    ...auditColumns(),
+    businessCode: varchar('business_code', { length: 80 }).notNull(),
+    displayName: varchar('display_name', { length: 180 }).default('Loyalty Tiers').notNull(),
+    externalReference: varchar('external_reference', { length: 120 }),
+    effectiveFrom: date('effective_from'),
+    effectiveTo: date('effective_to'),
+    programCode: varchar('program_code', { length: 80 }).notNull(),
+    tierCode: varchar('tier_code', { length: 64 }),
+    benefitCode: varchar('benefit_code', { length: 64 }),
+    partnerCode: varchar('partner_code', { length: 64 }),
+    earnRatePerRupee: rate('earn_rate_per_rupee'),
+    burnRatePerPoint: rate('burn_rate_per_point'),
+    minimumSpendAmount: money('minimum_spend_amount'),
+    maximumRewardAmount: money('maximum_reward_amount'),
+    validityDays: integer('validity_days').default(365).notNull(),
+    isStackable: boolean('is_stackable').default(false).notNull(),
+    eligibilityRules: jsonRecord('eligibility_rules'),
+    ownerUserId: uuid('owner_user_id'),
+    approvedBy: uuid('approved_by'),
+    approvedAt: timestamp('approved_at', { withTimezone: true }),
+    sortOrder: integer('sort_order').default(0).notNull(),
+    isActive: boolean('is_active').default(true).notNull(),
+    status: varchar('status', { length: 32 }).default('active').notNull(),
+    remarks: text('remarks'),
+    details: jsonRecord('details'),
+  },
+  (table) => ({
+    codeUq: uniqueIndex('loyalty_tiers_business_code_uidx').on(
+      table.tenantId,
+      table.branchId,
+      table.businessCode,
+    ),
+    tenantBranchIdx: index('loyalty_tiers_tenant_branch_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.deletedAt,
+    ),
+    statusIdx: index('loyalty_tiers_status_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.status,
+      table.deletedAt,
+    ),
+    ownerIdx: index('loyalty_tiers_owner_idx').on(table.tenantId, table.ownerUserId),
+    effectiveIdx: index('loyalty_tiers_effective_idx').on(
+      table.tenantId,
+      table.effectiveFrom,
+      table.effectiveTo,
+    ),
+  }),
+);
+
+export const loyaltyTierBenefits = pgTable(
+  'loyalty_tier_benefits',
+  {
+    ...auditColumns(),
+    businessCode: varchar('business_code', { length: 80 }).notNull(),
+    displayName: varchar('display_name', { length: 180 })
+      .default('Loyalty Tier Benefits')
+      .notNull(),
+    externalReference: varchar('external_reference', { length: 120 }),
+    effectiveFrom: date('effective_from'),
+    effectiveTo: date('effective_to'),
+    programCode: varchar('program_code', { length: 80 }).notNull(),
+    tierCode: varchar('tier_code', { length: 64 }),
+    benefitCode: varchar('benefit_code', { length: 64 }),
+    partnerCode: varchar('partner_code', { length: 64 }),
+    earnRatePerRupee: rate('earn_rate_per_rupee'),
+    burnRatePerPoint: rate('burn_rate_per_point'),
+    minimumSpendAmount: money('minimum_spend_amount'),
+    maximumRewardAmount: money('maximum_reward_amount'),
+    validityDays: integer('validity_days').default(365).notNull(),
+    isStackable: boolean('is_stackable').default(false).notNull(),
+    eligibilityRules: jsonRecord('eligibility_rules'),
+    ownerUserId: uuid('owner_user_id'),
+    approvedBy: uuid('approved_by'),
+    approvedAt: timestamp('approved_at', { withTimezone: true }),
+    sortOrder: integer('sort_order').default(0).notNull(),
+    isActive: boolean('is_active').default(true).notNull(),
+    status: varchar('status', { length: 32 }).default('active').notNull(),
+    remarks: text('remarks'),
+    details: jsonRecord('details'),
+  },
+  (table) => ({
+    codeUq: uniqueIndex('loyalty_tier_benefits_business_code_uidx').on(
+      table.tenantId,
+      table.branchId,
+      table.businessCode,
+    ),
+    tenantBranchIdx: index('loyalty_tier_benefits_tenant_branch_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.deletedAt,
+    ),
+    statusIdx: index('loyalty_tier_benefits_status_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.status,
+      table.deletedAt,
+    ),
+    ownerIdx: index('loyalty_tier_benefits_owner_idx').on(table.tenantId, table.ownerUserId),
+    effectiveIdx: index('loyalty_tier_benefits_effective_idx').on(
+      table.tenantId,
+      table.effectiveFrom,
+      table.effectiveTo,
+    ),
+  }),
+);
+
+export const loyaltyRewards = pgTable(
+  'loyalty_rewards',
+  {
+    ...auditColumns(),
+    businessCode: varchar('business_code', { length: 80 }).notNull(),
+    displayName: varchar('display_name', { length: 180 }).default('Loyalty Rewards').notNull(),
+    externalReference: varchar('external_reference', { length: 120 }),
+    effectiveFrom: date('effective_from'),
+    effectiveTo: date('effective_to'),
+    programCode: varchar('program_code', { length: 80 }).notNull(),
+    tierCode: varchar('tier_code', { length: 64 }),
+    benefitCode: varchar('benefit_code', { length: 64 }),
+    partnerCode: varchar('partner_code', { length: 64 }),
+    earnRatePerRupee: rate('earn_rate_per_rupee'),
+    burnRatePerPoint: rate('burn_rate_per_point'),
+    minimumSpendAmount: money('minimum_spend_amount'),
+    maximumRewardAmount: money('maximum_reward_amount'),
+    validityDays: integer('validity_days').default(365).notNull(),
+    isStackable: boolean('is_stackable').default(false).notNull(),
+    eligibilityRules: jsonRecord('eligibility_rules'),
+    ownerUserId: uuid('owner_user_id'),
+    approvedBy: uuid('approved_by'),
+    approvedAt: timestamp('approved_at', { withTimezone: true }),
+    sortOrder: integer('sort_order').default(0).notNull(),
+    isActive: boolean('is_active').default(true).notNull(),
+    status: varchar('status', { length: 32 }).default('active').notNull(),
+    remarks: text('remarks'),
+    details: jsonRecord('details'),
+  },
+  (table) => ({
+    codeUq: uniqueIndex('loyalty_rewards_business_code_uidx').on(
+      table.tenantId,
+      table.branchId,
+      table.businessCode,
+    ),
+    tenantBranchIdx: index('loyalty_rewards_tenant_branch_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.deletedAt,
+    ),
+    statusIdx: index('loyalty_rewards_status_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.status,
+      table.deletedAt,
+    ),
+    ownerIdx: index('loyalty_rewards_owner_idx').on(table.tenantId, table.ownerUserId),
+    effectiveIdx: index('loyalty_rewards_effective_idx').on(
+      table.tenantId,
+      table.effectiveFrom,
+      table.effectiveTo,
+    ),
+  }),
+);
+
+export const loyaltyRewardRedemptions = pgTable(
+  'loyalty_reward_redemptions',
+  {
+    ...auditColumns(),
+    businessCode: varchar('business_code', { length: 80 }).notNull(),
+    displayName: varchar('display_name', { length: 180 })
+      .default('Loyalty Reward Redemptions')
+      .notNull(),
+    externalReference: varchar('external_reference', { length: 120 }),
+    effectiveFrom: date('effective_from'),
+    effectiveTo: date('effective_to'),
+    programCode: varchar('program_code', { length: 80 }).notNull(),
+    tierCode: varchar('tier_code', { length: 64 }),
+    benefitCode: varchar('benefit_code', { length: 64 }),
+    partnerCode: varchar('partner_code', { length: 64 }),
+    earnRatePerRupee: rate('earn_rate_per_rupee'),
+    burnRatePerPoint: rate('burn_rate_per_point'),
+    minimumSpendAmount: money('minimum_spend_amount'),
+    maximumRewardAmount: money('maximum_reward_amount'),
+    validityDays: integer('validity_days').default(365).notNull(),
+    isStackable: boolean('is_stackable').default(false).notNull(),
+    eligibilityRules: jsonRecord('eligibility_rules'),
+    ownerUserId: uuid('owner_user_id'),
+    approvedBy: uuid('approved_by'),
+    approvedAt: timestamp('approved_at', { withTimezone: true }),
+    sortOrder: integer('sort_order').default(0).notNull(),
+    isActive: boolean('is_active').default(true).notNull(),
+    status: varchar('status', { length: 32 }).default('active').notNull(),
+    remarks: text('remarks'),
+    details: jsonRecord('details'),
+  },
+  (table) => ({
+    codeUq: uniqueIndex('loyalty_reward_redemptions_business_code_uidx').on(
+      table.tenantId,
+      table.branchId,
+      table.businessCode,
+    ),
+    tenantBranchIdx: index('loyalty_reward_redemptions_tenant_branch_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.deletedAt,
+    ),
+    statusIdx: index('loyalty_reward_redemptions_status_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.status,
+      table.deletedAt,
+    ),
+    ownerIdx: index('loyalty_reward_redemptions_owner_idx').on(table.tenantId, table.ownerUserId),
+    effectiveIdx: index('loyalty_reward_redemptions_effective_idx').on(
+      table.tenantId,
+      table.effectiveFrom,
+      table.effectiveTo,
+    ),
+  }),
+);
+
+export const loyaltyPartnerMerchants = pgTable(
+  'loyalty_partner_merchants',
+  {
+    ...auditColumns(),
+    businessCode: varchar('business_code', { length: 80 }).notNull(),
+    displayName: varchar('display_name', { length: 180 })
+      .default('Loyalty Partner Merchants')
+      .notNull(),
+    externalReference: varchar('external_reference', { length: 120 }),
+    effectiveFrom: date('effective_from'),
+    effectiveTo: date('effective_to'),
+    programCode: varchar('program_code', { length: 80 }).notNull(),
+    tierCode: varchar('tier_code', { length: 64 }),
+    benefitCode: varchar('benefit_code', { length: 64 }),
+    partnerCode: varchar('partner_code', { length: 64 }),
+    earnRatePerRupee: rate('earn_rate_per_rupee'),
+    burnRatePerPoint: rate('burn_rate_per_point'),
+    minimumSpendAmount: money('minimum_spend_amount'),
+    maximumRewardAmount: money('maximum_reward_amount'),
+    validityDays: integer('validity_days').default(365).notNull(),
+    isStackable: boolean('is_stackable').default(false).notNull(),
+    eligibilityRules: jsonRecord('eligibility_rules'),
+    ownerUserId: uuid('owner_user_id'),
+    approvedBy: uuid('approved_by'),
+    approvedAt: timestamp('approved_at', { withTimezone: true }),
+    sortOrder: integer('sort_order').default(0).notNull(),
+    isActive: boolean('is_active').default(true).notNull(),
+    status: varchar('status', { length: 32 }).default('active').notNull(),
+    remarks: text('remarks'),
+    details: jsonRecord('details'),
+  },
+  (table) => ({
+    codeUq: uniqueIndex('loyalty_partner_merchants_business_code_uidx').on(
+      table.tenantId,
+      table.branchId,
+      table.businessCode,
+    ),
+    tenantBranchIdx: index('loyalty_partner_merchants_tenant_branch_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.deletedAt,
+    ),
+    statusIdx: index('loyalty_partner_merchants_status_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.status,
+      table.deletedAt,
+    ),
+    ownerIdx: index('loyalty_partner_merchants_owner_idx').on(table.tenantId, table.ownerUserId),
+    effectiveIdx: index('loyalty_partner_merchants_effective_idx').on(
+      table.tenantId,
+      table.effectiveFrom,
+      table.effectiveTo,
+    ),
+  }),
+);
+
+export const loyaltyPartnerOffers = pgTable(
+  'loyalty_partner_offers',
+  {
+    ...auditColumns(),
+    businessCode: varchar('business_code', { length: 80 }).notNull(),
+    displayName: varchar('display_name', { length: 180 })
+      .default('Loyalty Partner Offers')
+      .notNull(),
+    externalReference: varchar('external_reference', { length: 120 }),
+    effectiveFrom: date('effective_from'),
+    effectiveTo: date('effective_to'),
+    programCode: varchar('program_code', { length: 80 }).notNull(),
+    tierCode: varchar('tier_code', { length: 64 }),
+    benefitCode: varchar('benefit_code', { length: 64 }),
+    partnerCode: varchar('partner_code', { length: 64 }),
+    earnRatePerRupee: rate('earn_rate_per_rupee'),
+    burnRatePerPoint: rate('burn_rate_per_point'),
+    minimumSpendAmount: money('minimum_spend_amount'),
+    maximumRewardAmount: money('maximum_reward_amount'),
+    validityDays: integer('validity_days').default(365).notNull(),
+    isStackable: boolean('is_stackable').default(false).notNull(),
+    eligibilityRules: jsonRecord('eligibility_rules'),
+    ownerUserId: uuid('owner_user_id'),
+    approvedBy: uuid('approved_by'),
+    approvedAt: timestamp('approved_at', { withTimezone: true }),
+    sortOrder: integer('sort_order').default(0).notNull(),
+    isActive: boolean('is_active').default(true).notNull(),
+    status: varchar('status', { length: 32 }).default('active').notNull(),
+    remarks: text('remarks'),
+    details: jsonRecord('details'),
+  },
+  (table) => ({
+    codeUq: uniqueIndex('loyalty_partner_offers_business_code_uidx').on(
+      table.tenantId,
+      table.branchId,
+      table.businessCode,
+    ),
+    tenantBranchIdx: index('loyalty_partner_offers_tenant_branch_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.deletedAt,
+    ),
+    statusIdx: index('loyalty_partner_offers_status_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.status,
+      table.deletedAt,
+    ),
+    ownerIdx: index('loyalty_partner_offers_owner_idx').on(table.tenantId, table.ownerUserId),
+    effectiveIdx: index('loyalty_partner_offers_effective_idx').on(
+      table.tenantId,
+      table.effectiveFrom,
+      table.effectiveTo,
+    ),
+  }),
+);
+
+export const loyaltyPartnerSettlements = pgTable(
+  'loyalty_partner_settlements',
+  {
+    ...auditColumns(),
+    businessCode: varchar('business_code', { length: 80 }).notNull(),
+    displayName: varchar('display_name', { length: 180 })
+      .default('Loyalty Partner Settlements')
+      .notNull(),
+    externalReference: varchar('external_reference', { length: 120 }),
+    effectiveFrom: date('effective_from'),
+    effectiveTo: date('effective_to'),
+    programCode: varchar('program_code', { length: 80 }).notNull(),
+    tierCode: varchar('tier_code', { length: 64 }),
+    benefitCode: varchar('benefit_code', { length: 64 }),
+    partnerCode: varchar('partner_code', { length: 64 }),
+    earnRatePerRupee: rate('earn_rate_per_rupee'),
+    burnRatePerPoint: rate('burn_rate_per_point'),
+    minimumSpendAmount: money('minimum_spend_amount'),
+    maximumRewardAmount: money('maximum_reward_amount'),
+    validityDays: integer('validity_days').default(365).notNull(),
+    isStackable: boolean('is_stackable').default(false).notNull(),
+    eligibilityRules: jsonRecord('eligibility_rules'),
+    ownerUserId: uuid('owner_user_id'),
+    approvedBy: uuid('approved_by'),
+    approvedAt: timestamp('approved_at', { withTimezone: true }),
+    sortOrder: integer('sort_order').default(0).notNull(),
+    isActive: boolean('is_active').default(true).notNull(),
+    status: varchar('status', { length: 32 }).default('active').notNull(),
+    remarks: text('remarks'),
+    details: jsonRecord('details'),
+  },
+  (table) => ({
+    codeUq: uniqueIndex('loyalty_partner_settlements_business_code_uidx').on(
+      table.tenantId,
+      table.branchId,
+      table.businessCode,
+    ),
+    tenantBranchIdx: index('loyalty_partner_settlements_tenant_branch_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.deletedAt,
+    ),
+    statusIdx: index('loyalty_partner_settlements_status_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.status,
+      table.deletedAt,
+    ),
+    ownerIdx: index('loyalty_partner_settlements_owner_idx').on(table.tenantId, table.ownerUserId),
+    effectiveIdx: index('loyalty_partner_settlements_effective_idx').on(
+      table.tenantId,
+      table.effectiveFrom,
+      table.effectiveTo,
+    ),
+  }),
+);
+
+export const loyaltyProgramBranches = pgTable(
+  'loyalty_program_branches',
+  {
+    ...auditColumns(),
+    businessCode: varchar('business_code', { length: 80 }).notNull(),
+    displayName: varchar('display_name', { length: 180 })
+      .default('Loyalty Program Branches')
+      .notNull(),
+    externalReference: varchar('external_reference', { length: 120 }),
+    effectiveFrom: date('effective_from'),
+    effectiveTo: date('effective_to'),
+    programCode: varchar('program_code', { length: 80 }).notNull(),
+    tierCode: varchar('tier_code', { length: 64 }),
+    benefitCode: varchar('benefit_code', { length: 64 }),
+    partnerCode: varchar('partner_code', { length: 64 }),
+    earnRatePerRupee: rate('earn_rate_per_rupee'),
+    burnRatePerPoint: rate('burn_rate_per_point'),
+    minimumSpendAmount: money('minimum_spend_amount'),
+    maximumRewardAmount: money('maximum_reward_amount'),
+    validityDays: integer('validity_days').default(365).notNull(),
+    isStackable: boolean('is_stackable').default(false).notNull(),
+    eligibilityRules: jsonRecord('eligibility_rules'),
+    ownerUserId: uuid('owner_user_id'),
+    approvedBy: uuid('approved_by'),
+    approvedAt: timestamp('approved_at', { withTimezone: true }),
+    sortOrder: integer('sort_order').default(0).notNull(),
+    isActive: boolean('is_active').default(true).notNull(),
+    status: varchar('status', { length: 32 }).default('active').notNull(),
+    remarks: text('remarks'),
+    details: jsonRecord('details'),
+  },
+  (table) => ({
+    codeUq: uniqueIndex('loyalty_program_branches_business_code_uidx').on(
+      table.tenantId,
+      table.branchId,
+      table.businessCode,
+    ),
+    tenantBranchIdx: index('loyalty_program_branches_tenant_branch_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.deletedAt,
+    ),
+    statusIdx: index('loyalty_program_branches_status_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.status,
+      table.deletedAt,
+    ),
+    ownerIdx: index('loyalty_program_branches_owner_idx').on(table.tenantId, table.ownerUserId),
+    effectiveIdx: index('loyalty_program_branches_effective_idx').on(
+      table.tenantId,
+      table.effectiveFrom,
+      table.effectiveTo,
+    ),
+  }),
+);
+
+export const loyaltyProgramRules = pgTable(
+  'loyalty_program_rules',
+  {
+    ...auditColumns(),
+    businessCode: varchar('business_code', { length: 80 }).notNull(),
+    displayName: varchar('display_name', { length: 180 })
+      .default('Loyalty Program Rules')
+      .notNull(),
+    externalReference: varchar('external_reference', { length: 120 }),
+    effectiveFrom: date('effective_from'),
+    effectiveTo: date('effective_to'),
+    programCode: varchar('program_code', { length: 80 }).notNull(),
+    tierCode: varchar('tier_code', { length: 64 }),
+    benefitCode: varchar('benefit_code', { length: 64 }),
+    partnerCode: varchar('partner_code', { length: 64 }),
+    earnRatePerRupee: rate('earn_rate_per_rupee'),
+    burnRatePerPoint: rate('burn_rate_per_point'),
+    minimumSpendAmount: money('minimum_spend_amount'),
+    maximumRewardAmount: money('maximum_reward_amount'),
+    validityDays: integer('validity_days').default(365).notNull(),
+    isStackable: boolean('is_stackable').default(false).notNull(),
+    eligibilityRules: jsonRecord('eligibility_rules'),
+    ownerUserId: uuid('owner_user_id'),
+    approvedBy: uuid('approved_by'),
+    approvedAt: timestamp('approved_at', { withTimezone: true }),
+    sortOrder: integer('sort_order').default(0).notNull(),
+    isActive: boolean('is_active').default(true).notNull(),
+    status: varchar('status', { length: 32 }).default('active').notNull(),
+    remarks: text('remarks'),
+    details: jsonRecord('details'),
+  },
+  (table) => ({
+    codeUq: uniqueIndex('loyalty_program_rules_business_code_uidx').on(
+      table.tenantId,
+      table.branchId,
+      table.businessCode,
+    ),
+    tenantBranchIdx: index('loyalty_program_rules_tenant_branch_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.deletedAt,
+    ),
+    statusIdx: index('loyalty_program_rules_status_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.status,
+      table.deletedAt,
+    ),
+    ownerIdx: index('loyalty_program_rules_owner_idx').on(table.tenantId, table.ownerUserId),
+    effectiveIdx: index('loyalty_program_rules_effective_idx').on(
+      table.tenantId,
+      table.effectiveFrom,
+      table.effectiveTo,
+    ),
+  }),
+);
+
+export const loyaltyProgramTerms = pgTable(
+  'loyalty_program_terms',
+  {
+    ...auditColumns(),
+    businessCode: varchar('business_code', { length: 80 }).notNull(),
+    displayName: varchar('display_name', { length: 180 })
+      .default('Loyalty Program Terms')
+      .notNull(),
+    externalReference: varchar('external_reference', { length: 120 }),
+    effectiveFrom: date('effective_from'),
+    effectiveTo: date('effective_to'),
+    programCode: varchar('program_code', { length: 80 }).notNull(),
+    tierCode: varchar('tier_code', { length: 64 }),
+    benefitCode: varchar('benefit_code', { length: 64 }),
+    partnerCode: varchar('partner_code', { length: 64 }),
+    earnRatePerRupee: rate('earn_rate_per_rupee'),
+    burnRatePerPoint: rate('burn_rate_per_point'),
+    minimumSpendAmount: money('minimum_spend_amount'),
+    maximumRewardAmount: money('maximum_reward_amount'),
+    validityDays: integer('validity_days').default(365).notNull(),
+    isStackable: boolean('is_stackable').default(false).notNull(),
+    eligibilityRules: jsonRecord('eligibility_rules'),
+    ownerUserId: uuid('owner_user_id'),
+    approvedBy: uuid('approved_by'),
+    approvedAt: timestamp('approved_at', { withTimezone: true }),
+    sortOrder: integer('sort_order').default(0).notNull(),
+    isActive: boolean('is_active').default(true).notNull(),
+    status: varchar('status', { length: 32 }).default('active').notNull(),
+    remarks: text('remarks'),
+    details: jsonRecord('details'),
+  },
+  (table) => ({
+    codeUq: uniqueIndex('loyalty_program_terms_business_code_uidx').on(
+      table.tenantId,
+      table.branchId,
+      table.businessCode,
+    ),
+    tenantBranchIdx: index('loyalty_program_terms_tenant_branch_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.deletedAt,
+    ),
+    statusIdx: index('loyalty_program_terms_status_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.status,
+      table.deletedAt,
+    ),
+    ownerIdx: index('loyalty_program_terms_owner_idx').on(table.tenantId, table.ownerUserId),
+    effectiveIdx: index('loyalty_program_terms_effective_idx').on(
+      table.tenantId,
+      table.effectiveFrom,
+      table.effectiveTo,
+    ),
+  }),
+);
+
+export const loyaltyProgramAudiences = pgTable(
+  'loyalty_program_audiences',
+  {
+    ...auditColumns(),
+    businessCode: varchar('business_code', { length: 80 }).notNull(),
+    displayName: varchar('display_name', { length: 180 })
+      .default('Loyalty Program Audiences')
+      .notNull(),
+    externalReference: varchar('external_reference', { length: 120 }),
+    effectiveFrom: date('effective_from'),
+    effectiveTo: date('effective_to'),
+    programCode: varchar('program_code', { length: 80 }).notNull(),
+    tierCode: varchar('tier_code', { length: 64 }),
+    benefitCode: varchar('benefit_code', { length: 64 }),
+    partnerCode: varchar('partner_code', { length: 64 }),
+    earnRatePerRupee: rate('earn_rate_per_rupee'),
+    burnRatePerPoint: rate('burn_rate_per_point'),
+    minimumSpendAmount: money('minimum_spend_amount'),
+    maximumRewardAmount: money('maximum_reward_amount'),
+    validityDays: integer('validity_days').default(365).notNull(),
+    isStackable: boolean('is_stackable').default(false).notNull(),
+    eligibilityRules: jsonRecord('eligibility_rules'),
+    ownerUserId: uuid('owner_user_id'),
+    approvedBy: uuid('approved_by'),
+    approvedAt: timestamp('approved_at', { withTimezone: true }),
+    sortOrder: integer('sort_order').default(0).notNull(),
+    isActive: boolean('is_active').default(true).notNull(),
+    status: varchar('status', { length: 32 }).default('active').notNull(),
+    remarks: text('remarks'),
+    details: jsonRecord('details'),
+  },
+  (table) => ({
+    codeUq: uniqueIndex('loyalty_program_audiences_business_code_uidx').on(
+      table.tenantId,
+      table.branchId,
+      table.businessCode,
+    ),
+    tenantBranchIdx: index('loyalty_program_audiences_tenant_branch_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.deletedAt,
+    ),
+    statusIdx: index('loyalty_program_audiences_status_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.status,
+      table.deletedAt,
+    ),
+    ownerIdx: index('loyalty_program_audiences_owner_idx').on(table.tenantId, table.ownerUserId),
+    effectiveIdx: index('loyalty_program_audiences_effective_idx').on(
+      table.tenantId,
+      table.effectiveFrom,
+      table.effectiveTo,
+    ),
+  }),
+);
+
+export const loyaltyProgramBudgets = pgTable(
+  'loyalty_program_budgets',
+  {
+    ...auditColumns(),
+    businessCode: varchar('business_code', { length: 80 }).notNull(),
+    displayName: varchar('display_name', { length: 180 })
+      .default('Loyalty Program Budgets')
+      .notNull(),
+    externalReference: varchar('external_reference', { length: 120 }),
+    effectiveFrom: date('effective_from'),
+    effectiveTo: date('effective_to'),
+    programCode: varchar('program_code', { length: 80 }).notNull(),
+    tierCode: varchar('tier_code', { length: 64 }),
+    benefitCode: varchar('benefit_code', { length: 64 }),
+    partnerCode: varchar('partner_code', { length: 64 }),
+    earnRatePerRupee: rate('earn_rate_per_rupee'),
+    burnRatePerPoint: rate('burn_rate_per_point'),
+    minimumSpendAmount: money('minimum_spend_amount'),
+    maximumRewardAmount: money('maximum_reward_amount'),
+    validityDays: integer('validity_days').default(365).notNull(),
+    isStackable: boolean('is_stackable').default(false).notNull(),
+    eligibilityRules: jsonRecord('eligibility_rules'),
+    ownerUserId: uuid('owner_user_id'),
+    approvedBy: uuid('approved_by'),
+    approvedAt: timestamp('approved_at', { withTimezone: true }),
+    sortOrder: integer('sort_order').default(0).notNull(),
+    isActive: boolean('is_active').default(true).notNull(),
+    status: varchar('status', { length: 32 }).default('active').notNull(),
+    remarks: text('remarks'),
+    details: jsonRecord('details'),
+  },
+  (table) => ({
+    codeUq: uniqueIndex('loyalty_program_budgets_business_code_uidx').on(
+      table.tenantId,
+      table.branchId,
+      table.businessCode,
+    ),
+    tenantBranchIdx: index('loyalty_program_budgets_tenant_branch_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.deletedAt,
+    ),
+    statusIdx: index('loyalty_program_budgets_status_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.status,
+      table.deletedAt,
+    ),
+    ownerIdx: index('loyalty_program_budgets_owner_idx').on(table.tenantId, table.ownerUserId),
+    effectiveIdx: index('loyalty_program_budgets_effective_idx').on(
+      table.tenantId,
+      table.effectiveFrom,
+      table.effectiveTo,
+    ),
+  }),
+);
+
+export const loyaltyProgramApprovals = pgTable(
+  'loyalty_program_approvals',
+  {
+    ...auditColumns(),
+    businessCode: varchar('business_code', { length: 80 }).notNull(),
+    displayName: varchar('display_name', { length: 180 })
+      .default('Loyalty Program Approvals')
+      .notNull(),
+    externalReference: varchar('external_reference', { length: 120 }),
+    effectiveFrom: date('effective_from'),
+    effectiveTo: date('effective_to'),
+    programCode: varchar('program_code', { length: 80 }).notNull(),
+    tierCode: varchar('tier_code', { length: 64 }),
+    benefitCode: varchar('benefit_code', { length: 64 }),
+    partnerCode: varchar('partner_code', { length: 64 }),
+    earnRatePerRupee: rate('earn_rate_per_rupee'),
+    burnRatePerPoint: rate('burn_rate_per_point'),
+    minimumSpendAmount: money('minimum_spend_amount'),
+    maximumRewardAmount: money('maximum_reward_amount'),
+    validityDays: integer('validity_days').default(365).notNull(),
+    isStackable: boolean('is_stackable').default(false).notNull(),
+    eligibilityRules: jsonRecord('eligibility_rules'),
+    ownerUserId: uuid('owner_user_id'),
+    approvedBy: uuid('approved_by'),
+    approvedAt: timestamp('approved_at', { withTimezone: true }),
+    sortOrder: integer('sort_order').default(0).notNull(),
+    isActive: boolean('is_active').default(true).notNull(),
+    status: varchar('status', { length: 32 }).default('active').notNull(),
+    remarks: text('remarks'),
+    details: jsonRecord('details'),
+  },
+  (table) => ({
+    codeUq: uniqueIndex('loyalty_program_approvals_business_code_uidx').on(
+      table.tenantId,
+      table.branchId,
+      table.businessCode,
+    ),
+    tenantBranchIdx: index('loyalty_program_approvals_tenant_branch_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.deletedAt,
+    ),
+    statusIdx: index('loyalty_program_approvals_status_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.status,
+      table.deletedAt,
+    ),
+    ownerIdx: index('loyalty_program_approvals_owner_idx').on(table.tenantId, table.ownerUserId),
+    effectiveIdx: index('loyalty_program_approvals_effective_idx').on(
+      table.tenantId,
+      table.effectiveFrom,
+      table.effectiveTo,
+    ),
+  }),
+);
+
+export const loyaltyRewardInventory = pgTable(
+  'loyalty_reward_inventory',
+  {
+    ...auditColumns(),
+    businessCode: varchar('business_code', { length: 80 }).notNull(),
+    displayName: varchar('display_name', { length: 180 })
+      .default('Loyalty Reward Inventory')
+      .notNull(),
+    externalReference: varchar('external_reference', { length: 120 }),
+    effectiveFrom: date('effective_from'),
+    effectiveTo: date('effective_to'),
+    programCode: varchar('program_code', { length: 80 }).notNull(),
+    tierCode: varchar('tier_code', { length: 64 }),
+    benefitCode: varchar('benefit_code', { length: 64 }),
+    partnerCode: varchar('partner_code', { length: 64 }),
+    earnRatePerRupee: rate('earn_rate_per_rupee'),
+    burnRatePerPoint: rate('burn_rate_per_point'),
+    minimumSpendAmount: money('minimum_spend_amount'),
+    maximumRewardAmount: money('maximum_reward_amount'),
+    validityDays: integer('validity_days').default(365).notNull(),
+    isStackable: boolean('is_stackable').default(false).notNull(),
+    eligibilityRules: jsonRecord('eligibility_rules'),
+    ownerUserId: uuid('owner_user_id'),
+    approvedBy: uuid('approved_by'),
+    approvedAt: timestamp('approved_at', { withTimezone: true }),
+    sortOrder: integer('sort_order').default(0).notNull(),
+    isActive: boolean('is_active').default(true).notNull(),
+    status: varchar('status', { length: 32 }).default('active').notNull(),
+    remarks: text('remarks'),
+    details: jsonRecord('details'),
+  },
+  (table) => ({
+    codeUq: uniqueIndex('loyalty_reward_inventory_business_code_uidx').on(
+      table.tenantId,
+      table.branchId,
+      table.businessCode,
+    ),
+    tenantBranchIdx: index('loyalty_reward_inventory_tenant_branch_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.deletedAt,
+    ),
+    statusIdx: index('loyalty_reward_inventory_status_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.status,
+      table.deletedAt,
+    ),
+    ownerIdx: index('loyalty_reward_inventory_owner_idx').on(table.tenantId, table.ownerUserId),
+    effectiveIdx: index('loyalty_reward_inventory_effective_idx').on(
+      table.tenantId,
+      table.effectiveFrom,
+      table.effectiveTo,
+    ),
+  }),
+);
+
+export const loyaltyRewardCatalogHistory = pgTable(
+  'loyalty_reward_catalog_history',
+  {
+    ...auditColumns(),
+    businessCode: varchar('business_code', { length: 80 }).notNull(),
+    displayName: varchar('display_name', { length: 180 })
+      .default('Loyalty Reward Catalog History')
+      .notNull(),
+    externalReference: varchar('external_reference', { length: 120 }),
+    effectiveFrom: date('effective_from'),
+    effectiveTo: date('effective_to'),
+    programCode: varchar('program_code', { length: 80 }).notNull(),
+    tierCode: varchar('tier_code', { length: 64 }),
+    benefitCode: varchar('benefit_code', { length: 64 }),
+    partnerCode: varchar('partner_code', { length: 64 }),
+    earnRatePerRupee: rate('earn_rate_per_rupee'),
+    burnRatePerPoint: rate('burn_rate_per_point'),
+    minimumSpendAmount: money('minimum_spend_amount'),
+    maximumRewardAmount: money('maximum_reward_amount'),
+    validityDays: integer('validity_days').default(365).notNull(),
+    isStackable: boolean('is_stackable').default(false).notNull(),
+    eligibilityRules: jsonRecord('eligibility_rules'),
+    ownerUserId: uuid('owner_user_id'),
+    approvedBy: uuid('approved_by'),
+    approvedAt: timestamp('approved_at', { withTimezone: true }),
+    sortOrder: integer('sort_order').default(0).notNull(),
+    isActive: boolean('is_active').default(true).notNull(),
+    status: varchar('status', { length: 32 }).default('active').notNull(),
+    remarks: text('remarks'),
+    details: jsonRecord('details'),
+  },
+  (table) => ({
+    codeUq: uniqueIndex('loyalty_reward_catalog_history_business_code_uidx').on(
+      table.tenantId,
+      table.branchId,
+      table.businessCode,
+    ),
+    tenantBranchIdx: index('loyalty_reward_catalog_history_tenant_branch_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.deletedAt,
+    ),
+    statusIdx: index('loyalty_reward_catalog_history_status_idx').on(
+      table.tenantId,
+      table.branchId,
+      table.status,
+      table.deletedAt,
+    ),
+    ownerIdx: index('loyalty_reward_catalog_history_owner_idx').on(
+      table.tenantId,
+      table.ownerUserId,
+    ),
+    effectiveIdx: index('loyalty_reward_catalog_history_effective_idx').on(
+      table.tenantId,
+      table.effectiveFrom,
+      table.effectiveTo,
+    ),
+  }),
+);

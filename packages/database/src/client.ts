@@ -1,21 +1,25 @@
 import "dotenv/config";
 import { sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
+import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 
 import * as schema from "./schema/index.js";
+
+type RuntimeSchema = Record<string, never>;
+const runtimeSchema = schema as unknown as RuntimeSchema;
 
 const createQueryClient = (databaseUrl: string) =>
   postgres(databaseUrl, {
     prepare: false,
   });
 
-const createDatabase = (databaseUrl: string) =>
-  drizzle(createQueryClient(databaseUrl), {
-    schema,
+const createDatabase = (client: postgres.Sql) =>
+  drizzle<RuntimeSchema>(client, {
+    schema: runtimeSchema,
   });
 
-export type Database = ReturnType<typeof createDatabase>;
+export type Database = PostgresJsDatabase<RuntimeSchema> & { $client: postgres.Sql };
 
 let queryClient: postgres.Sql | undefined;
 let database: Database | undefined;
@@ -33,9 +37,7 @@ export function getDb(): Database {
 
   if (!database || !queryClient) {
     queryClient = createQueryClient(databaseUrl);
-    database = drizzle(queryClient, {
-      schema,
-    });
+    database = createDatabase(queryClient);
   }
 
   return database;
@@ -51,9 +53,10 @@ export async function withTenantContext<T>(
   tenantId: string,
   fn: (db: Database) => Promise<T>,
 ): Promise<T> {
-  return getDb().transaction(async (transaction) => {
-    await transaction.execute(sql`select set_config('app.tenant_id', ${tenantId}, true)`);
-    return fn(transaction as unknown as Database);
+  return getDb().transaction(async (transaction: unknown) => {
+    const tenantTransaction = transaction as Database;
+    await tenantTransaction.execute(sql`select set_config('app.tenant_id', ${tenantId}, true)`);
+    return fn(tenantTransaction);
   });
 }
 
