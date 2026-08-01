@@ -155,3 +155,6 @@ class BrdTheme {
     );
   }
 }
+
+ThemeData brdOneTheme({Brightness brightness = Brightness.light}) =>
+    brightness == Brightness.dark ? BrdTheme.dark() : BrdTheme.light();

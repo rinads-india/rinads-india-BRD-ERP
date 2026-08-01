@@ -9,6 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  go_router: ^16.1.0
+  provider: ^6.1.5+1
   brd_one_core:
     path: ../../packages/brd_one_core
   brd_one_ui:

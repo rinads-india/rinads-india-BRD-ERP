@@ -32,9 +32,23 @@ surface. Cross-domain automation flows through events, workflow, and the outbox.
 | Procurement portal foundation | `apps/web/src/app/(portals)/procurement` | Wave 3 purchase-to-pay UI covering vendors, requisitions, purchase orders, GRNs, payments, and API anchors. |
 | Assets portal foundation | `apps/web/src/app/(portals)/assets` | Wave 3 fixed assets, demo fleet, facilities maintenance, IT inventory UI, fixture seed data, and API anchors. |
 | AI platform foundation | `apps/web/src/app/(portals)/ai` and `apps/web/src/server/ai-platform.ts` | AI command center, RAG, lead scoring, allocation, churn, forecasts, anomalies, recommendations, fixture-backed APIs, and future `@brd-one/domain-ai` composition seam. |
+| Mobile role apps | `apps/mobile/apps/{sales,workshop,customer,manager}` | Flutter 3 / Material 3 apps for sales executives, service advisors, customers, and branch/GM managers. |
+| Mobile shared packages | `apps/mobile/packages/{brd_one_core,brd_one_ui}` | Mobile API client seam, structured errors, auth state, teal/copper theme, and reusable responsive widgets. |
 | Configuration | `packages/config` | Environment and application configuration helpers. |
 | Infrastructure | `infra` | Docker, Kubernetes, CI/CD, and local platform scaffolding. |
 | Architecture decisions | `docs/adr` | ADRs for modular monolith, tenancy, events, RBAC/ABAC, Drizzle, and sales spine. |
+
+## Mobile applications
+
+Flutter mobile role apps are available under `apps/mobile/apps` and consume shared
+mobile packages under `apps/mobile/packages`:
+
+- Sales: splash, tenant login, MFA, dashboard KPIs, leads, bookings, 7-stage pipeline, and More.
+- Workshop: login/MFA, dashboard, appointments, job cards with labour/parts, and bays.
+- Customer: simplified phone/email login, booking status, documents, service booking CTA, NPS, and complaints.
+- Manager: command KPIs, approvals inbox, team scorecards, and AI insights for lead scores/anomalies.
+
+ADR: [0013-flutter-mobile-apps.md](../adr/0013-flutter-mobile-apps.md)
 
 ## Wave 1 database module coverage
 
