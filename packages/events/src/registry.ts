@@ -254,6 +254,48 @@ export const WAVE_1_EVENT_REGISTRY = {
     schemaVersion: 1,
     topic: 'hr.recruitment',
   },
+  AiRagAnswered: {
+    eventName: EVENT_NAMES.AI_RAG_ANSWERED,
+    aggregateType: 'AiInference',
+    schemaVersion: 1,
+    topic: 'ai.rag',
+  },
+  LeadScoreInferred: {
+    eventName: EVENT_NAMES.LEAD_SCORE_INFERRED,
+    aggregateType: 'AiInference',
+    schemaVersion: 1,
+    topic: 'ai.lead_scoring',
+  },
+  ChurnScoreInferred: {
+    eventName: EVENT_NAMES.CHURN_SCORE_INFERRED,
+    aggregateType: 'AiInference',
+    schemaVersion: 1,
+    topic: 'ai.churn_scoring',
+  },
+  AllocationSuggested: {
+    eventName: EVENT_NAMES.ALLOCATION_SUGGESTED,
+    aggregateType: 'AiInference',
+    schemaVersion: 1,
+    topic: 'ai.allocations',
+  },
+  AnomalyDetected: {
+    eventName: EVENT_NAMES.ANOMALY_DETECTED,
+    aggregateType: 'AiInference',
+    schemaVersion: 1,
+    topic: 'ai.anomalies',
+  },
+  ForecastGenerated: {
+    eventName: EVENT_NAMES.FORECAST_GENERATED,
+    aggregateType: 'AiInference',
+    schemaVersion: 1,
+    topic: 'ai.forecasts',
+  },
+  RecommendationGenerated: {
+    eventName: EVENT_NAMES.RECOMMENDATION_GENERATED,
+    aggregateType: 'AiInference',
+    schemaVersion: 1,
+    topic: 'ai.recommendations',
+  },
 } as const satisfies Record<EventName, EventRegistryEntry>;
 
 export const getEventRegistryEntry = (eventName: EventName): EventRegistryEntry =>

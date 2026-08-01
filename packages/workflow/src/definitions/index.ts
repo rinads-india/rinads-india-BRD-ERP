@@ -1,3 +1,4 @@
+export * from './ai-model-promotion.js';
 export * from './booking-approval.js';
 export * from './booking-delivery-pipeline.js';
 export * from './campaign-approval.js';
@@ -16,6 +17,7 @@ export * from './po-approval.js';
 export * from './asset-disposal.js';
 
 import { assetDisposalWorkflow } from './asset-disposal.js';
+import { aiModelPromotionWorkflow } from './ai-model-promotion.js';
 import { bookingApprovalWorkflow } from './booking-approval.js';
 import { bookingDeliveryPipelineWorkflow } from './booking-delivery-pipeline.js';
 import { campaignApprovalWorkflow } from './campaign-approval.js';
@@ -57,8 +59,11 @@ export const wave3WorkflowDefinitions = [
   payrollRunWorkflow,
 ] as const;
 
+export const aiWorkflowDefinitions = [aiModelPromotionWorkflow] as const;
+
 export const workflowDefinitions = [
   ...wave1WorkflowDefinitions,
   ...wave2WorkflowDefinitions,
   ...wave3WorkflowDefinitions,
+  ...aiWorkflowDefinitions,
 ] as const;

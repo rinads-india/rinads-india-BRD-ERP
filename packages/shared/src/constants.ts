@@ -14,6 +14,7 @@ export const MODULE_CODES = {
   ASSETS: 'ASSETS',
   MARKETING: 'MARKETING',
   HR: 'HR',
+  AI: 'AI',
 } as const;
 
 export type ModuleCode = (typeof MODULE_CODES)[keyof typeof MODULE_CODES];
@@ -60,6 +61,13 @@ export const EVENT_NAMES = {
   LEAVE_APPROVED: 'LeaveApproved',
   PAYROLL_RUN_COMPLETED: 'PayrollRunCompleted',
   CANDIDATE_HIRED: 'CandidateHired',
+  AI_RAG_ANSWERED: 'AiRagAnswered',
+  LEAD_SCORE_INFERRED: 'LeadScoreInferred',
+  CHURN_SCORE_INFERRED: 'ChurnScoreInferred',
+  ALLOCATION_SUGGESTED: 'AllocationSuggested',
+  ANOMALY_DETECTED: 'AnomalyDetected',
+  FORECAST_GENERATED: 'ForecastGenerated',
+  RECOMMENDATION_GENERATED: 'RecommendationGenerated',
 } as const;
 
 export type EventName = (typeof EVENT_NAMES)[keyof typeof EVENT_NAMES];
