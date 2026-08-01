@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
     '@brd-one/config',
     '@brd-one/domain-billing',
     '@brd-one/domain-assets',
+    '@brd-one/domain-ai',
     '@brd-one/domain-crm',
     '@brd-one/domain-customercare',
     '@brd-one/domain-delivery',

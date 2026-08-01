@@ -9,7 +9,7 @@ import {
   type AuthTokenClaims,
   type IssuedTokenPair,
 } from '@brd-one/auth';
-import { db, isDatabaseConfigured, roles, userRoles, userSessions } from '@brd-one/database';
+import { db, isDatabaseConfigured, mfaFactors, roles, tenants, userRoles, users, userSessions } from '@brd-one/database';
 import type { BranchId, TenantId, UserId } from '@brd-one/shared';
 import { createUuid, isUuid } from '@brd-one/shared';
 import { and, eq, isNull } from 'drizzle-orm';
@@ -208,10 +208,11 @@ const loadDatabaseRoles = async (
 };
 
 const buildDatabaseSession = async (sessionId: string): Promise<AuthSessionRecord> => {
-  const session = await db.query.userSessions.findFirst({
-    where: (table, operators) =>
-      operators.and(operators.eq(table.id, sessionId), operators.isNull(table.deletedAt)),
-  });
+  const [session] = await db
+    .select()
+    .from(userSessions)
+    .where(and(eq(userSessions.id, sessionId), isNull(userSessions.deletedAt)))
+    .limit(1);
 
   if (!session) {
     throw new Error('Session not found');
@@ -225,41 +226,38 @@ const buildDatabaseSession = async (sessionId: string): Promise<AuthSessionRecor
     throw new Error('Session has expired');
   }
 
-  const user = await db.query.users.findFirst({
-    where: (table, operators) =>
-      operators.and(
-        operators.eq(table.id, session.userId),
-        operators.eq(table.tenantId, session.tenantId),
-        operators.isNull(table.deletedAt),
-      ),
-  });
+  const [user] = await db
+    .select()
+    .from(users)
+    .where(and(eq(users.id, session.userId), eq(users.tenantId, session.tenantId), isNull(users.deletedAt)))
+    .limit(1);
 
   if (!user || user.status !== 'active') {
     throw new Error('User is not active');
   }
 
-  const tenant = await db.query.tenants.findFirst({
-    where: (table, operators) =>
-      operators.and(
-        operators.eq(table.id, session.tenantId),
-        operators.eq(table.status, 'active'),
-        operators.isNull(table.deletedAt),
-      ),
-  });
+  const [tenant] = await db
+    .select()
+    .from(tenants)
+    .where(and(eq(tenants.id, session.tenantId), eq(tenants.status, 'active'), isNull(tenants.deletedAt)))
+    .limit(1);
 
   if (!tenant) {
     throw new Error('Tenant is not active');
   }
 
-  const mfaFactor = await db.query.mfaFactors.findFirst({
-    where: (table, operators) =>
-      operators.and(
-        operators.eq(table.tenantId, session.tenantId),
-        operators.eq(table.userId, session.userId),
-        operators.eq(table.factorType, 'totp'),
-        operators.isNull(table.deletedAt),
+  const [mfaFactor] = await db
+    .select()
+    .from(mfaFactors)
+    .where(
+      and(
+        eq(mfaFactors.tenantId, session.tenantId),
+        eq(mfaFactors.userId, session.userId),
+        eq(mfaFactors.factorType, 'totp'),
+        isNull(mfaFactors.deletedAt),
       ),
-  });
+    )
+    .limit(1);
 
   if (!mfaFactor?.secretHash) {
     throw new Error('TOTP factor is not configured for this user');
@@ -288,28 +286,28 @@ const buildDatabaseSession = async (sessionId: string): Promise<AuthSessionRecor
 
 const authenticateDatabaseUser = async (input: AuthenticateUserInput): Promise<AuthenticateUserResult> => {
   const normalizedTenantSlug = normalizeTenantSlug(input.tenantSlug);
-  const tenant = await db.query.tenants.findFirst({
-    where: (table, operators) =>
-      operators.and(
-        operators.eq(table.slug, normalizedTenantSlug),
-        operators.eq(table.status, 'active'),
-        operators.isNull(table.deletedAt),
-      ),
-  });
+  const [tenant] = await db
+    .select()
+    .from(tenants)
+    .where(and(eq(tenants.slug, normalizedTenantSlug), eq(tenants.status, 'active'), isNull(tenants.deletedAt)))
+    .limit(1);
 
   if (!tenant) {
     throw new Error('Invalid tenant, email, or password');
   }
 
-  const user = await db.query.users.findFirst({
-    where: (table, operators) =>
-      operators.and(
-        operators.eq(table.tenantId, tenant.id),
-        operators.eq(table.email, input.email.trim().toLowerCase()),
-        operators.eq(table.status, 'active'),
-        operators.isNull(table.deletedAt),
+  const [user] = await db
+    .select()
+    .from(users)
+    .where(
+      and(
+        eq(users.tenantId, tenant.id),
+        eq(users.email, input.email.trim().toLowerCase()),
+        eq(users.status, 'active'),
+        isNull(users.deletedAt),
       ),
-  });
+    )
+    .limit(1);
 
   if (!user?.passwordHash) {
     throw new Error('Invalid tenant, email, or password');
@@ -321,15 +319,18 @@ const authenticateDatabaseUser = async (input: AuthenticateUserInput): Promise<A
     throw new Error('Invalid tenant, email, or password');
   }
 
-  const mfaFactor = await db.query.mfaFactors.findFirst({
-    where: (table, operators) =>
-      operators.and(
-        operators.eq(table.tenantId, tenant.id),
-        operators.eq(table.userId, user.id),
-        operators.eq(table.factorType, 'totp'),
-        operators.isNull(table.deletedAt),
+  const [mfaFactor] = await db
+    .select()
+    .from(mfaFactors)
+    .where(
+      and(
+        eq(mfaFactors.tenantId, tenant.id),
+        eq(mfaFactors.userId, user.id),
+        eq(mfaFactors.factorType, 'totp'),
+        isNull(mfaFactors.deletedAt),
       ),
-  });
+    )
+    .limit(1);
 
   const sessionId = createUuid();
   await db.insert(userSessions).values({

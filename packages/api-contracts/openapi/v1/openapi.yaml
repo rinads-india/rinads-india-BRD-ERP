@@ -1817,6 +1817,155 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Envelope"
+  /ai/rag:
+    post:
+      operationId: answerAiRagQuestion
+      tags: [ai]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AiRagRequest"
+      responses:
+        '200':
+          description: Grounded AI answer with citations
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /ai/lead-scores:
+    get:
+      operationId: listAiLeadScores
+      tags: [ai]
+      parameters:
+        - in: query
+          name: branch
+          schema: { type: string }
+        - in: query
+          name: model
+          schema: { type: string }
+        - in: query
+          name: minScore
+          schema: { type: number, minimum: 0, maximum: 100 }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+      responses:
+        '200':
+          description: AI-scored lead list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /ai/allocations:
+    get:
+      operationId: listAiAllocations
+      tags: [ai]
+      parameters:
+        - in: query
+          name: branch
+          schema: { type: string }
+        - in: query
+          name: model
+          schema: { type: string }
+        - in: query
+          name: minPriorityScore
+          schema: { type: number, minimum: 0, maximum: 100 }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+      responses:
+        '200':
+          description: Booking-to-VIN allocation suggestions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /ai/churn:
+    get:
+      operationId: listAiChurnRisks
+      tags: [ai]
+      parameters:
+        - in: query
+          name: branch
+          schema: { type: string }
+        - in: query
+          name: riskBand
+          schema: { enum: [medium, high, critical] }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+      responses:
+        '200':
+          description: At-risk customer list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /ai/forecasts:
+    get:
+      operationId: listAiForecasts
+      tags: [ai]
+      parameters:
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+      responses:
+        '200':
+          description: Bookings and deliveries forecast points
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /ai/anomalies:
+    get:
+      operationId: listAiAnomalies
+      tags: [ai]
+      parameters:
+        - in: query
+          name: branch
+          schema: { type: string }
+        - in: query
+          name: severity
+          schema: { enum: [medium, high, critical] }
+        - in: query
+          name: status
+          schema: { enum: [open, triaged, monitoring] }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+      responses:
+        '200':
+          description: AI anomaly event list
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
+  /ai/recommendations:
+    get:
+      operationId: listAiRecommendations
+      tags: [ai]
+      parameters:
+        - in: query
+          name: branch
+          schema: { type: string }
+        - in: query
+          name: domain
+          schema: { type: string }
+        - in: query
+          name: priority
+          schema: { enum: [medium, high, critical] }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+      responses:
+        '200':
+          description: AI next best action recommendations
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Envelope"
   /customercare/psf:
     post:
       operationId: schedulePsf
@@ -1959,6 +2108,15 @@ components:
     HrEmployee: { type: object, properties: { id: { type: string }, employeeCode: { type: string }, name: { type: string }, branch: { type: string }, department: { type: string }, role: { type: string }, manager: { type: string }, status: { enum: [active, probation, notice] }, attendancePercent: { type: number }, ctc: { type: number } } }
     ProcurementPurchaseOrder: { type: object, properties: { id: { type: string }, vendorId: { type: string }, vendor: { type: string }, branch: { type: string }, category: { type: string }, orderDate: { type: string, format: date }, expectedDate: { type: string, format: date }, amount: { type: number }, receivedValue: { type: number }, status: { enum: [issued, partially_received, received, closed] }, buyer: { type: string } } }
     FixedAsset: { type: object, properties: { id: { type: string }, assetTag: { type: string }, name: { type: string }, category: { type: string }, branch: { type: string }, custodian: { type: string }, purchaseDate: { type: string, format: date }, acquisitionValue: { type: number }, bookValue: { type: number }, status: { enum: [active, maintenance, retired] }, insuranceDue: { type: string, format: date } } }
+    AiRagRequest: { type: object, required: [question], properties: { question: { type: string, minLength: 3, maxLength: 500 }, collection: { type: string } } }
+    AiCitation: { type: object, properties: { title: { type: string }, source: { type: string }, excerpt: { type: string }, url: { type: string } } }
+    AiRagAnswer: { type: object, properties: { question: { type: string }, collection: { type: string }, answer: { type: string }, confidence: { type: number, minimum: 0, maximum: 1 }, citations: { type: array, items: { $ref: "#/components/schemas/AiCitation" } }, source: { enum: [domain-ai, fixtures] } } }
+    AiLeadScore: { type: object, properties: { id: { type: string }, leadId: { type: string }, customerName: { type: string }, branch: { type: string }, source: { type: string }, model: { type: string }, score: { type: number, minimum: 0, maximum: 100 }, scoreLift: { type: number }, conversionProbability: { type: number, minimum: 0, maximum: 1 }, recommendedAction: { type: string }, owner: { type: string } } }
+    AiAllocationSuggestion: { type: object, properties: { id: { type: string }, bookingId: { type: string }, customerName: { type: string }, branch: { type: string }, model: { type: string }, variant: { type: string }, suggestedVin: { type: string }, priorityScore: { type: number }, etaDays: { type: integer }, confidence: { type: number } } }
+    AiChurnRisk: { type: object, properties: { id: { type: string }, customerId: { type: string }, customerName: { type: string }, branch: { type: string }, vehicle: { type: string }, riskScore: { type: number }, riskBand: { enum: [medium, high, critical] }, nextBestAction: { type: string }, owner: { type: string } } }
+    AiForecastPoint: { type: object, properties: { period: { type: string, format: date }, bookingsForecast: { type: integer }, bookingsActual: { type: [integer, "null"] }, deliveriesForecast: { type: integer }, deliveriesActual: { type: [integer, "null"] } } }
+    AiAnomalyEvent: { type: object, properties: { id: { type: string }, detectedAt: { type: string, format: date-time }, severity: { enum: [medium, high, critical] }, domain: { type: string }, branch: { type: string }, title: { type: string }, metric: { type: string }, expected: { type: number }, observed: { type: number }, status: { enum: [open, triaged, monitoring] }, owner: { type: string } } }
+    AiRecommendation: { type: object, properties: { id: { type: string }, title: { type: string }, domain: { type: string }, branch: { type: string }, priority: { enum: [medium, high, critical] }, impact: { type: string }, effort: { enum: [low, medium, high] }, expectedValueInr: { type: number }, action: { type: string }, rationale: { type: string } } }
     VehicleInventory: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, vin: { type: string }, status: { type: string } } }
     LoanApplication: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, status: { type: string }, amount: { $ref: "#/components/schemas/Money" } } }
     InsurancePolicy: { type: object, properties: { id: { $ref: "#/components/schemas/Uuid" }, policyNumber: { type: string }, status: { type: string } } }

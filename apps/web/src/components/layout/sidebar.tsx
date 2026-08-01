@@ -2,8 +2,10 @@
 
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  AlertTriangle,
   BarChart3,
   Banknote,
+  Bot,
   Building2,
   CalendarCheck2,
   CarFront,
@@ -13,10 +15,15 @@ import {
   Headphones,
   LayoutDashboard,
   Laptop,
+  Lightbulb,
+  LineChart,
   Megaphone,
   PackageCheck,
+  Search,
   ShieldCheck,
+  ShieldAlert,
   ShoppingCart,
+  Target,
   UserCheck,
   UsersRound,
   Wrench,
@@ -35,6 +42,19 @@ const sections = [
       { label: 'Executive', href: '/executive', icon: Gauge },
       { label: 'Sales desk', href: '/sales', icon: LayoutDashboard },
       { label: 'Leads', href: '/sales/leads', icon: ClipboardList },
+    ],
+  },
+  {
+    title: 'AI',
+    items: [
+      { label: 'Command Center', href: '/ai', icon: Bot },
+      { label: 'RAG', href: '/ai/rag', icon: Search },
+      { label: 'Lead Scoring', href: '/ai/lead-scoring', icon: Target },
+      { label: 'Allocation', href: '/ai/allocation', icon: CarFront },
+      { label: 'Churn', href: '/ai/churn', icon: ShieldAlert },
+      { label: 'Forecasts', href: '/ai/forecasts', icon: LineChart },
+      { label: 'Anomalies', href: '/ai/anomalies', icon: AlertTriangle },
+      { label: 'Recommendations', href: '/ai/recommendations', icon: Lightbulb },
     ],
   },
   {

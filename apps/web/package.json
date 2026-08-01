@@ -14,6 +14,7 @@
   "dependencies": {
     "@brd-one/auth": "workspace:*",
     "@brd-one/database": "workspace:*",
+    "@brd-one/domain-ai": "workspace:*",
     "@brd-one/domain-crm": "workspace:*",
     "@brd-one/domain-customercare": "workspace:*",
     "@brd-one/domain-sales": "workspace:*",

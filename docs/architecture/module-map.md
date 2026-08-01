@@ -31,6 +31,7 @@ surface. Cross-domain automation flows through events, workflow, and the outbox.
 | HR portal foundation | `apps/web/src/app/(portals)/hr` | Wave 3 headcount, attendance, leave, payroll, employee, and recruitment UI with fixture seed data and API anchors. |
 | Procurement portal foundation | `apps/web/src/app/(portals)/procurement` | Wave 3 purchase-to-pay UI covering vendors, requisitions, purchase orders, GRNs, payments, and API anchors. |
 | Assets portal foundation | `apps/web/src/app/(portals)/assets` | Wave 3 fixed assets, demo fleet, facilities maintenance, IT inventory UI, fixture seed data, and API anchors. |
+| AI platform foundation | `apps/web/src/app/(portals)/ai` and `apps/web/src/server/ai-platform.ts` | AI command center, RAG, lead scoring, allocation, churn, forecasts, anomalies, recommendations, fixture-backed APIs, and future `@brd-one/domain-ai` composition seam. |
 | Configuration | `packages/config` | Environment and application configuration helpers. |
 | Infrastructure | `infra` | Docker, Kubernetes, CI/CD, and local platform scaffolding. |
 | Architecture decisions | `docs/adr` | ADRs for modular monolith, tenancy, events, RBAC/ABAC, Drizzle, and sales spine. |
@@ -82,6 +83,27 @@ Wave 3 delivers fixture-backed back-office portals and v1 API anchors while doma
 - API anchors: `/api/v1/marketing/campaigns`, `/api/v1/hr/employees`, `/api/v1/procurement/purchase-orders`, `/api/v1/assets/fixed-assets`
 - OpenAPI anchors: `/marketing/campaigns`, `/hr/employees`, `/procurement/purchase-orders`, `/assets/fixed-assets`
 - ADR: [0009-wave3-backoffice.md](../adr/0009-wave3-backoffice.md)
+
+## AI platform foundation
+
+The BRD ONE AI platform surface adds a fixture-backed command center while the
+domain package can land independently:
+
+- UI: `/ai`, `/ai/rag`, `/ai/lead-scoring`, `/ai/allocation`, `/ai/churn`,
+  `/ai/forecasts`, `/ai/anomalies`, `/ai/recommendations`
+- Seed data: `apps/web/src/lib/fixtures/ai.ts` with Zod-validated lead scores,
+  booking-to-VIN allocation suggestions, churn risks, bookings/deliveries
+  forecasts, anomalies, RAG Q&A citations, next best actions, and usage/cost
+  daily series
+- Server seam: `apps/web/src/server/ai-platform.ts` attempts
+  `@brd-one/domain-ai` with an in-memory vector store and provider router when
+  the package and provider keys are available, then falls back to validated
+  fixtures
+- API anchors: `/api/v1/ai/rag`, `/api/v1/ai/lead-scores`,
+  `/api/v1/ai/allocations`, `/api/v1/ai/churn`, `/api/v1/ai/forecasts`,
+  `/api/v1/ai/anomalies`, `/api/v1/ai/recommendations`
+- OpenAPI anchors: `/ai/rag`, `/ai/lead-scores`, `/ai/allocations`,
+  `/ai/churn`, `/ai/forecasts`, `/ai/anomalies`, `/ai/recommendations`
 
 ## Schema scale (1,251 tables)
 
