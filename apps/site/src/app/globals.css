@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-ui);
+  --font-display: var(--font-display);
+
+  --color-background: #ffffff;
+  --color-foreground: #101a3d;
+  --color-card: #ffffff;
+  --color-card-foreground: #101a3d;
+  --color-muted: #f2f4fa;
+  --color-muted-foreground: #5b6478;
+  --color-border: #e6e9f2;
+  --color-input: #dde1ee;
+  --color-ring: #d3161b;
+
+  --color-arena-red: #d3161b;
+  --color-arena-red-light: #f0353b;
+  --color-arena-red-dark: #a10f13;
+
+  --color-nexa-blue: #0a2fa0;
+  --color-nexa-blue-light: #1b44c9;
+  --color-nexa-blue-dark: #071f6e;
+
+  --color-navy: #0b1440;
+  --color-navy-deep: #070c29;
+  --color-navy-soft: #152563;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.7rem;
+  --radius-lg: 0.9rem;
+
+  --shadow-card: 0 12px 32px rgba(11, 20, 64, 0.08);
+  --shadow-lifted: 0 24px 60px rgba(11, 20, 64, 0.18);
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+.brand-gradient {
+  background: linear-gradient(135deg, #d3161b 0%, #f0353b 55%, #0a2fa0 130%);
+}
+
+.hero-diagonal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(11, 20, 64, 0.92) 0%, rgba(11, 20, 64, 0.55) 45%, rgba(11, 20, 64, 0.1) 78%);
+}

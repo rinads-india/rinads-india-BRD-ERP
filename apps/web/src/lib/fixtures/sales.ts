@@ -90,7 +90,7 @@ export const customer360 = {
   ],
   interactions: [
     'Requested hybrid savings illustration and finance comparison.',
-    'Completed Grand Vitara test drive at NEXA Thrissur.',
+    'Completed Grand Vitara test drive at NEXA Kokkalai.',
     'Needs delivery before Onam family travel.',
   ],
   openTasks: [
@@ -105,7 +105,7 @@ export const bookingDetail = {
   phone: '9995804410',
   model: 'Fronx Turbo Alpha AT',
   color: 'Opulent Red / Bluish Black',
-  branch: 'NEXA Thrissur',
+  branch: 'NEXA Kokkalai',
   bookingAmount: 25000,
   onRoadPrice: 1486000,
   expectedDelivery: '2026-08-18',

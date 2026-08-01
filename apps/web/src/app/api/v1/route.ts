@@ -4,7 +4,7 @@ export async function GET() {
   return Response.json({
     openapi: '3.1-ish',
     info: {
-      title: 'BRD ONE Wave 1 API',
+      title: 'BRD CAR WORLD Wave 1 API',
       version: 'v1',
     },
     auth: {

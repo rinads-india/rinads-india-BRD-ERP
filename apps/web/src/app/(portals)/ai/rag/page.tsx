@@ -7,7 +7,7 @@ export default function AiRagPage() {
     <div className="space-y-8">
       <SectionHeader
         eyebrow="AI / RAG"
-        title="Grounded BRD ONE assistant"
+        title="Grounded BRD CAR WORLD assistant"
         description="Ask operational questions across sales playbooks, retention signals, anomaly events, and allocation recommendations with citations."
       />
 

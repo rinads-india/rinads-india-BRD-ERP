@@ -20,14 +20,14 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import { BrdLogo } from '@/components/brand/brd-logo';
+import { BrdLogo, BrdMark } from '@/components/brand/brd-logo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 
 const loginSchema = z.object({
   tenant: z.string().min(2, 'Tenant is required'),
-  email: z.string().email('Use your BRD ONE email'),
+  email: z.string().email('Use your BRD CAR WORLD email'),
   password: z.string().min(8, 'Password must be at least 8 characters'),
 });
 
@@ -116,7 +116,7 @@ export default function LoginPage() {
           />
 
           <div className="relative z-10">
-            <BrdLogo tone="light" markClassName="size-12" />
+            <BrdLogo className="h-16" />
           </div>
 
           <div className="relative z-10 mt-16 max-w-lg space-y-6">
@@ -130,7 +130,7 @@ export default function LoginPage() {
               Every Mile.
             </h1>
             <p className="max-w-md text-sm leading-6 text-[#F1EEFB]/62">
-              BRD ONE is the complete automotive enterprise operating system for modern dealer
+              BRD CAR WORLD is the complete automotive enterprise operating system for modern dealer
               groups.
             </p>
           </div>
@@ -156,15 +156,15 @@ export default function LoginPage() {
 
         <section className="relative bg-[#100d1c] p-8 text-[#F1EEFB] sm:p-10">
           <div className="mb-8 flex items-center justify-between gap-3 lg:hidden">
-            <BrdLogo tone="light" markClassName="size-10" />
+            <BrdLogo className="h-12" />
           </div>
 
           <div className="flex items-start justify-between gap-4">
             <div>
               <h2 className="font-display text-2xl font-semibold">Welcome Back</h2>
-              <p className="mt-1.5 text-sm text-[#F1EEFB]/55">Sign in to continue to BRD ONE</p>
+              <p className="mt-1.5 text-sm text-[#F1EEFB]/55">Sign in to continue to BRD CAR WORLD</p>
             </div>
-            <BrdLogo tone="light" showWordmark={false} markClassName="size-10 hidden sm:grid" />
+            <BrdMark className="hidden size-11 sm:grid" />
           </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-5">

@@ -40,7 +40,7 @@ export function CommandPalette() {
               <Search className="size-5 text-[#7C3AED]" />
               <input
                 autoFocus
-                placeholder="Search BRD ONE commands, customers, bookings..."
+                placeholder="Search BRD CAR WORLD commands, customers, bookings..."
                 className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
               />
             </div>

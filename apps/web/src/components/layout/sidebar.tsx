@@ -132,7 +132,7 @@ function Brand({ collapsed = false }: { collapsed?: boolean }) {
     <Link href="/" className="flex items-center gap-3 rounded-3xl px-2 py-3">
       <BrdMark className="size-11" />
       <div className={cn('min-w-0 transition-opacity', collapsed && 'opacity-0')}>
-        <p className="font-display text-xl font-bold leading-none tracking-tight">BRD ONE</p>
+        <p className="font-display text-xl font-bold leading-none tracking-tight">BRD CAR WORLD</p>
         <p className="mt-1 whitespace-nowrap text-[0.62rem] uppercase tracking-[0.14em] text-[#F1EEFB]/50">
           Automotive Enterprise OS
         </p>

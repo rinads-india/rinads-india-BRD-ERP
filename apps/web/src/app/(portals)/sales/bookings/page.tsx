@@ -23,7 +23,7 @@ export default async function BookingsPage() {
       <SectionHeader
         eyebrow="Sales / Bookings"
         title="Booking pipeline command center"
-        description="Track every BRD ONE booking from verification through clearances, invoicing, insurance, RTO, fitment, delivery, and closed-won handover."
+        description="Track every BRD CAR WORLD booking from verification through clearances, invoicing, insurance, RTO, fitment, delivery, and closed-won handover."
       />
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">

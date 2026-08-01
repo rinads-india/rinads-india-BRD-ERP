@@ -25,7 +25,7 @@ export default function SalesPage() {
     <div className="space-y-8">
       <SectionHeader
         eyebrow="Sales portal"
-        title="Lead-to-delivery operating desk for NEXA Thrissur"
+        title="Lead-to-delivery operating desk for NEXA Kokkalai"
         description="Clean sales density for enquiries, followups, customers, quotations, test drives, bookings, and allocation readiness."
       />
 

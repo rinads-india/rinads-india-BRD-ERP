@@ -56,7 +56,7 @@ export default function AiCommandCenterPage() {
             </div>
             <h2 className="mt-3 font-display text-3xl font-semibold">Validated fixtures now, domain-ai composition when available</h2>
             <p className="mt-3 max-w-4xl text-sm leading-6 text-[#F1EEFB]/72">
-              APIs use the same route guard and response envelope as other BRD ONE modules. The server composition root can swap from fixture responses to
+              APIs use the same route guard and response envelope as other BRD CAR WORLD modules. The server composition root can swap from fixture responses to
               `@brd-one/domain-ai` with an in-memory vector store and provider router when the package and provider keys are present.
             </p>
           </div>

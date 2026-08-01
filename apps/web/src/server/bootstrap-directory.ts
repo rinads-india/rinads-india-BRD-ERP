@@ -27,8 +27,8 @@ export const normalizeTenantSlug = (value: string): string =>
 const bootstrapTotpSecret = 'JBSWY3DPEHPK3PXP';
 
 const bootstrapTotpSetupUrl = `otpauth://totp/${encodeURIComponent(
-  'BRD ONE:dealer.principal@brdgroup.in',
-)}?secret=${bootstrapTotpSecret}&issuer=${encodeURIComponent('BRD ONE')}`;
+  'BRD CAR WORLD:dealer.principal@brdgroup.in',
+)}?secret=${bootstrapTotpSecret}&issuer=${encodeURIComponent('BRD CAR WORLD')}`;
 
 // Offline/dev bootstrap directory only. Production auth is backed by the
 // database directory and must not rely on these deterministic records.
@@ -43,7 +43,7 @@ export const bootstrapUsers: readonly BootstrapUser[] = [
     roleLabel: 'Dealer Principal',
     roles: ['dealer.principal', 'tenant.admin', 'sales.admin'],
     branchIds: ['00000000-0000-4000-8000-000000000201' as BranchId],
-    branchName: 'NEXA Thrissur',
+    branchName: 'NEXA Kokkalai',
     passwordHash:
       '$argon2id$v=19$m=19456,t=2,p=1$uDdV1O/Lj686VyiXJUoLlA$I0PKlVsRDTUYnTdwC1wwsrJfrfhIif04GuC+XsWsyEc',
     totpSecret: bootstrapTotpSecret,

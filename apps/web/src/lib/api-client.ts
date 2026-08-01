@@ -8,7 +8,7 @@ export async function apiClient<T>(path: string, init?: RequestInit): Promise<T>
   });
 
   if (!response.ok) {
-    throw new Error(`BRD ONE API request failed: ${response.status}`);
+    throw new Error(`BRD CAR WORLD API request failed: ${response.status}`);
   }
 
   return response.json() as Promise<T>;

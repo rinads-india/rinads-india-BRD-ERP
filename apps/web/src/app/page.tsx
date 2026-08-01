@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { BrdLogo, BrdMark } from '@/components/brand/brd-logo';
 
 const signals = [
-  { label: 'Branch operating cadence', value: 'NEXA Thrissur live' },
+  { label: 'Branch operating cadence', value: 'NEXA Kokkalai live' },
   { label: 'Executive visibility', value: 'Sales to delivery in one line' },
   { label: 'Governance', value: 'Tenant, role, audit, workflow ready' },
 ];
@@ -20,7 +20,7 @@ export default function LandingPage() {
       <div className="absolute -bottom-32 left-8 h-[30rem] w-[30rem] rounded-full bg-[#7C3AED]/12 blur-3xl" />
 
       <div className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-6 pt-8">
-        <BrdLogo tone="dark" />
+        <BrdLogo className="h-14" />
         <Link
           href="/login"
           className="hidden rounded-full border border-[#7C3AED]/30 bg-card/70 px-5 py-2.5 text-sm font-bold text-foreground transition hover:border-[#7C3AED]/60 sm:inline-flex"
@@ -43,9 +43,11 @@ export default function LandingPage() {
 
           <div>
             <div className="flex items-center gap-6">
-              <BrdMark className="size-24 shrink-0 sm:size-32" />
-              <p className="font-display text-[clamp(4rem,11vw,8.5rem)] font-semibold leading-[0.82] tracking-[-0.06em] text-[#171325] dark:text-[#F1EEFB]">
-                ONE
+              <BrdMark className="size-20 shrink-0 sm:size-28" />
+              <p className="font-display text-[clamp(2.6rem,6.4vw,4.6rem)] font-semibold leading-[0.92] tracking-[-0.03em] text-[#171325] dark:text-[#F1EEFB]">
+                CAR
+                <br />
+                WORLD
               </p>
             </div>
             <div className="violet-rule mt-8 h-px w-full max-w-xl" />
@@ -66,7 +68,7 @@ export default function LandingPage() {
               href="/login"
               className="inline-flex h-13 items-center justify-center gap-2 rounded-full bg-[#171325] px-6 text-base font-bold text-[#F1EEFB] shadow-command transition hover:bg-[#241C3D]"
             >
-              Enter BRD ONE <ArrowRight className="size-4" />
+              Enter BRD CAR WORLD <ArrowRight className="size-4" />
             </Link>
             <Link
               href="/executive"

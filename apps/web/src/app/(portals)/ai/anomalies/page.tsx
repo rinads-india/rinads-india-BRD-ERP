@@ -12,7 +12,7 @@ export default function AiAnomaliesPage() {
       <SectionHeader
         eyebrow="AI / Anomalies"
         title="Anomaly event list"
-        description="Metric deviations detected across BRD ONE sales, marketing, and workshop signals with ownership and explanations."
+        description="Metric deviations detected across BRD CAR WORLD sales, marketing, and workshop signals with ownership and explanations."
       />
 
       <div className="grid gap-4 md:grid-cols-3">

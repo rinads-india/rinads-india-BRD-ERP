@@ -70,7 +70,7 @@ export const marketingCampaigns = [
   {
     id: 'MKT-2026-ONAM-HYB',
     name: 'Onam Hybrid Upgrade Drive',
-    branch: 'NEXA Thrissur',
+    branch: 'NEXA Kokkalai',
     channel: 'Meta + Google',
     status: 'active',
     owner: 'Neha Varghese',
@@ -169,7 +169,7 @@ export const marketingEvents = [
   {
     id: 'EVT-2026-0812',
     name: 'NEXA Monsoon Check-in at Lulu Thrissur',
-    branch: 'NEXA Thrissur',
+    branch: 'NEXA Kokkalai',
     venue: 'Lulu Mall Thrissur atrium',
     eventDate: '2026-08-12T10:00:00+05:30',
     status: 'vendor_locked',

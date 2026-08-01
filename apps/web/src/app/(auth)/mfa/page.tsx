@@ -94,7 +94,7 @@ export default function MfaPage() {
         </div>
         <div className="mt-6 text-center">
           <p className="text-sm font-bold uppercase tracking-[0.24em] text-[#7C3AED]">MFA required</p>
-          <h1 className="mt-2 font-display text-4xl font-semibold">Approve BRD ONE session</h1>
+          <h1 className="mt-2 font-display text-4xl font-semibold">Approve BRD CAR WORLD session</h1>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">
             Confirm your authenticator code before accessing BRD Group tenant data.
           </p>

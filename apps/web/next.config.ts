@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   transpilePackages: [
     '@brd-one/auth',
     '@brd-one/config',
+    '@brd-one/dealer-network',
     '@brd-one/domain-billing',
     '@brd-one/domain-assets',
     '@brd-one/domain-ai',

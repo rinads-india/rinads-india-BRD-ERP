@@ -20,7 +20,7 @@ export default function MarketingDashboardPage() {
       <SectionHeader
         eyebrow="Marketing portal"
         title="Campaign command desk for BRD Group demand generation"
-        description="Active campaigns, cost per lead, ROI, event pipeline, and attribution mix across BRD ONE marketing operations."
+        description="Active campaigns, cost per lead, ROI, event pipeline, and attribution mix across BRD CAR WORLD marketing operations."
       />
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">

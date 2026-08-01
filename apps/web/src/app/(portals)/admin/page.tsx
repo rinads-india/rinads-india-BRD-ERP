@@ -1,7 +1,7 @@
-import { Building2, Flag, GitBranch, ShieldCheck, UsersRound, Workflow } from 'lucide-react';
+import { Building2, Flag, GitBranch, MapPin, Phone, ShieldCheck, UsersRound, Workflow } from 'lucide-react';
 import { Card, SectionHeader } from '@/components/ui/card';
 import { KpiCard } from '@/components/ui/kpi-card';
-import { adminMetrics, auditTrail, orgHierarchy } from '@/lib/fixtures/enterprise';
+import { adminMetrics, auditTrail, headOfficeLocation, networkByDistrict, orgHierarchy } from '@/lib/fixtures/enterprise';
 
 const adminModules = [
   { label: 'Tenants', icon: Building2, detail: 'BRD Group identity, billing, legal entities' },
@@ -84,6 +84,50 @@ export default function AdminPage() {
           })}
         </div>
       </div>
+
+      <Card>
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.24em] text-[#7C3AED]">Network directory</p>
+            <h2 className="mt-2 font-display text-2xl font-semibold">
+              {adminMetrics[2]?.value} outlets across {networkByDistrict.length} districts
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+              Head office: {headOfficeLocation.name} — {headOfficeLocation.address}. Primary line{' '}
+              {headOfficeLocation.phones[0]}.
+            </p>
+          </div>
+          <MapPin className="size-8 shrink-0 text-[#7C3AED]" />
+        </div>
+
+        <div className="mt-6 grid gap-4 lg:grid-cols-3">
+          {networkByDistrict.map((group) => (
+            <div key={group.district} className="rounded-3xl border border-border bg-secondary/40 p-4">
+              <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#171325] dark:text-[#F1EEFB]">
+                {group.district}
+                <span className="ml-2 font-normal text-muted-foreground">
+                  {group.locations.length} outlet{group.locations.length === 1 ? '' : 's'}
+                </span>
+              </p>
+              <div className="mt-3 space-y-3">
+                {group.locations.map((location) => (
+                  <div key={location.id} className="rounded-2xl bg-card p-3">
+                    <p className="text-sm font-semibold">{location.name}</p>
+                    <p className="mt-1 flex items-start gap-1.5 text-xs leading-5 text-muted-foreground">
+                      <MapPin className="mt-0.5 size-3 shrink-0" />
+                      {location.locality}
+                    </p>
+                    <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
+                      <Phone className="size-3 shrink-0" />
+                      {location.phones[0]}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </Card>
 
       <Card>
         <h2 className="font-display text-2xl font-semibold">Audit stream</h2>

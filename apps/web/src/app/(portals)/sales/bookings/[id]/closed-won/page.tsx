@@ -109,7 +109,7 @@ export default async function ClosedWonStagePage({ params }: { params: Promise<{
             <PlusCircle className="size-9 text-[#7C3AED]" />
             <h2 className="mt-5 font-display text-3xl font-semibold">Create the next booking</h2>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
-              Start a fresh booking pipeline using the same stage discipline and BRD ONE controls.
+              Start a fresh booking pipeline using the same stage discipline and BRD CAR WORLD controls.
             </p>
           </div>
           <Link href="/sales/bookings" className="mt-6">

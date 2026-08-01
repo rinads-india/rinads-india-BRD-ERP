@@ -22,6 +22,7 @@
       "@/*": ["./src/*"],
       "@brd-one/auth": ["../../packages/auth/src/index.ts"],
       "@brd-one/database": ["../../packages/database/src/index.ts"],
+      "@brd-one/dealer-network": ["../../packages/dealer-network/src/index.ts"],
       "@brd-one/domain-crm": ["../../packages/domain-crm/src/index.ts"],
       "@brd-one/domain-customercare": ["../../packages/domain-customercare/src/index.ts"],
       "@brd-one/domain-sales": ["../../packages/domain-sales/src/index.ts"],

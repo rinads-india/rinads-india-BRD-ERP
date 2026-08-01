@@ -109,7 +109,7 @@ export default async function DashboardPage() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <SectionHeader
-          eyebrow="BRD ONE"
+          eyebrow="BRD CAR WORLD"
           title="Dashboard"
           description="Welcome back — here is today's booking-to-delivery pulse across BRD Group."
         />

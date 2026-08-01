@@ -80,7 +80,7 @@ export function RagAssistant({ initialSample }: { initialSample: AiRagSample }) 
           </div>
           <div>
             <label htmlFor="question" className="text-sm font-bold text-muted-foreground">
-              Ask BRD ONE AI
+              Ask BRD CAR WORLD AI
             </label>
             <textarea
               id="question"

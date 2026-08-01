@@ -20,7 +20,7 @@ export default function WorkshopDashboardPage() {
       <SectionHeader
         eyebrow="Workshop portal"
         title="Service workshop operating desk"
-        description="Bay control, job-card throughput, appointments, warranty, AMC renewals, and service revenue for BRD ONE workshops."
+        description="Bay control, job-card throughput, appointments, warranty, AMC renewals, and service revenue for BRD CAR WORLD workshops."
       />
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-6">

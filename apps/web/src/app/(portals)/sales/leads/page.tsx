@@ -10,7 +10,7 @@ export default function LeadsPage() {
       <SectionHeader
         eyebrow="Sales / Leads"
         title="Status pipeline with disciplined ageing"
-        description="Realistic BRD Group lead fixtures for NEXA Thrissur with source, model, owner, ageing, and next conversion stage."
+        description="Realistic BRD Group lead fixtures for NEXA Kokkalai with source, model, owner, ageing, and next conversion stage."
       />
 
       <div className="grid gap-3 md:grid-cols-3 xl:grid-cols-6">

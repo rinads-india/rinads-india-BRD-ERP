@@ -138,7 +138,7 @@ export const pipelineStages: PipelineStage[] = [
 export const bookingPipelineDetail = {
   bookingId: 'BK-2025-0128',
   tenant: 'BRD Group',
-  dealership: 'Maruti Suzuki NEXA Thrissur',
+  dealership: 'Maruti Suzuki NEXA Kokkalai',
   currentStage: 'clearance_allocation' as PipelineStageCode,
   customer: {
     id: 'CUS-2025-0842',
@@ -155,7 +155,7 @@ export const bookingPipelineDetail = {
     variant: 'Alpha+ Strong Hybrid AT',
     fullName: 'Maruti Grand Vitara Alpha+ Strong Hybrid AT',
     color: 'Pearl Midnight Black',
-    branch: 'NEXA Thrissur',
+    branch: 'NEXA Kokkalai',
     vin: 'MA3JMTB1S00512876',
     engineNo: 'K15C-TH-502184',
     fuel: 'Petrol Hybrid',
@@ -251,11 +251,11 @@ export const bookingPipelineDetail = {
       status: 'completed' as BookingPipelineClearanceStatus,
       owner: 'Stock Yard - Shoranur Road',
       completedAt: '2025-07-28T11:05:00+05:30',
-      notes: 'VIN reserved from NEXA Thrissur yard; allocation freeze applied.',
+      notes: 'VIN reserved from NEXA Kokkalai yard; allocation freeze applied.',
     },
     exchangeEvaluation: {
       status: 'completed' as BookingPipelineClearanceStatus,
-      owner: 'True Value Thrissur',
+      owner: 'True Value Konikkara',
       completedAt: '2025-07-28T11:42:00+05:30',
       notes: '2017 Swift ZXi valued at INR 4,10,000; customer accepted.',
     },
@@ -355,7 +355,7 @@ export const bookingPipelineDetail = {
     },
   },
   fitment: {
-    bay: 'NEXA Thrissur Accessories Bay 2',
+    bay: 'NEXA Kokkalai Accessories Bay 2',
     accessories: [
       { name: 'NEXA premium floor mat', status: 'fitted' },
       { name: 'Door visor set', status: 'fitted' },
@@ -373,7 +373,7 @@ export const bookingPipelineDetail = {
   },
   delivery: {
     scheduledAt: '2025-08-07T10:30:00+05:30',
-    ceremonyBay: 'NEXA Thrissur Delivery Bay 1',
+    ceremonyBay: 'NEXA Kokkalai Delivery Bay 1',
     checklist: [
       { label: 'Vehicle cleaned and charged', status: 'pending' },
       { label: 'Number plates fixed', status: 'pending' },
@@ -426,7 +426,7 @@ export const bookingPipelineDetail = {
     },
     {
       at: '2025-07-28T09:48:00+05:30',
-      actor: 'BRD ONE System',
+      actor: 'BRD CAR WORLD System',
       event: 'CIBIL score 782 approved and KYC checklist completed in parallel.',
     },
     {
@@ -441,7 +441,7 @@ export const bookingPipelineDetail = {
     },
     {
       at: '2025-07-28T11:42:00+05:30',
-      actor: 'True Value Thrissur',
+      actor: 'True Value Konikkara',
       event: 'Exchange evaluation completed for customer Swift.',
     },
     {
@@ -586,7 +586,7 @@ export const pipelineBooking = {
   })),
   lifecycleTimeline: [
     { time: '28 Jul', title: 'Booking payment captured', actor: 'Anil Varghese' },
-    { time: '28 Jul', title: 'CIBIL and KYC completed', actor: 'BRD ONE System' },
+    { time: '28 Jul', title: 'CIBIL and KYC completed', actor: 'BRD CAR WORLD System' },
     { time: '28 Jul', title: 'Parallel clearances opened', actor: 'Meera P' },
     { time: '29 Jul', title: 'Insurance and RTO planned', actor: 'RTO Cell' },
     { time: '30 Jul', title: 'Fitment and PDI slot reserved', actor: 'Workshop QA' },
@@ -607,7 +607,7 @@ export const bookingsList = [
     customer: 'Anjali Suresh',
     phone: '+91 81294 56681',
     vehicle: 'Baleno Alpha AMT',
-    branch: 'NEXA Thrissur',
+    branch: 'NEXA Kokkalai',
     amount: 1139000,
     bookingDate: '2025-07-31',
     expectedDelivery: '2025-08-12',
@@ -625,7 +625,7 @@ export const bookingsList = [
     customer: 'Ramesh Kumar',
     phone: '+91 98765 43210',
     vehicle: 'Grand Vitara Alpha+ Strong Hybrid AT',
-    branch: 'NEXA Thrissur',
+    branch: 'NEXA Kokkalai',
     amount: 2197350,
     bookingDate: '2025-07-28',
     expectedDelivery: '2025-08-07',
@@ -643,7 +643,7 @@ export const bookingsList = [
     customer: 'Koshy Mathew',
     phone: '+91 97452 09988',
     vehicle: 'Jimny Alpha AT Dual Tone',
-    branch: 'NEXA Guruvayur',
+    branch: 'ARENA Konikkara',
     amount: 1698000,
     bookingDate: '2025-07-26',
     expectedDelivery: '2025-08-04',
@@ -661,7 +661,7 @@ export const bookingsList = [
     customer: 'Dr. Nandita Warrier',
     phone: '+91 98470 12345',
     vehicle: 'Grand Vitara Zeta Smart Hybrid AT',
-    branch: 'NEXA Thrissur',
+    branch: 'NEXA Kokkalai',
     amount: 1945000,
     bookingDate: '2025-07-24',
     expectedDelivery: '2025-08-03',
@@ -679,7 +679,7 @@ export const bookingsList = [
     customer: 'Lulu Hypermarket Fleet',
     phone: '+91 90723 01010',
     vehicle: 'XL6 Alpha+ AT - 3 units',
-    branch: 'NEXA Thrissur',
+    branch: 'NEXA Kokkalai',
     amount: 3870000,
     bookingDate: '2025-07-21',
     expectedDelivery: '2025-08-02',
@@ -697,7 +697,7 @@ export const bookingsList = [
     customer: 'Sreedevi Nair',
     phone: '+91 98950 77661',
     vehicle: 'Fronx Turbo Alpha AT',
-    branch: 'NEXA Irinjalakuda',
+    branch: 'ARENA Irinjalakuda',
     amount: 1486000,
     bookingDate: '2025-07-14',
     expectedDelivery: '2025-07-29',

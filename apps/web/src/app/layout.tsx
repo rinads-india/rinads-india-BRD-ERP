@@ -18,9 +18,9 @@ const display = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: 'BRD ONE | Automotive Enterprise Operating System',
+  title: 'BRD CAR WORLD (Automotive Enterprise OS)',
   description:
-    'BRD ONE unifies automotive dealer sales, stock, delivery, customer care, and executive command into one polished operating system.',
+    'BRD CAR WORLD unifies automotive dealer sales, stock, delivery, customer care, and executive command into one polished operating system.',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

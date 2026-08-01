@@ -24,8 +24,8 @@ export const stockAging = [
 ];
 
 export const branchPerformance = [
-  { branch: 'NEXA Thrissur', conversion: 31.4, deliveries: 118 },
-  { branch: 'NEXA Guruvayur', conversion: 24.8, deliveries: 72 },
-  { branch: 'NEXA Irinjalakuda', conversion: 26.1, deliveries: 64 },
+  { branch: 'NEXA Kokkalai', conversion: 31.4, deliveries: 118 },
+  { branch: 'ARENA Konikkara', conversion: 24.8, deliveries: 72 },
+  { branch: 'ARENA Irinjalakuda', conversion: 26.1, deliveries: 64 },
   { branch: 'ARENA Punkunnam', conversion: 22.5, deliveries: 58 },
 ];
