@@ -17,3 +17,8 @@ export * from './assets/index.js';
 export * from './oem/index.js';
 export * from './loyalty/index.js';
 export * from './fleet/index.js';
+export * from './accounts/index.js';
+export * from './compliance/index.js';
+export * from './ai/index.js';
+export * from './reporting/index.js';
+export * from './omnichannel/index.js';
