@@ -3,7 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ShieldCheck, Sparkles } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { Button } from '@/components/ui/button';
@@ -18,6 +18,30 @@ const mfaSchema = z.object({
 type MfaForm = z.infer<typeof mfaSchema>;
 
 export default function MfaPage() {
+  return (
+    <Suspense fallback={<MfaPageFallback />}>
+      <MfaPageContent />
+    </Suspense>
+  );
+}
+
+function MfaPageFallback() {
+  return (
+    <main className="grid min-h-screen place-items-center px-6 py-12">
+      <Card className="w-full max-w-xl p-8 md:p-10">
+        <div className="mx-auto grid size-16 place-items-center rounded-3xl bg-[#171325] text-[#F1EEFB]">
+          <ShieldCheck className="size-8 text-[#7C3AED]" />
+        </div>
+        <div className="mt-6 text-center">
+          <p className="text-sm font-bold uppercase tracking-[0.24em] text-[#7C3AED]">MFA required</p>
+          <h1 className="mt-2 font-display text-4xl font-semibold">Approve BRD CAR WORLD session</h1>
+        </div>
+      </Card>
+    </main>
+  );
+}
+
+function MfaPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const setSession = useAuthStore((state) => state.setSession);
