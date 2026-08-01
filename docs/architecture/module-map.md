@@ -83,6 +83,23 @@ Wave 3 delivers fixture-backed back-office portals and v1 API anchors while doma
 - OpenAPI anchors: `/marketing/campaigns`, `/hr/employees`, `/procurement/purchase-orders`, `/assets/fixed-assets`
 - ADR: [0009-wave3-backoffice.md](../adr/0009-wave3-backoffice.md)
 
+## Schema scale (1,251 tables)
+
+Additional bounded contexts landed for enterprise breadth:
+
+| Domain | Path | Focus |
+| --- | --- | --- |
+| OEM | `packages/database/src/schema/oem` | Franchise, schemes, targets, audits, DMS sync |
+| Loyalty / CLM | `packages/database/src/schema/loyalty` | Loyalty, referrals, journeys, churn/NBA |
+| Fleet | `packages/database/src/schema/fleet` | Drivers, trips, yard, GPS, transfers |
+| Accounts | `packages/database/src/schema/accounts` | COA, GST returns, TDS/TCS, consolidation |
+| Compliance | `packages/database/src/schema/compliance` | DPDPA, DSAR, risk, litigation |
+| AI | `packages/database/src/schema/ai` | Embeddings, RAG, predictions, forecasts |
+| Reporting | `packages/database/src/schema/reporting` | Catalog, KPI semantic layer, cubes |
+| Omnichannel | `packages/database/src/schema/omnichannel` | Telephony, WhatsApp, routing, SLA |
+
+See [ADR 0011](../adr/0011-schema-scale-1200.md).
+
 ## Future wave modules
 
 | Wave | Candidate modules |
