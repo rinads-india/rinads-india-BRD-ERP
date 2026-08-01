@@ -1,6 +1,11 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  // argon2 ships prebuilt native bindings resolved via node-gyp-build at
+  // runtime; bundling it into the webpack server chunk breaks the relative
+  // path lookup for its `prebuilds/` directory, so keep it a real
+  // `require()` against node_modules instead.
+  serverExternalPackages: ['argon2'],
   transpilePackages: [
     '@brd-one/auth',
     '@brd-one/config',

@@ -21,6 +21,8 @@ export const generateTotpSecret = (issuer: string, accountName: string): TotpSec
   };
 };
 
+export const generateTotp = (secret: string): string => authenticator.generate(secret);
+
 export const verifyTotp = (token: string, secret: string, options: TotpVerificationOptions = {}): boolean => {
   const previousWindow = authenticator.options.window;
   authenticator.options = {

@@ -57,7 +57,7 @@ export default function LoginPage() {
     resolver: zodResolver(loginSchema),
     defaultValues: {
       tenant: 'BRD Group',
-      email: 'john.doe@brdgroup.in',
+      email: 'dealer.principal@brdgroup.in',
       password: 'DemoPass123!',
     },
   });
@@ -167,7 +167,13 @@ export default function LoginPage() {
             <BrdMark className="hidden size-11 sm:grid" />
           </div>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-5">
+          <div className="mt-5 rounded-2xl border border-[#7C3AED]/30 bg-[#7C3AED]/10 p-3 text-xs leading-5 text-[#F1EEFB]/75">
+            <span className="font-bold text-[#A78BFA]">Demo credentials</span> are pre-filled below. Just press{' '}
+            <span className="font-semibold text-[#F1EEFB]">Sign In</span>, then on the next screen enter the
+            authenticator code shown for this demo session.
+          </div>
+
+          <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-5">
             <label className="block space-y-2">
               <span className="text-sm font-semibold text-[#F1EEFB]/85">Tenant / Dealer Group</span>
               <div className="relative">

@@ -44,8 +44,9 @@ export const bootstrapUsers: readonly BootstrapUser[] = [
     roles: ['dealer.principal', 'tenant.admin', 'sales.admin'],
     branchIds: ['00000000-0000-4000-8000-000000000201' as BranchId],
     branchName: 'NEXA Kokkalai',
+    // Known demo password: "DemoPass123!" (offline bootstrap directory only).
     passwordHash:
-      '$argon2id$v=19$m=19456,t=2,p=1$uDdV1O/Lj686VyiXJUoLlA$I0PKlVsRDTUYnTdwC1wwsrJfrfhIif04GuC+XsWsyEc',
+      '$argon2id$v=19$m=19456,t=2,p=1$9XvgMFNqMVe79GZj9f3tFQ$4ykxMyNUnv+hAHRZJiEJ5elmYNGMMskG7JfXDD1sd2I',
     totpSecret: bootstrapTotpSecret,
     totpSetupUrl: bootstrapTotpSetupUrl,
   },

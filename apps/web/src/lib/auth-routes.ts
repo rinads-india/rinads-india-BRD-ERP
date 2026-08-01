@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server';
 import { z } from 'zod';
 import {
   authenticateUser,
+  getDemoAuthenticatorCode,
   logout as revokeSession,
   refresh as refreshAccessToken,
   verifyMfa as verifyMfaCode,
@@ -122,6 +123,13 @@ export async function verifyMfa(request: NextRequest) {
   } catch (error) {
     return authError(error);
   }
+}
+
+export async function demoMfaCode(request: NextRequest) {
+  const sessionId = request.nextUrl.searchParams.get('sessionId') ?? '';
+  const code = sessionId ? getDemoAuthenticatorCode(sessionId) : null;
+
+  return authOk('mfa.demo-code', { code });
 }
 
 export async function refresh(request: NextRequest) {

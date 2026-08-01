@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 
 import {
+  generateTotp,
   issueTokenPair,
   signToken,
   verifyPassword,
@@ -81,7 +82,23 @@ export type RefreshResult = {
   readonly expiresIn: number;
 };
 
-const sessions = new Map<string, AuthSessionRecord>();
+/**
+ * Next.js compiles every route handler (and, in dev mode, the middleware
+ * pipeline) into its own isolated webpack bundle, so a plain module-level
+ * `new Map()` here would NOT be shared between `/api/v1/auth/login` and
+ * `/api/v1/auth/mfa` — each request would see a different, empty instance.
+ * `globalThis` is the one thing guaranteed to be a true singleton within a
+ * single Node.js server process, so we pin the in-memory session store
+ * there instead. This only matters for the offline bootstrap/demo path;
+ * once `DATABASE_URL` is configured, sessions are persisted in Postgres.
+ */
+const globalForAuthSessions = globalThis as unknown as {
+  __brdOneAuthSessions__?: Map<string, AuthSessionRecord>;
+};
+
+const sessions = globalForAuthSessions.__brdOneAuthSessions__ ?? new Map<string, AuthSessionRecord>();
+globalForAuthSessions.__brdOneAuthSessions__ = sessions;
+
 let warnedAboutDevelopmentJwtSecret = false;
 
 const sha256 = (value: string): string => createHash('sha256').update(value).digest('hex');
@@ -417,6 +434,22 @@ export const authenticateUser = async (input: AuthenticateUserInput): Promise<Au
   }
 
   return authenticateBootstrapUser(input, bootstrapUser);
+};
+
+/**
+ * Returns the current authenticator code for a pending bootstrap (offline
+ * demo) session so the sign-in demo does not require a physical
+ * authenticator app. Never resolves for database-backed sessions, so this
+ * is a no-op once real tenants are wired up (DATABASE_URL configured).
+ */
+export const getDemoAuthenticatorCode = (sessionId: string): string | null => {
+  const session = sessions.get(sessionId);
+
+  if (!session || session.source !== 'bootstrap' || session.status !== 'pending_mfa' || !session.mfaSecret) {
+    return null;
+  }
+
+  return generateTotp(session.mfaSecret);
 };
 
 export const verifyMfa = async (input: VerifyMfaInput): Promise<VerifyMfaResult> => {

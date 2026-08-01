@@ -24,6 +24,7 @@
     "@hookform/resolvers": "latest",
     "@supabase/supabase-js": "latest",
     "@tanstack/react-query": "latest",
+    "argon2": "^0.43.1",
     "class-variance-authority": "latest",
     "clsx": "latest",
     "drizzle-orm": "^0.45.2",
