@@ -1,6 +1,9 @@
 import type { NextConfig } from 'next';
 
+const basePath = process.env.NEXT_BASE_PATH || '';
+
 const nextConfig: NextConfig = {
+  basePath,
   transpilePackages: ['@brd-one/dealer-network'],
   webpack: (config) => {
     config.resolve.extensionAlias = {
