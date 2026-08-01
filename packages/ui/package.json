@@ -21,7 +21,7 @@
   },
   "devDependencies": {
     "@brd-one/typescript-config": "workspace:*",
-    "@types/react": "latest",
-    "typescript": "latest"
+    "@types/react": "^19.2.18",
+    "typescript": "^5.9.3"
   }
 }
