@@ -38,18 +38,18 @@ export function WorkflowStepper({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.25, delay: index * 0.035 }}
                 className={cn(
-                  'relative flex h-full w-48 items-center gap-3 rounded-3xl border bg-card/75 p-3 shadow-sm transition hover:-translate-y-0.5 hover:border-[#B87333]/50',
-                  isComplete && 'border-[#B87333]/30',
-                  isCurrent && 'border-[#0B3D3A]/40 shadow-panel dark:border-[#F4EBDD]/45',
+                  'relative flex h-full w-48 items-center gap-3 rounded-3xl border bg-card/75 p-3 shadow-sm transition hover:-translate-y-0.5 hover:border-[#7C3AED]/50',
+                  isComplete && 'border-[#7C3AED]/30',
+                  isCurrent && 'border-[#171325]/40 shadow-panel dark:border-[#F1EEFB]/45',
                   !isComplete && !isCurrent && 'border-border/80 text-muted-foreground',
                 )}
               >
                 <span
                   className={cn(
                     'grid size-10 shrink-0 place-items-center rounded-full border text-sm font-bold',
-                    isComplete && 'border-[#B87333] bg-[#B87333] text-white',
+                    isComplete && 'border-[#7C3AED] bg-[#7C3AED] text-white',
                     isCurrent &&
-                      'border-[#0B3D3A] bg-transparent text-[#0B3D3A] ring-4 ring-[#0B3D3A]/10 dark:border-[#F4EBDD] dark:text-[#F4EBDD]',
+                      'border-[#171325] bg-transparent text-[#171325] ring-4 ring-[#171325]/10 dark:border-[#F1EEFB] dark:text-[#F1EEFB]',
                     !isComplete && !isCurrent && 'border-border bg-secondary text-muted-foreground',
                   )}
                 >
@@ -62,8 +62,8 @@ export function WorkflowStepper({
                   <span
                     className={cn(
                       'mt-1 block text-sm font-bold leading-5',
-                      isComplete && 'text-[#B87333]',
-                      isCurrent && 'text-[#0B3D3A] dark:text-[#F4EBDD]',
+                      isComplete && 'text-[#7C3AED]',
+                      isCurrent && 'text-[#171325] dark:text-[#F1EEFB]',
                     )}
                   >
                     {stage.label}

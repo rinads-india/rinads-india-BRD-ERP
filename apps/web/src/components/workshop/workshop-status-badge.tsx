@@ -12,12 +12,12 @@ const labels: Record<WorkshopStatus, string> = {
 };
 
 const styles: Record<WorkshopStatus, string> = {
-  scheduled: 'border-[#0B3D3A]/25 bg-[#0B3D3A]/10 text-[#0B3D3A] dark:text-[#F4EBDD]',
-  in_progress: 'border-[#B87333]/25 bg-[#B87333]/12 text-[#B87333]',
+  scheduled: 'border-[#171325]/25 bg-[#171325]/10 text-[#171325] dark:text-[#F1EEFB]',
+  in_progress: 'border-[#7C3AED]/25 bg-[#7C3AED]/12 text-[#7C3AED]',
   waiting_parts: 'border-amber-600/25 bg-amber-600/10 text-amber-700 dark:text-amber-300',
-  quality_check: 'border-[#0B3D3A]/25 bg-[#0B3D3A]/10 text-[#0B3D3A] dark:text-[#F4EBDD]',
+  quality_check: 'border-[#171325]/25 bg-[#171325]/10 text-[#171325] dark:text-[#F1EEFB]',
   ready: 'border-emerald-600/25 bg-emerald-600/10 text-emerald-700 dark:text-emerald-300',
-  delivered: 'border-[#B87333]/25 bg-[#B87333]/12 text-[#B87333]',
+  delivered: 'border-[#7C3AED]/25 bg-[#7C3AED]/12 text-[#7C3AED]',
   pending: 'border-border bg-secondary/70 text-muted-foreground',
 };
 

@@ -29,13 +29,13 @@ export function ClearanceBoard({ items }: { items: readonly ClearanceBoardItem[]
           <div className="mt-8">
             <div className="flex items-center justify-between text-sm">
               <span className="font-semibold text-muted-foreground">Progress</span>
-              <span className="font-bold text-[#0B3D3A] dark:text-[#F4EBDD]">{item.progress}%</span>
+              <span className="font-bold text-[#171325] dark:text-[#F1EEFB]">{item.progress}%</span>
             </div>
             <div className="mt-3 h-3 overflow-hidden rounded-full bg-secondary">
               <div
                 className={cn(
                   'h-full rounded-full',
-                  item.status === 'approved' ? 'bg-emerald-600' : 'bg-[#B87333]',
+                  item.status === 'approved' ? 'bg-emerald-600' : 'bg-[#7C3AED]',
                 )}
                 style={{ width: `${item.progress}%` }}
               />

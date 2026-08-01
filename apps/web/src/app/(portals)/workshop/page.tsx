@@ -35,11 +35,11 @@ export default function WorkshopDashboardPage() {
 
           return (
             <Link key={module.title} href={module.href}>
-              <Card className="h-full transition hover:-translate-y-1 hover:border-[#B87333]/45">
-                <Icon className="size-7 text-[#B87333]" />
+              <Card className="h-full transition hover:-translate-y-1 hover:border-[#7C3AED]/45">
+                <Icon className="size-7 text-[#7C3AED]" />
                 <h2 className="mt-5 font-display text-2xl font-semibold">{module.title}</h2>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">{module.copy}</p>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#B87333]">
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#7C3AED]">
                   Open workspace <ArrowRight className="size-4" />
                 </span>
               </Card>
@@ -65,7 +65,7 @@ export default function WorkshopDashboardPage() {
               {workshopJobCards.map((jobCard) => (
                 <tr key={jobCard.id} className="hover:bg-secondary/35">
                   <td className="px-5 py-4">
-                    <Link href={`/workshop/job-cards/${jobCard.id}`} className="font-bold text-[#0B3D3A] underline-offset-4 hover:underline dark:text-[#F4EBDD]">
+                    <Link href={`/workshop/job-cards/${jobCard.id}`} className="font-bold text-[#171325] underline-offset-4 hover:underline dark:text-[#F1EEFB]">
                       {jobCard.id}
                     </Link>
                     <p className="mt-1 text-xs text-muted-foreground">{jobCard.roNumber}</p>
@@ -84,11 +84,11 @@ export default function WorkshopDashboardPage() {
         </WorkshopTable>
 
         <div className="space-y-6">
-          <Card className="bg-[#0B3D3A] text-[#F4EBDD]">
-            <Wrench className="size-9 text-[#B87333]" />
-            <p className="mt-5 text-sm font-bold uppercase tracking-[0.2em] text-[#F4EBDD]/58">Bay board</p>
+          <Card className="bg-[#171325] text-[#F1EEFB]">
+            <Wrench className="size-9 text-[#7C3AED]" />
+            <p className="mt-5 text-sm font-bold uppercase tracking-[0.2em] text-[#F1EEFB]/58">Bay board</p>
             <p className="mt-2 font-display text-5xl font-semibold">86%</p>
-            <p className="mt-3 text-sm leading-6 text-[#F4EBDD]/72">
+            <p className="mt-3 text-sm leading-6 text-[#F1EEFB]/72">
               Hybrid and express bays are the current load drivers. Warranty diagnosis is waiting on parts ETA.
             </p>
           </Card>
@@ -98,15 +98,15 @@ export default function WorkshopDashboardPage() {
             <div className="mt-5 space-y-4">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-sm font-semibold text-muted-foreground">Appointments checked in</span>
-                <span className="font-bold text-[#0B3D3A] dark:text-[#F4EBDD]">{workshopAppointments.filter((item) => item.status !== 'scheduled').length}/{workshopAppointments.length}</span>
+                <span className="font-bold text-[#171325] dark:text-[#F1EEFB]">{workshopAppointments.filter((item) => item.status !== 'scheduled').length}/{workshopAppointments.length}</span>
               </div>
               <div className="flex items-center justify-between gap-3">
                 <span className="text-sm font-semibold text-muted-foreground">Active bays</span>
-                <span className="font-bold text-[#0B3D3A] dark:text-[#F4EBDD]">{workshopBays.length}</span>
+                <span className="font-bold text-[#171325] dark:text-[#F1EEFB]">{workshopBays.length}</span>
               </div>
               <div className="flex items-center justify-between gap-3">
                 <span className="text-sm font-semibold text-muted-foreground">Warranty queue</span>
-                <span className="font-bold text-[#0B3D3A] dark:text-[#F4EBDD]">{warrantyClaims.length}</span>
+                <span className="font-bold text-[#171325] dark:text-[#F1EEFB]">{warrantyClaims.length}</span>
               </div>
             </div>
           </Card>

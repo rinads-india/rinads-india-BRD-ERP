@@ -26,8 +26,8 @@ export default function ExecutivePage() {
 
       <ExecutiveCharts />
 
-      <Card className="bg-[#0B3D3A] text-[#F4EBDD]">
-        <p className="text-sm font-bold uppercase tracking-[0.24em] text-[#B87333]">
+      <Card className="bg-[#171325] text-[#F1EEFB]">
+        <p className="text-sm font-bold uppercase tracking-[0.24em] text-[#7C3AED]">
           Executive narrative
         </p>
         <h2 className="mt-2 font-display text-3xl font-semibold">Signals for tomorrow morning review</h2>

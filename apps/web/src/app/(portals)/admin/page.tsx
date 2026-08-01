@@ -31,22 +31,22 @@ export default function AdminPage() {
         <Card>
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.24em] text-[#B87333]">
+              <p className="text-sm font-bold uppercase tracking-[0.24em] text-[#7C3AED]">
                 Org hierarchy
               </p>
               <h2 className="mt-2 font-display text-2xl font-semibold">
                 {'Tenant -> Company -> Brand -> Branch'}
               </h2>
             </div>
-            <Building2 className="size-8 text-[#B87333]" />
+            <Building2 className="size-8 text-[#7C3AED]" />
           </div>
 
           <div className="mt-6 rounded-3xl bg-secondary/55 p-5">
             <p className="font-display text-2xl font-semibold">{orgHierarchy.tenant}</p>
-            <div className="mt-5 space-y-5 border-l border-[#B87333]/30 pl-5">
+            <div className="mt-5 space-y-5 border-l border-[#7C3AED]/30 pl-5">
               {orgHierarchy.companies.map((company) => (
                 <div key={company.name}>
-                  <p className="font-bold text-[#0B3D3A] dark:text-[#F4EBDD]">{company.name}</p>
+                  <p className="font-bold text-[#171325] dark:text-[#F1EEFB]">{company.name}</p>
                   <div className="mt-3 space-y-4 border-l border-border pl-5">
                     {company.brands.map((brand) => (
                       <div key={brand.name}>
@@ -76,7 +76,7 @@ export default function AdminPage() {
 
             return (
               <Card key={module.label} className="p-4">
-                <Icon className="size-6 text-[#B87333]" />
+                <Icon className="size-6 text-[#7C3AED]" />
                 <h3 className="mt-4 font-display text-xl font-semibold">{module.label}</h3>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">{module.detail}</p>
               </Card>
@@ -94,7 +94,7 @@ export default function AdminPage() {
                 <p className="font-semibold">{event.action}</p>
                 <p className="text-sm text-muted-foreground">{event.actor}</p>
               </div>
-              <span className="text-sm font-semibold text-[#B87333]">{event.time}</span>
+              <span className="text-sm font-semibold text-[#7C3AED]">{event.time}</span>
             </div>
           ))}
         </div>

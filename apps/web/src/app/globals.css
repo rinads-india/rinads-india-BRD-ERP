@@ -6,53 +6,55 @@
 }
 
 :root {
-  --background: 39 43% 96%;
-  --foreground: 174 69% 11%;
-  --card: 42 45% 98%;
-  --card-foreground: 174 69% 11%;
-  --popover: 42 45% 98%;
-  --popover-foreground: 174 69% 11%;
-  --primary: 176 69% 14%;
-  --primary-foreground: 42 56% 94%;
-  --secondary: 42 38% 88%;
-  --secondary-foreground: 174 58% 16%;
-  --muted: 41 34% 90%;
-  --muted-foreground: 174 18% 34%;
-  --accent: 28 55% 46%;
-  --accent-foreground: 42 56% 96%;
-  --destructive: 5 70% 43%;
-  --destructive-foreground: 42 56% 96%;
-  --border: 39 27% 82%;
-  --input: 39 27% 82%;
-  --ring: 28 55% 46%;
-  --radius: 1.15rem;
-  --forest: #0b3d3a;
-  --forest-deep: #062b29;
-  --parchment: #f4ebdd;
-  --parchment-soft: #fbf7ef;
-  --copper: #b87333;
+  --background: 249 54% 97%;
+  --foreground: 253 32% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 253 32% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 253 32% 11%;
+  --primary: 253 32% 11%;
+  --primary-foreground: 249 54% 97%;
+  --secondary: 249 64% 96%;
+  --secondary-foreground: 253 32% 18%;
+  --muted: 249 64% 96%;
+  --muted-foreground: 253 12% 45%;
+  --accent: 262 83% 58%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 350 78% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 251 46% 92%;
+  --input: 251 30% 88%;
+  --ring: 262 83% 58%;
+  --radius: 1.1rem;
+  --sidebar: #171325;
+  --sidebar-deep: #0d0a16;
+  --surface: #f6f5fc;
+  --surface-soft: #ffffff;
+  --violet: #7c3aed;
+  --violet-deep: #6d28d9;
+  --violet-light: #8b5cf6;
 }
 
 .dark {
-  --background: 174 43% 8%;
-  --foreground: 42 48% 92%;
-  --card: 174 39% 11%;
-  --card-foreground: 42 48% 92%;
-  --popover: 174 39% 11%;
-  --popover-foreground: 42 48% 92%;
-  --primary: 42 48% 92%;
-  --primary-foreground: 176 69% 14%;
-  --secondary: 174 25% 18%;
-  --secondary-foreground: 42 48% 92%;
-  --muted: 174 25% 18%;
-  --muted-foreground: 42 21% 72%;
-  --accent: 28 55% 52%;
-  --accent-foreground: 42 56% 96%;
-  --destructive: 5 64% 53%;
-  --destructive-foreground: 42 56% 96%;
-  --border: 174 22% 22%;
-  --input: 174 22% 22%;
-  --ring: 28 55% 52%;
+  --background: 255 38% 6%;
+  --foreground: 249 54% 96%;
+  --card: 253 28% 10%;
+  --card-foreground: 249 54% 96%;
+  --popover: 253 28% 10%;
+  --popover-foreground: 249 54% 96%;
+  --primary: 249 54% 96%;
+  --primary-foreground: 253 32% 11%;
+  --secondary: 253 24% 16%;
+  --secondary-foreground: 249 54% 92%;
+  --muted: 253 24% 16%;
+  --muted-foreground: 249 20% 70%;
+  --accent: 258 90% 66%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 350 70% 55%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 253 20% 20%;
+  --input: 253 20% 20%;
+  --ring: 258 90% 66%;
 }
 
 * {
@@ -66,8 +68,8 @@ html {
 body {
   min-height: 100vh;
   background:
-    radial-gradient(circle at 12% 8%, rgba(184, 115, 51, 0.11), transparent 28rem),
-    linear-gradient(135deg, #fbf7ef 0%, #f4ebdd 42%, #e8decd 100%);
+    radial-gradient(circle at 12% 8%, rgba(124, 58, 237, 0.09), transparent 28rem),
+    linear-gradient(135deg, #fbf9ff 0%, #f1eefb 42%, #ece9f9 100%);
   color: hsl(var(--foreground));
   font-feature-settings:
     "rlig" 1,
@@ -76,22 +78,22 @@ body {
 
 .dark body {
   background:
-    radial-gradient(circle at 12% 8%, rgba(184, 115, 51, 0.16), transparent 28rem),
-    linear-gradient(135deg, #061f1e 0%, #0b3d3a 56%, #071817 100%);
+    radial-gradient(circle at 12% 8%, rgba(124, 58, 237, 0.2), transparent 28rem),
+    linear-gradient(135deg, #0d0a16 0%, #171325 56%, #0a0813 100%);
 }
 
 ::selection {
-  background: rgba(184, 115, 51, 0.28);
+  background: rgba(124, 58, 237, 0.26);
 }
 
 .atmospheric-grid {
   background-image:
-    linear-gradient(rgba(11, 61, 58, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(11, 61, 58, 0.08) 1px, transparent 1px);
+    linear-gradient(rgba(23, 19, 37, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 19, 37, 0.07) 1px, transparent 1px);
   background-size: 72px 72px;
   mask-image: linear-gradient(to bottom, black, transparent 82%);
 }
 
-.copper-rule {
-  background: linear-gradient(90deg, transparent, var(--copper), transparent);
+.violet-rule {
+  background: linear-gradient(90deg, transparent, var(--violet), transparent);
 }

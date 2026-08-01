@@ -24,25 +24,25 @@ export default function WorkshopAppointmentsPage() {
       />
 
       <div className="grid gap-4 md:grid-cols-3">
-        <Card className="bg-[#0B3D3A] text-[#F4EBDD]">
-          <CalendarClock className="size-8 text-[#B87333]" />
-          <p className="mt-5 text-sm font-bold uppercase tracking-[0.2em] text-[#F4EBDD]/58">Today</p>
+        <Card className="bg-[#171325] text-[#F1EEFB]">
+          <CalendarClock className="size-8 text-[#7C3AED]" />
+          <p className="mt-5 text-sm font-bold uppercase tracking-[0.2em] text-[#F1EEFB]/58">Today</p>
           <p className="mt-2 font-display text-5xl font-semibold">{workshopAppointments.length}</p>
-          <p className="mt-2 text-sm text-[#F4EBDD]/72">Appointments across NEXA service advisors</p>
+          <p className="mt-2 text-sm text-[#F1EEFB]/72">Appointments across NEXA service advisors</p>
         </Card>
         <Card>
           <p className="text-sm font-semibold text-muted-foreground">Checked in</p>
           <p className="mt-4 font-display text-4xl font-semibold">
             {workshopAppointments.filter((appointment) => appointment.status === 'in_progress').length}
           </p>
-          <p className="mt-2 text-sm font-bold text-[#B87333]">Active repair orders</p>
+          <p className="mt-2 text-sm font-bold text-[#7C3AED]">Active repair orders</p>
         </Card>
         <Card>
           <p className="text-sm font-semibold text-muted-foreground">Pending arrival</p>
           <p className="mt-4 font-display text-4xl font-semibold">
             {workshopAppointments.filter((appointment) => appointment.status === 'scheduled').length}
           </p>
-          <p className="mt-2 text-sm font-bold text-[#B87333]">Call reminders queued</p>
+          <p className="mt-2 text-sm font-bold text-[#7C3AED]">Call reminders queued</p>
         </Card>
       </div>
 

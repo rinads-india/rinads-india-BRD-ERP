@@ -37,27 +37,27 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
       </Card>
 
       <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
-        <Card className="bg-[#0B3D3A] text-[#F4EBDD]">
-          <CarFront className="size-10 text-[#B87333]" />
+        <Card className="bg-[#171325] text-[#F1EEFB]">
+          <CarFront className="size-10 text-[#7C3AED]" />
           <h2 className="mt-6 font-display text-4xl font-semibold">
             {pipelineBooking.vehicle.model} {pipelineBooking.vehicle.variant}
           </h2>
-          <p className="mt-2 text-[#F4EBDD]/68">{pipelineBooking.vehicle.color}</p>
+          <p className="mt-2 text-[#F1EEFB]/68">{pipelineBooking.vehicle.color}</p>
 
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
             <div className="rounded-3xl bg-white/[0.07] p-4">
-              <CalendarDays className="size-5 text-[#B87333]" />
-              <p className="mt-3 text-sm text-[#F4EBDD]/58">Expected delivery</p>
+              <CalendarDays className="size-5 text-[#7C3AED]" />
+              <p className="mt-3 text-sm text-[#F1EEFB]/58">Expected delivery</p>
               <p className="mt-1 font-bold">{pipelineBooking.expectedDelivery}</p>
             </div>
             <div className="rounded-3xl bg-white/[0.07] p-4">
-              <IndianRupee className="size-5 text-[#B87333]" />
-              <p className="mt-3 text-sm text-[#F4EBDD]/58">On-road amount</p>
+              <IndianRupee className="size-5 text-[#7C3AED]" />
+              <p className="mt-3 text-sm text-[#F1EEFB]/58">On-road amount</p>
               <p className="mt-1 font-bold">{formatINR(pipelineBooking.amount)}</p>
             </div>
             <div className="rounded-3xl bg-white/[0.07] p-4">
-              <ShieldCheck className="size-5 text-[#B87333]" />
-              <p className="mt-3 text-sm text-[#F4EBDD]/58">SLA compliance</p>
+              <ShieldCheck className="size-5 text-[#7C3AED]" />
+              <p className="mt-3 text-sm text-[#F1EEFB]/58">SLA compliance</p>
               <p className="mt-1 font-bold">{pipelineBooking.sla}</p>
             </div>
           </div>
@@ -68,7 +68,7 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
           <div className="mt-5 grid gap-3 md:grid-cols-2">
             {pipelineBooking.stages.map((stage, index) => (
               <Link key={stage.code} href={bookingStageHref(pipelineBooking.id, stage.code)}>
-                <div className="h-full rounded-3xl border border-border/80 bg-card/75 p-4 transition hover:-translate-y-0.5 hover:border-[#B87333]/50">
+                <div className="h-full rounded-3xl border border-border/80 bg-card/75 p-4 transition hover:-translate-y-0.5 hover:border-[#7C3AED]/50">
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <p className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
@@ -79,7 +79,7 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
                     <StatusBadge status={stage.status} />
                   </div>
                   <p className="mt-4 text-sm leading-6 text-muted-foreground">{stage.summary}</p>
-                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#B87333]">
+                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#7C3AED]">
                     Open stage <ArrowRight className="size-4" />
                   </span>
                 </div>
@@ -92,7 +92,7 @@ export default async function BookingDetailPage({ params }: { params: Promise<{ 
       <Card>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B87333]">Activity feed</p>
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#7C3AED]">Activity feed</p>
             <h2 className="mt-2 font-display text-2xl font-semibold">Latest pipeline movement</h2>
           </div>
           <StatusBadge status="in_progress" label={pipelineBooking.status} />

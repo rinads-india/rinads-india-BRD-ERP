@@ -75,7 +75,7 @@ export function RagAssistant({ initialSample }: { initialSample: AiRagSample }) 
               id="collection"
               value={collection}
               onChange={(event) => setCollection(event.target.value)}
-              className="mt-2 h-12 w-full rounded-2xl border border-input bg-card/80 px-4 text-sm outline-none transition focus:border-[#B87333] focus:ring-4 focus:ring-[#B87333]/15"
+              className="mt-2 h-12 w-full rounded-2xl border border-input bg-card/80 px-4 text-sm outline-none transition focus:border-[#7C3AED] focus:ring-4 focus:ring-[#7C3AED]/15"
             />
           </div>
           <div>
@@ -87,29 +87,29 @@ export function RagAssistant({ initialSample }: { initialSample: AiRagSample }) 
               value={question}
               onChange={(event) => setQuestion(event.target.value)}
               rows={7}
-              className="mt-2 w-full rounded-3xl border border-input bg-card/80 px-4 py-3 text-sm leading-6 outline-none transition placeholder:text-muted-foreground focus:border-[#B87333] focus:ring-4 focus:ring-[#B87333]/15"
+              className="mt-2 w-full rounded-3xl border border-input bg-card/80 px-4 py-3 text-sm leading-6 outline-none transition placeholder:text-muted-foreground focus:border-[#7C3AED] focus:ring-4 focus:ring-[#7C3AED]/15"
               placeholder="Ask about leads, bookings, churn, allocation, forecasts, or anomalies."
             />
           </div>
-          {error ? <p className="rounded-2xl bg-[#B87333]/10 p-3 text-sm font-semibold text-[#B87333]">{error}</p> : null}
+          {error ? <p className="rounded-2xl bg-[#7C3AED]/10 p-3 text-sm font-semibold text-[#7C3AED]">{error}</p> : null}
           <Button type="submit" variant="copper" disabled={isLoading || question.trim().length < 3}>
             {isLoading ? 'Asking...' : 'Ask AI'}
           </Button>
         </form>
       </Card>
 
-      <Card className="bg-[#0B3D3A] text-[#F4EBDD]">
+      <Card className="bg-[#171325] text-[#F1EEFB]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#F4EBDD]/58">Answer</p>
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#F1EEFB]/58">Answer</p>
             <h2 className="mt-2 font-display text-3xl font-semibold">RAG response</h2>
           </div>
-          <span className="rounded-full bg-[#B87333] px-3 py-1 text-xs font-bold text-white">
+          <span className="rounded-full bg-[#7C3AED] px-3 py-1 text-xs font-bold text-white">
             {(answer.confidence * 100).toFixed(0)}% confidence
           </span>
         </div>
-        <p className="mt-5 text-sm leading-7 text-[#F4EBDD]/82">{answer.answer}</p>
-        <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#F4EBDD]/50">
+        <p className="mt-5 text-sm leading-7 text-[#F1EEFB]/82">{answer.answer}</p>
+        <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#F1EEFB]/50">
           Source: {answer.source} / {answer.collection}
         </p>
       </Card>
@@ -121,9 +121,9 @@ export function RagAssistant({ initialSample }: { initialSample: AiRagSample }) 
             <a
               key={`${citation.source}-${citation.title}`}
               href={citation.url}
-              className="rounded-3xl border border-border bg-secondary/40 p-4 transition hover:border-[#B87333]/50 hover:bg-secondary/70"
+              className="rounded-3xl border border-border bg-secondary/40 p-4 transition hover:border-[#7C3AED]/50 hover:bg-secondary/70"
             >
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#B87333]">{citation.source}</p>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#7C3AED]">{citation.source}</p>
               <h3 className="mt-2 font-display text-xl font-semibold">{citation.title}</h3>
               <p className="mt-3 text-sm leading-6 text-muted-foreground">{citation.excerpt}</p>
             </a>

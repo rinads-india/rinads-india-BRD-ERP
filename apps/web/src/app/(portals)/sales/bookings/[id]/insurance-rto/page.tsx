@@ -30,7 +30,7 @@ export default async function InsuranceRtoStagePage({ params }: { params: Promis
     >
       <div className="grid gap-6 lg:grid-cols-3">
         <Card>
-          <ShieldCheck className="size-8 text-[#B87333]" />
+          <ShieldCheck className="size-8 text-[#7C3AED]" />
           <div className="mt-5 flex items-start justify-between gap-3">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">Insurance</p>
@@ -45,7 +45,7 @@ export default async function InsuranceRtoStagePage({ params }: { params: Promis
         </Card>
 
         <Card>
-          <FileBadge2 className="size-8 text-[#B87333]" />
+          <FileBadge2 className="size-8 text-[#7C3AED]" />
           <div className="mt-5 flex items-start justify-between gap-3">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">RTO</p>
@@ -59,28 +59,28 @@ export default async function InsuranceRtoStagePage({ params }: { params: Promis
           </p>
         </Card>
 
-        <Card className="bg-[#0B3D3A] text-[#F4EBDD]">
-          <CarFront className="size-8 text-[#B87333]" />
+        <Card className="bg-[#171325] text-[#F1EEFB]">
+          <CarFront className="size-8 text-[#7C3AED]" />
           <div className="mt-5 flex items-start justify-between gap-3">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#F4EBDD]/58">HSRP</p>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#F1EEFB]/58">HSRP</p>
               <h2 className="mt-2 font-display text-2xl font-semibold">Fitment tracker</h2>
             </div>
             <StatusBadge status="in_progress" />
           </div>
           <div className="mt-7">
             <div className="flex items-center justify-between text-sm">
-              <span className="font-semibold text-[#F4EBDD]/72">Vendor progress</span>
+              <span className="font-semibold text-[#F1EEFB]/72">Vendor progress</span>
               <span className="font-bold">{pipelineBooking.insuranceRto.hsrpProgress}%</span>
             </div>
             <div className="mt-3 h-3 overflow-hidden rounded-full bg-white/15">
               <div
-                className="h-full rounded-full bg-[#B87333]"
+                className="h-full rounded-full bg-[#7C3AED]"
                 style={{ width: `${pipelineBooking.insuranceRto.hsrpProgress}%` }}
               />
             </div>
           </div>
-          <p className="mt-5 text-sm leading-6 text-[#F4EBDD]/72">
+          <p className="mt-5 text-sm leading-6 text-[#F1EEFB]/72">
             HSRP request is in progress and visible to the delivery bay for final readiness checks.
           </p>
         </Card>

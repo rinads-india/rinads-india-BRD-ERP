@@ -16,20 +16,20 @@ export default function AiLeadScoringPage() {
       />
 
       <div className="grid gap-4 md:grid-cols-3">
-        <Card className="bg-[#0B3D3A] text-[#F4EBDD]">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#F4EBDD]/58">Average score</p>
+        <Card className="bg-[#171325] text-[#F1EEFB]">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#F1EEFB]/58">Average score</p>
           <p className="mt-4 font-display text-4xl font-semibold">{averageScore}</p>
-          <p className="mt-2 text-sm text-[#F4EBDD]/72">Across hot AI-prioritized leads</p>
+          <p className="mt-2 text-sm text-[#F1EEFB]/72">Across hot AI-prioritized leads</p>
         </Card>
         <Card>
           <p className="text-sm font-semibold text-muted-foreground">Average lift</p>
           <p className="mt-4 font-display text-4xl font-semibold">{averageLift.toFixed(1)} pts</p>
-          <p className="mt-2 text-sm font-bold text-[#B87333]">Versus baseline scoring</p>
+          <p className="mt-2 text-sm font-bold text-[#7C3AED]">Versus baseline scoring</p>
         </Card>
         <Card>
           <p className="text-sm font-semibold text-muted-foreground">High-intent leads</p>
           <p className="mt-4 font-display text-4xl font-semibold">{leadScores.filter((lead) => lead.score >= 80).length}</p>
-          <p className="mt-2 text-sm font-bold text-[#B87333]">Score 80 and above</p>
+          <p className="mt-2 text-sm font-bold text-[#7C3AED]">Score 80 and above</p>
         </Card>
       </div>
 
@@ -57,7 +57,7 @@ export default function AiLeadScoringPage() {
                   <p className="mt-1 text-xs text-muted-foreground">{lead.segment}</p>
                 </td>
                 <td className="px-5 py-4">
-                  <span className="rounded-full bg-[#B87333]/12 px-3 py-1 text-xs font-bold text-[#B87333]">
+                  <span className="rounded-full bg-[#7C3AED]/12 px-3 py-1 text-xs font-bold text-[#7C3AED]">
                     {lead.score} (+{lead.scoreLift.toFixed(1)})
                   </span>
                 </td>

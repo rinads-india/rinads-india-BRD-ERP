@@ -34,11 +34,11 @@ export default function AssetsDashboardPage() {
 
           return (
             <Link key={module.title} href={module.href}>
-              <Card className="h-full transition hover:-translate-y-1 hover:border-[#B87333]/45">
-                <Icon className="size-7 text-[#B87333]" />
+              <Card className="h-full transition hover:-translate-y-1 hover:border-[#7C3AED]/45">
+                <Icon className="size-7 text-[#7C3AED]" />
                 <h2 className="mt-5 font-display text-2xl font-semibold">{module.title}</h2>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">{module.copy}</p>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#B87333]">
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#7C3AED]">
                   Open workspace <ArrowRight className="size-4" />
                 </span>
               </Card>
@@ -77,12 +77,12 @@ export default function AssetsDashboardPage() {
         </DataTableShell>
 
         <div className="space-y-6">
-          <Card className="bg-[#0B3D3A] text-[#F4EBDD]">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#F4EBDD]/58">Demo utilization</p>
+          <Card className="bg-[#171325] text-[#F1EEFB]">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#F1EEFB]/58">Demo utilization</p>
             <p className="mt-2 font-display text-5xl font-semibold">
               {Math.round(demoFleet.reduce((sum, vehicle) => sum + vehicle.utilization, 0) / demoFleet.length)}%
             </p>
-            <p className="mt-3 text-sm leading-6 text-[#F4EBDD]/72">Average weekly utilization across seeded demo fleet.</p>
+            <p className="mt-3 text-sm leading-6 text-[#F1EEFB]/72">Average weekly utilization across seeded demo fleet.</p>
           </Card>
           <Card>
             <h2 className="font-display text-2xl font-semibold">Maintenance pulse</h2>
@@ -90,7 +90,7 @@ export default function AssetsDashboardPage() {
               {facilitiesTickets.map((ticket) => (
                 <div key={ticket.id} className="flex items-center justify-between gap-3">
                   <span className="text-sm font-semibold text-muted-foreground">{ticket.asset}</span>
-                  <span className="font-bold text-[#0B3D3A] dark:text-[#F4EBDD]">{ticket.status.replace(/_/g, ' ')}</span>
+                  <span className="font-bold text-[#171325] dark:text-[#F1EEFB]">{ticket.status.replace(/_/g, ' ')}</span>
                 </div>
               ))}
             </div>

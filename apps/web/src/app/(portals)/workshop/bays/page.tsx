@@ -18,19 +18,19 @@ export default function WorkshopBaysPage() {
           <Card key={bay.id} className="flex h-full flex-col">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B87333]">{bay.id}</p>
+                <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#7C3AED]">{bay.id}</p>
                 <h2 className="mt-2 font-display text-2xl font-semibold">{bay.name}</h2>
               </div>
-              <Gauge className="size-7 text-[#B87333]" />
+              <Gauge className="size-7 text-[#7C3AED]" />
             </div>
 
             <div className="mt-6">
               <div className="flex items-center justify-between text-sm">
                 <span className="font-semibold text-muted-foreground">Utilization</span>
-                <span className="font-bold text-[#0B3D3A] dark:text-[#F4EBDD]">{bay.utilization}%</span>
+                <span className="font-bold text-[#171325] dark:text-[#F1EEFB]">{bay.utilization}%</span>
               </div>
               <div className="mt-3 h-3 overflow-hidden rounded-full bg-secondary">
-                <div className="h-full rounded-full bg-[#B87333]" style={{ width: `${bay.utilization}%` }} />
+                <div className="h-full rounded-full bg-[#7C3AED]" style={{ width: `${bay.utilization}%` }} />
               </div>
             </div>
 
@@ -52,7 +52,7 @@ export default function WorkshopBaysPage() {
 
             <div className="mt-6 flex items-center justify-between gap-3">
               <WorkshopStatusBadge status={bay.status} />
-              <Link href={`/workshop/job-cards/${bay.jobCardId}`} className="text-sm font-bold text-[#B87333]">
+              <Link href={`/workshop/job-cards/${bay.jobCardId}`} className="text-sm font-bold text-[#7C3AED]">
                 {bay.jobCardId}
               </Link>
             </div>

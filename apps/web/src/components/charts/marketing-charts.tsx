@@ -16,7 +16,7 @@ import {
 import { Card } from '@/components/ui/card';
 import { eventPipeline, leadAttributionMix, marketingTrend } from '@/lib/fixtures/marketing';
 
-const attributionColors = ['#0B3D3A', '#B87333', '#6F8F86', '#D8C3A5', '#8C6A43', '#2F5D50'];
+const attributionColors = ['#171325', '#7C3AED', '#9C8FC2', '#FBBF24', '#38BDF8', '#10B981'];
 
 export function MarketingCharts() {
   return (
@@ -27,15 +27,15 @@ export function MarketingCharts() {
         <div className="mt-6 h-80">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={marketingTrend}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(11,61,58,0.12)" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(23,19,37,0.12)" vertical={false} />
               <XAxis dataKey="week" tickLine={false} axisLine={false} />
               <YAxis yAxisId="left" tickLine={false} axisLine={false} />
               <YAxis yAxisId="right" orientation="right" tickLine={false} axisLine={false} />
               <Tooltip />
               <Legend />
-              <Bar yAxisId="left" dataKey="leads" fill="#0B3D3A" radius={[10, 10, 0, 0]} />
-              <Bar yAxisId="left" dataKey="bookings" fill="#B87333" radius={[10, 10, 0, 0]} />
-              <Bar yAxisId="right" dataKey="spend" fill="#D8C3A5" radius={[10, 10, 0, 0]} />
+              <Bar yAxisId="left" dataKey="leads" fill="#171325" radius={[10, 10, 0, 0]} />
+              <Bar yAxisId="left" dataKey="bookings" fill="#7C3AED" radius={[10, 10, 0, 0]} />
+              <Bar yAxisId="right" dataKey="spend" fill="#FBBF24" radius={[10, 10, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -65,7 +65,7 @@ export function MarketingCharts() {
           {eventPipeline.map((stage) => (
             <div key={stage.stage} className="rounded-3xl bg-secondary/55 p-4">
               <p className="font-bold">{stage.stage}</p>
-              <p className="mt-3 font-display text-4xl font-semibold text-[#0B3D3A] dark:text-[#F4EBDD]">
+              <p className="mt-3 font-display text-4xl font-semibold text-[#171325] dark:text-[#F1EEFB]">
                 {stage.events}
               </p>
               <p className="text-sm text-muted-foreground">events in stage</p>

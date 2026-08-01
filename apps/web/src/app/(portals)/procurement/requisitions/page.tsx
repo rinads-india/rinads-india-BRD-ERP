@@ -38,7 +38,7 @@ export default function ProcurementRequisitionsPage() {
                 <td className="px-5 py-4">{requisition.approver}</td>
                 <td className="px-5 py-4 text-right font-bold">{formatINR(requisition.amount)}</td>
                 <td className="px-5 py-4">
-                  <span className="rounded-full bg-[#B87333]/12 px-3 py-1 text-xs font-bold text-[#B87333]">
+                  <span className="rounded-full bg-[#7C3AED]/12 px-3 py-1 text-xs font-bold text-[#7C3AED]">
                     {requisition.status.replace(/_/g, ' ')}
                   </span>
                 </td>

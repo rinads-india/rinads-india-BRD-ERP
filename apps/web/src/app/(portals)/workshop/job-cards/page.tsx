@@ -42,7 +42,7 @@ export default function WorkshopJobCardsPage() {
             {workshopJobCards.map((jobCard) => (
               <tr key={jobCard.id} className="hover:bg-secondary/35">
                 <td className="px-5 py-4">
-                  <Link href={`/workshop/job-cards/${jobCard.id}`} className="font-bold text-[#0B3D3A] underline-offset-4 hover:underline dark:text-[#F4EBDD]">
+                  <Link href={`/workshop/job-cards/${jobCard.id}`} className="font-bold text-[#171325] underline-offset-4 hover:underline dark:text-[#F1EEFB]">
                     {jobCard.id}
                   </Link>
                   <p className="mt-1 text-xs text-muted-foreground">
@@ -63,7 +63,7 @@ export default function WorkshopJobCardsPage() {
                 </td>
                 <td className="px-5 py-4 text-right font-bold">{formatINR(jobCard.estimate)}</td>
                 <td className="px-5 py-4 text-right">
-                  <Link href={`/workshop/job-cards/${jobCard.id}`} className="inline-flex items-center gap-2 font-bold text-[#B87333]">
+                  <Link href={`/workshop/job-cards/${jobCard.id}`} className="inline-flex items-center gap-2 font-bold text-[#7C3AED]">
                     Detail <ArrowRight className="size-4" />
                   </Link>
                 </td>

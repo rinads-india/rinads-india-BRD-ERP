@@ -14,7 +14,7 @@ export function ActivityTimeline({ items }: { items: readonly ActivityTimelineIt
           {index < items.length - 1 ? (
             <span className="absolute left-5 top-11 h-[calc(100%-1rem)] w-px bg-border" />
           ) : null}
-          <span className="relative z-10 grid size-10 shrink-0 place-items-center rounded-2xl border border-[#B87333]/25 bg-[#B87333]/10 text-[#B87333]">
+          <span className="relative z-10 grid size-10 shrink-0 place-items-center rounded-2xl border border-[#7C3AED]/25 bg-[#7C3AED]/10 text-[#7C3AED]">
             <Clock3 className="size-4" />
           </span>
           <div className="min-w-0 pb-4">

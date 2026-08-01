@@ -26,15 +26,15 @@ export function AiCommandCharts() {
         <div className="mt-6 h-80">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={usageCostDaily}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(11,61,58,0.12)" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(23,19,37,0.12)" vertical={false} />
               <XAxis dataKey="date" tickLine={false} axisLine={false} />
               <YAxis yAxisId="left" tickLine={false} axisLine={false} />
               <YAxis yAxisId="right" orientation="right" tickLine={false} axisLine={false} />
               <Tooltip />
               <Legend />
-              <Area yAxisId="left" type="monotone" dataKey="inferences" stroke="#0B3D3A" fill="#0B3D3A" fillOpacity={0.16} />
-              <Area yAxisId="left" type="monotone" dataKey="leadScores" stroke="#6F8F86" fill="#6F8F86" fillOpacity={0.16} />
-              <Line yAxisId="right" type="monotone" dataKey="costInr" stroke="#B87333" strokeWidth={3} dot={false} />
+              <Area yAxisId="left" type="monotone" dataKey="inferences" stroke="#171325" fill="#171325" fillOpacity={0.16} />
+              <Area yAxisId="left" type="monotone" dataKey="leadScores" stroke="#9C8FC2" fill="#9C8FC2" fillOpacity={0.16} />
+              <Line yAxisId="right" type="monotone" dataKey="costInr" stroke="#7C3AED" strokeWidth={3} dot={false} />
             </AreaChart>
           </ResponsiveContainer>
         </div>
@@ -46,13 +46,13 @@ export function AiCommandCharts() {
         <div className="mt-6 h-80">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={forecastPoints}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(11,61,58,0.12)" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(23,19,37,0.12)" vertical={false} />
               <XAxis dataKey="period" tickLine={false} axisLine={false} />
               <YAxis tickLine={false} axisLine={false} />
               <Tooltip />
               <Legend />
-              <Line type="monotone" dataKey="bookingsForecast" name="Booking forecast" stroke="#0B3D3A" strokeWidth={3} dot={false} />
-              <Line type="monotone" dataKey="bookingsActual" name="Booking actual" stroke="#B87333" strokeWidth={3} connectNulls />
+              <Line type="monotone" dataKey="bookingsForecast" name="Booking forecast" stroke="#171325" strokeWidth={3} dot={false} />
+              <Line type="monotone" dataKey="bookingsActual" name="Booking actual" stroke="#7C3AED" strokeWidth={3} connectNulls />
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -63,13 +63,13 @@ export function AiCommandCharts() {
         <div className="mt-6 h-72">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={usageCostDaily}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(11,61,58,0.12)" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(23,19,37,0.12)" vertical={false} />
               <XAxis dataKey="date" tickLine={false} axisLine={false} />
               <YAxis tickLine={false} axisLine={false} />
               <Tooltip />
               <Legend />
-              <Bar dataKey="ragQueries" name="RAG queries" fill="#B87333" radius={[10, 10, 0, 0]} />
-              <Bar dataKey="leadScores" name="Lead scores" fill="#0B3D3A" radius={[10, 10, 0, 0]} />
+              <Bar dataKey="ragQueries" name="RAG queries" fill="#7C3AED" radius={[10, 10, 0, 0]} />
+              <Bar dataKey="leadScores" name="Lead scores" fill="#171325" radius={[10, 10, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -86,15 +86,15 @@ export function AiForecastChart() {
       <div className="mt-6 h-[28rem]">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={forecastPoints}>
-            <CartesianGrid strokeDasharray="3 3" stroke="rgba(11,61,58,0.12)" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="rgba(23,19,37,0.12)" vertical={false} />
             <XAxis dataKey="period" tickLine={false} axisLine={false} />
             <YAxis tickLine={false} axisLine={false} />
             <Tooltip />
             <Legend />
-            <Line type="monotone" dataKey="bookingsForecast" name="Bookings forecast" stroke="#0B3D3A" strokeWidth={3} dot={false} />
-            <Line type="monotone" dataKey="bookingsActual" name="Bookings actual" stroke="#B87333" strokeWidth={3} connectNulls />
-            <Line type="monotone" dataKey="deliveriesForecast" name="Deliveries forecast" stroke="#6F8F86" strokeWidth={3} dot={false} />
-            <Line type="monotone" dataKey="deliveriesActual" name="Deliveries actual" stroke="#D8C3A5" strokeWidth={3} connectNulls />
+            <Line type="monotone" dataKey="bookingsForecast" name="Bookings forecast" stroke="#171325" strokeWidth={3} dot={false} />
+            <Line type="monotone" dataKey="bookingsActual" name="Bookings actual" stroke="#7C3AED" strokeWidth={3} connectNulls />
+            <Line type="monotone" dataKey="deliveriesForecast" name="Deliveries forecast" stroke="#9C8FC2" strokeWidth={3} dot={false} />
+            <Line type="monotone" dataKey="deliveriesActual" name="Deliveries actual" stroke="#FBBF24" strokeWidth={3} connectNulls />
           </LineChart>
         </ResponsiveContainer>
       </div>

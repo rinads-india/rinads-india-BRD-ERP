@@ -13,36 +13,36 @@ export default function Customer360Page() {
       />
 
       <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
-        <Card className="bg-[#0B3D3A] text-[#F4EBDD]">
+        <Card className="bg-[#171325] text-[#F1EEFB]">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-sm uppercase tracking-[0.24em] text-[#B87333]">{customer360.id}</p>
+              <p className="text-sm uppercase tracking-[0.24em] text-[#7C3AED]">{customer360.id}</p>
               <h2 className="mt-3 font-display text-4xl font-semibold">{customer360.name}</h2>
-              <p className="mt-3 text-[#F4EBDD]/68">{customer360.segment}</p>
+              <p className="mt-3 text-[#F1EEFB]/68">{customer360.segment}</p>
             </div>
-            <BadgeCheck className="size-9 text-[#B87333]" />
+            <BadgeCheck className="size-9 text-[#7C3AED]" />
           </div>
 
           <div className="mt-8 grid gap-4">
             <div className="flex items-center gap-3">
-              <Phone className="size-5 text-[#B87333]" />
+              <Phone className="size-5 text-[#7C3AED]" />
               {formatIndianPhone(customer360.phone)}
             </div>
             <div className="flex items-center gap-3">
-              <MapPin className="size-5 text-[#B87333]" />
+              <MapPin className="size-5 text-[#7C3AED]" />
               {customer360.location}
             </div>
             <div className="flex items-center gap-3">
-              <CarFront className="size-5 text-[#B87333]" />
+              <CarFront className="size-5 text-[#7C3AED]" />
               {customer360.preferredModel}
             </div>
           </div>
 
           <div className="mt-10 rounded-3xl bg-white/[0.06] p-5">
-            <p className="text-sm text-[#F4EBDD]/58">Relationship score</p>
+            <p className="text-sm text-[#F1EEFB]/58">Relationship score</p>
             <p className="mt-2 font-display text-5xl font-semibold">{customer360.relationshipScore}</p>
             <div className="mt-4 h-2 rounded-full bg-white/10">
-              <div className="h-2 rounded-full bg-[#B87333]" style={{ width: `${customer360.relationshipScore}%` }} />
+              <div className="h-2 rounded-full bg-[#7C3AED]" style={{ width: `${customer360.relationshipScore}%` }} />
             </div>
           </div>
         </Card>
@@ -75,14 +75,14 @@ export default function Customer360Page() {
 
           <Card>
             <div className="flex items-center gap-3">
-              <ClipboardList className="size-6 text-[#B87333]" />
+              <ClipboardList className="size-6 text-[#7C3AED]" />
               <h2 className="font-display text-2xl font-semibold">Open tasks</h2>
             </div>
             <div className="mt-5 divide-y divide-border">
               {customer360.openTasks.map((task) => (
                 <div key={task.title} className="flex items-center justify-between py-3">
                   <span className="font-semibold">{task.title}</span>
-                  <span className="text-sm font-bold text-[#B87333]">{task.due}</span>
+                  <span className="text-sm font-bold text-[#7C3AED]">{task.due}</span>
                 </div>
               ))}
             </div>

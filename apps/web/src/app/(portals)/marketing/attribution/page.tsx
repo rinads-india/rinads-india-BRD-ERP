@@ -31,7 +31,7 @@ export default function MarketingAttributionPage() {
                 <td className="px-5 py-4 text-right">{source.leads}</td>
                 <td className="px-5 py-4 text-right">{((source.leads / totalLeads) * 100).toFixed(1)}%</td>
                 <td className="px-5 py-4 text-right font-bold">{source.bookings}</td>
-                <td className="px-5 py-4 text-right text-[#B87333]">
+                <td className="px-5 py-4 text-right text-[#7C3AED]">
                   {((source.bookings / source.leads) * 100).toFixed(1)}%
                 </td>
               </tr>

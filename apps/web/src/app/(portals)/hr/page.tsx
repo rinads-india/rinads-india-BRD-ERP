@@ -34,11 +34,11 @@ export default function HrDashboardPage() {
 
           return (
             <Link key={module.title} href={module.href}>
-              <Card className="h-full transition hover:-translate-y-1 hover:border-[#B87333]/45">
-                <Icon className="size-7 text-[#B87333]" />
+              <Card className="h-full transition hover:-translate-y-1 hover:border-[#7C3AED]/45">
+                <Icon className="size-7 text-[#7C3AED]" />
                 <h2 className="mt-5 font-display text-2xl font-semibold">{module.title}</h2>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">{module.copy}</p>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#B87333]">
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#7C3AED]">
                   Open workspace <ArrowRight className="size-4" />
                 </span>
               </Card>
@@ -75,21 +75,21 @@ export default function HrDashboardPage() {
         </DataTableShell>
 
         <div className="space-y-6">
-          <Card className="bg-[#0B3D3A] text-[#F4EBDD]">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#F4EBDD]/58">Payroll</p>
+          <Card className="bg-[#171325] text-[#F1EEFB]">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#F1EEFB]/58">Payroll</p>
             <p className="mt-2 font-display text-5xl font-semibold">{payrollRuns.filter((run) => run.status === 'locked').length}</p>
-            <p className="mt-3 text-sm leading-6 text-[#F4EBDD]/72">Locked payroll runs awaiting bank payout validation.</p>
+            <p className="mt-3 text-sm leading-6 text-[#F1EEFB]/72">Locked payroll runs awaiting bank payout validation.</p>
           </Card>
           <Card>
             <h2 className="font-display text-2xl font-semibold">Today at a glance</h2>
             <div className="mt-5 space-y-4">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-sm font-semibold text-muted-foreground">Open leave approvals</span>
-                <span className="font-bold text-[#0B3D3A] dark:text-[#F4EBDD]">{leaveRequests.filter((leave) => leave.status === 'pending').length}</span>
+                <span className="font-bold text-[#171325] dark:text-[#F1EEFB]">{leaveRequests.filter((leave) => leave.status === 'pending').length}</span>
               </div>
               <div className="flex items-center justify-between gap-3">
                 <span className="text-sm font-semibold text-muted-foreground">Recruitment requisitions</span>
-                <span className="font-bold text-[#0B3D3A] dark:text-[#F4EBDD]">{recruitmentRequisitions.length}</span>
+                <span className="font-bold text-[#171325] dark:text-[#F1EEFB]">{recruitmentRequisitions.length}</span>
               </div>
             </div>
           </Card>

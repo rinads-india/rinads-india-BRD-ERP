@@ -40,7 +40,7 @@ export function PortalHeader() {
           <button
             type="button"
             onClick={() => setCommandOpen(true)}
-            className="hidden min-w-[340px] items-center justify-between rounded-full border border-border bg-card/85 px-4 py-2.5 text-sm text-muted-foreground shadow-sm transition hover:border-[#B87333]/50 md:flex"
+            className="hidden min-w-[340px] items-center justify-between rounded-full border border-border bg-card/85 px-4 py-2.5 text-sm text-muted-foreground shadow-sm transition hover:border-[#7C3AED]/50 md:flex"
           >
             <span className="flex items-center gap-2">
               <Search className="size-4" />
@@ -68,7 +68,7 @@ export function PortalHeader() {
               {user?.role} · {user?.branch}
             </p>
           </div>
-          <div className="grid size-10 place-items-center rounded-full bg-[#0B3D3A] text-sm font-bold text-[#F4EBDD]">
+          <div className="grid size-10 place-items-center rounded-full bg-gradient-to-br from-[#8B5CF6] to-[#6D28D9] text-sm font-bold text-white">
             AM
           </div>
         </div>

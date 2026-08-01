@@ -19,20 +19,20 @@ export default function MarketingCampaignsPage() {
       />
 
       <div className="grid gap-4 md:grid-cols-3">
-        <Card className="bg-[#0B3D3A] text-[#F4EBDD]">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#F4EBDD]/58">Spend MTD</p>
+        <Card className="bg-[#171325] text-[#F1EEFB]">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#F1EEFB]/58">Spend MTD</p>
           <p className="mt-4 font-display text-4xl font-semibold">{formatINR(totalSpend)}</p>
-          <p className="mt-2 text-sm text-[#F4EBDD]/72">Across active and planned campaigns</p>
+          <p className="mt-2 text-sm text-[#F1EEFB]/72">Across active and planned campaigns</p>
         </Card>
         <Card>
           <p className="text-sm font-semibold text-muted-foreground">Attributed leads</p>
           <p className="mt-4 font-display text-4xl font-semibold">{totalLeads}</p>
-          <p className="mt-2 text-sm font-bold text-[#B87333]">All campaign sources</p>
+          <p className="mt-2 text-sm font-bold text-[#7C3AED]">All campaign sources</p>
         </Card>
         <Card>
           <p className="text-sm font-semibold text-muted-foreground">Bookings</p>
           <p className="mt-4 font-display text-4xl font-semibold">{totalBookings}</p>
-          <p className="mt-2 text-sm font-bold text-[#B87333]">Attributed campaign wins</p>
+          <p className="mt-2 text-sm font-bold text-[#7C3AED]">Attributed campaign wins</p>
         </Card>
       </div>
 
@@ -53,13 +53,13 @@ export default function MarketingCampaignsPage() {
             {marketingCampaigns.map((campaign) => (
               <tr key={campaign.id} className="hover:bg-secondary/35">
                 <td className="px-5 py-4">
-                  <Link href={`/marketing/campaigns/${campaign.id}`} className="font-bold text-[#0B3D3A] underline-offset-4 hover:underline dark:text-[#F4EBDD]">
+                  <Link href={`/marketing/campaigns/${campaign.id}`} className="font-bold text-[#171325] underline-offset-4 hover:underline dark:text-[#F1EEFB]">
                     {campaign.name}
                   </Link>
                   <p className="mt-1 text-xs text-muted-foreground">{campaign.id}</p>
                 </td>
                 <td className="px-5 py-4">
-                  <span className="rounded-full bg-[#B87333]/12 px-3 py-1 text-xs font-bold text-[#B87333]">
+                  <span className="rounded-full bg-[#7C3AED]/12 px-3 py-1 text-xs font-bold text-[#7C3AED]">
                     {campaign.status.replace(/_/g, ' ')}
                   </span>
                 </td>
@@ -68,7 +68,7 @@ export default function MarketingCampaignsPage() {
                 <td className="px-5 py-4 text-right font-semibold">{formatINR(campaign.spend)}</td>
                 <td className="px-5 py-4 text-right font-bold">{campaign.bookings}</td>
                 <td className="px-5 py-4 text-right">
-                  <Link href={`/marketing/campaigns/${campaign.id}`} className="inline-flex items-center gap-2 font-bold text-[#B87333]">
+                  <Link href={`/marketing/campaigns/${campaign.id}`} className="inline-flex items-center gap-2 font-bold text-[#7C3AED]">
                     Detail <ArrowRight className="size-4" />
                   </Link>
                 </td>

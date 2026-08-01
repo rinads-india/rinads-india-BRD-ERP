@@ -35,11 +35,11 @@ export default function MarketingDashboardPage() {
 
           return (
             <Link key={module.title} href={module.href}>
-              <Card className="h-full transition hover:-translate-y-1 hover:border-[#B87333]/45">
-                <Icon className="size-7 text-[#B87333]" />
+              <Card className="h-full transition hover:-translate-y-1 hover:border-[#7C3AED]/45">
+                <Icon className="size-7 text-[#7C3AED]" />
                 <h2 className="mt-5 font-display text-2xl font-semibold">{module.title}</h2>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">{module.copy}</p>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#B87333]">
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#7C3AED]">
                   Open workspace <ArrowRight className="size-4" />
                 </span>
               </Card>
@@ -66,7 +66,7 @@ export default function MarketingDashboardPage() {
             {marketingCampaigns.filter((campaign) => campaign.status === 'active').map((campaign) => (
               <tr key={campaign.id} className="hover:bg-secondary/35">
                 <td className="px-5 py-4">
-                  <Link href={`/marketing/campaigns/${campaign.id}`} className="font-bold text-[#0B3D3A] underline-offset-4 hover:underline dark:text-[#F4EBDD]">
+                  <Link href={`/marketing/campaigns/${campaign.id}`} className="font-bold text-[#171325] underline-offset-4 hover:underline dark:text-[#F1EEFB]">
                     {campaign.name}
                   </Link>
                   <p className="mt-1 text-xs text-muted-foreground">{campaign.id}</p>
@@ -78,7 +78,7 @@ export default function MarketingDashboardPage() {
                 <td className="px-5 py-4">{campaign.owner}</td>
                 <td className="px-5 py-4 text-right font-bold">{campaign.leads}</td>
                 <td className="px-5 py-4 text-right">{formatINR(campaign.cpl)}</td>
-                <td className="px-5 py-4 text-right font-bold text-[#B87333]">{campaign.roi.toFixed(1)}x</td>
+                <td className="px-5 py-4 text-right font-bold text-[#7C3AED]">{campaign.roi.toFixed(1)}x</td>
               </tr>
             ))}
           </tbody>

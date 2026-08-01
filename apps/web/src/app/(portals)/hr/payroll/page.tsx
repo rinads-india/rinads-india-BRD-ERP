@@ -14,10 +14,10 @@ export default function HrPayrollPage() {
         description="Monthly payroll run status by branch with gross pay, deductions, net pay, and release dates."
       />
 
-      <Card className="bg-[#0B3D3A] text-[#F4EBDD]">
-        <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#F4EBDD]/58">Net payout in scope</p>
+      <Card className="bg-[#171325] text-[#F1EEFB]">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#F1EEFB]/58">Net payout in scope</p>
         <p className="mt-4 font-display text-5xl font-semibold">{formatINR(netPay)}</p>
-        <p className="mt-2 text-sm text-[#F4EBDD]/72">Across seeded payroll runs</p>
+        <p className="mt-2 text-sm text-[#F1EEFB]/72">Across seeded payroll runs</p>
       </Card>
 
       <DataTableShell title="Payroll register" description="Production-shaped payroll run records for finance and HR reconciliation.">
@@ -46,7 +46,7 @@ export default function HrPayrollPage() {
                 <td className="px-5 py-4 text-right">{formatINR(run.deductions)}</td>
                 <td className="px-5 py-4 text-right font-bold">{formatINR(run.netPay)}</td>
                 <td className="px-5 py-4">
-                  <span className="rounded-full bg-[#B87333]/12 px-3 py-1 text-xs font-bold text-[#B87333]">
+                  <span className="rounded-full bg-[#7C3AED]/12 px-3 py-1 text-xs font-bold text-[#7C3AED]">
                     {run.status}
                   </span>
                 </td>

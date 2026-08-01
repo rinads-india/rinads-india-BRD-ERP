@@ -17,20 +17,20 @@ export default function AiForecastsPage() {
       />
 
       <div className="grid gap-4 md:grid-cols-3">
-        <Card className="bg-[#0B3D3A] text-[#F4EBDD]">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#F4EBDD]/58">Next booking forecast</p>
+        <Card className="bg-[#171325] text-[#F1EEFB]">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#F1EEFB]/58">Next booking forecast</p>
           <p className="mt-4 font-display text-4xl font-semibold">{nextForecast?.bookingsForecast ?? 0}</p>
-          <p className="mt-2 text-sm text-[#F4EBDD]/72">{nextForecast?.period ?? 'No future period'}</p>
+          <p className="mt-2 text-sm text-[#F1EEFB]/72">{nextForecast?.period ?? 'No future period'}</p>
         </Card>
         <Card>
           <p className="text-sm font-semibold text-muted-foreground">Bookings actual</p>
           <p className="mt-4 font-display text-4xl font-semibold">{bookingActual}</p>
-          <p className="mt-2 text-sm font-bold text-[#B87333]">Observed periods</p>
+          <p className="mt-2 text-sm font-bold text-[#7C3AED]">Observed periods</p>
         </Card>
         <Card>
           <p className="text-sm font-semibold text-muted-foreground">Deliveries actual</p>
           <p className="mt-4 font-display text-4xl font-semibold">{deliveredActual}</p>
-          <p className="mt-2 text-sm font-bold text-[#B87333]">Observed periods</p>
+          <p className="mt-2 text-sm font-bold text-[#7C3AED]">Observed periods</p>
         </Card>
       </div>
 
@@ -52,9 +52,9 @@ export default function AiForecastsPage() {
               <tr key={point.period} className="hover:bg-secondary/35">
                 <td className="px-5 py-4 font-bold">{point.period}</td>
                 <td className="px-5 py-4 text-right">{point.bookingsForecast}</td>
-                <td className="px-5 py-4 text-right font-semibold text-[#B87333]">{point.bookingsActual ?? 'Forecast'}</td>
+                <td className="px-5 py-4 text-right font-semibold text-[#7C3AED]">{point.bookingsActual ?? 'Forecast'}</td>
                 <td className="px-5 py-4 text-right">{point.deliveriesForecast}</td>
-                <td className="px-5 py-4 text-right font-semibold text-[#B87333]">{point.deliveriesActual ?? 'Forecast'}</td>
+                <td className="px-5 py-4 text-right font-semibold text-[#7C3AED]">{point.deliveriesActual ?? 'Forecast'}</td>
               </tr>
             ))}
           </tbody>

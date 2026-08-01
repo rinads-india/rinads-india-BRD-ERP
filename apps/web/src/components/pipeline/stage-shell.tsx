@@ -6,7 +6,7 @@ import { WorkflowStepper } from '@/components/pipeline/workflow-stepper';
 import { SummaryStrip, type BookingSummaryStrip } from '@/components/pipeline/summary-strip';
 import { bookingStageHref, pipelineStageOrder } from '@/components/pipeline/stage-routes';
 import { Button } from '@/components/ui/button';
-import { Card, SectionHeader } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 
 export function StageShell({
   title,
@@ -37,7 +37,15 @@ export function StageShell({
 
   return (
     <div className="space-y-6">
-      <SectionHeader eyebrow={`Stage ${stageNumber} of ${stageOf}`} title={title} description={description} />
+      <div className="flex flex-wrap items-center gap-3">
+        <h1 className="font-display text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
+          {title}
+        </h1>
+        <span className="inline-flex items-center rounded-full bg-[#7C3AED]/12 px-3 py-1 text-xs font-bold uppercase tracking-[0.1em] text-[#7C3AED]">
+          Stage {stageNumber} of {stageOf}
+        </span>
+      </div>
+      <p className="max-w-3xl text-sm leading-6 text-muted-foreground">{description}</p>
 
       <Card className="space-y-5">
         <WorkflowStepper stages={stages} currentCode={currentCode} bookingId={bookingId} />
@@ -46,7 +54,7 @@ export function StageShell({
 
       {children}
 
-      <Card className="flex flex-col gap-3 border-[#B87333]/20 bg-[#F4EBDD]/45 sm:flex-row sm:items-center sm:justify-between dark:bg-[#0B3D3A]/25">
+      <Card className="flex flex-col gap-3 border-[#7C3AED]/20 bg-[#F1EEFB]/45 sm:flex-row sm:items-center sm:justify-between dark:bg-[#171325]/25">
         {previousHref ? (
           <Link href={previousHref}>
             <Button type="button" variant="outline" className="w-full sm:w-auto">

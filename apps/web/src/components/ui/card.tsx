@@ -4,10 +4,7 @@ import { cn } from '@/lib/utils';
 export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn(
-        'rounded-[1.4rem] border border-border/80 bg-card/80 p-5 shadow-panel backdrop-blur',
-        className,
-      )}
+      className={cn('rounded-[1.25rem] border border-border/80 bg-card p-5 shadow-panel', className)}
       {...props}
     />
   );
@@ -27,7 +24,7 @@ export function SectionHeader({
   return (
     <div className={cn('space-y-2', className)}>
       {eyebrow ? (
-        <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#B87333]">{eyebrow}</p>
+        <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#7C3AED]">{eyebrow}</p>
       ) : null}
       <h1 className="font-display text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
         {title}

@@ -32,6 +32,7 @@ import {
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
+import { BrdMark } from '@/components/brand/brd-logo';
 import { cn } from '@/lib/utils';
 import { useUiStore } from '@/stores/ui-store';
 
@@ -39,6 +40,7 @@ const sections = [
   {
     title: 'Command',
     items: [
+      { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
       { label: 'Executive', href: '/executive', icon: Gauge },
       { label: 'Sales desk', href: '/sales', icon: LayoutDashboard },
       { label: 'Leads', href: '/sales/leads', icon: ClipboardList },
@@ -128,12 +130,12 @@ const sections = [
 function Brand({ collapsed = false }: { collapsed?: boolean }) {
   return (
     <Link href="/" className="flex items-center gap-3 rounded-3xl px-2 py-3">
-      <div className="grid size-12 place-items-center rounded-2xl border border-[#B87333]/40 bg-[#F4EBDD]/10 font-display text-xl">
-        B
-      </div>
-      <div className={cn('transition-opacity', collapsed && 'opacity-0')}>
-        <p className="font-display text-2xl font-semibold leading-none">BRD ONE</p>
-        <p className="mt-1 text-xs uppercase tracking-[0.24em] text-[#F4EBDD]/58">Dealer OS</p>
+      <BrdMark className="size-11" />
+      <div className={cn('min-w-0 transition-opacity', collapsed && 'opacity-0')}>
+        <p className="font-display text-xl font-bold leading-none tracking-tight">BRD ONE</p>
+        <p className="mt-1 whitespace-nowrap text-[0.62rem] uppercase tracking-[0.14em] text-[#F1EEFB]/50">
+          Automotive Enterprise OS
+        </p>
       </div>
     </Link>
   );
@@ -154,7 +156,7 @@ function NavSections({
         <div key={section.title}>
           <p
             className={cn(
-              'mb-3 px-3 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-[#F4EBDD]/45',
+              'mb-3 px-3 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-[#F1EEFB]/45',
               collapsed && 'sr-only',
             )}
           >
@@ -171,8 +173,8 @@ function NavSections({
                   href={item.href}
                   onClick={onNavigate}
                   className={cn(
-                    'flex items-center gap-3 rounded-2xl px-3 py-3 text-sm font-semibold text-[#F4EBDD]/74 transition hover:bg-white/10 hover:text-white',
-                    active && 'bg-[#B87333] text-white shadow-lg shadow-black/10',
+                    'flex items-center gap-3 rounded-2xl px-3 py-3 text-sm font-semibold text-[#F1EEFB]/74 transition hover:bg-white/10 hover:text-white',
+                    active && 'bg-[#7C3AED] text-white shadow-lg shadow-black/10',
                   )}
                 >
                   <Icon className="size-5 shrink-0" />
@@ -216,7 +218,7 @@ export function Sidebar() {
         initial={{ x: -24, opacity: 0 }}
         animate={{ x: 0, opacity: 1, width: collapsed ? 92 : 284 }}
         transition={{ duration: 0.35, ease: 'easeOut' }}
-        className="sticky top-0 hidden h-screen shrink-0 border-r border-white/20 bg-[#0B3D3A] p-4 text-[#F4EBDD] shadow-command lg:block"
+        className="sticky top-0 hidden h-screen shrink-0 border-r border-white/20 bg-[#171325] p-4 text-[#F1EEFB] shadow-command lg:block"
       >
         <Brand collapsed={collapsed} />
         <NavSections collapsed={collapsed} />
@@ -228,7 +230,7 @@ export function Sidebar() {
             <motion.button
               type="button"
               aria-label="Close navigation menu"
-              className="absolute inset-0 bg-[#0B3D3A]/55 backdrop-blur-sm"
+              className="absolute inset-0 bg-[#171325]/55 backdrop-blur-sm"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -239,7 +241,7 @@ export function Sidebar() {
               animate={{ x: 0 }}
               exit={{ x: -320 }}
               transition={{ duration: 0.28, ease: 'easeOut' }}
-              className="relative flex h-full w-[min(88vw,20rem)] flex-col border-r border-white/20 bg-[#0B3D3A] p-4 text-[#F4EBDD] shadow-command"
+              className="relative flex h-full w-[min(88vw,20rem)] flex-col border-r border-white/20 bg-[#171325] p-4 text-[#F1EEFB] shadow-command"
             >
               <div className="flex items-start justify-between gap-3">
                 <Brand />
@@ -247,7 +249,7 @@ export function Sidebar() {
                   type="button"
                   aria-label="Close menu"
                   onClick={() => setMobileNavOpen(false)}
-                  className="mt-2 grid size-10 place-items-center rounded-full bg-white/10 text-[#F4EBDD] transition hover:bg-white/15"
+                  className="mt-2 grid size-10 place-items-center rounded-full bg-white/10 text-[#F1EEFB] transition hover:bg-white/15"
                 >
                   <X className="size-5" />
                 </button>

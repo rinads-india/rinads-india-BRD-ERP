@@ -20,23 +20,23 @@ export default function WorkshopWarrantyPage() {
       />
 
       <div className="grid gap-4 md:grid-cols-3">
-        <Card className="bg-[#0B3D3A] text-[#F4EBDD]">
-          <ShieldCheck className="size-8 text-[#B87333]" />
-          <p className="mt-5 text-sm font-bold uppercase tracking-[0.2em] text-[#F4EBDD]/58">Open claims</p>
+        <Card className="bg-[#171325] text-[#F1EEFB]">
+          <ShieldCheck className="size-8 text-[#7C3AED]" />
+          <p className="mt-5 text-sm font-bold uppercase tracking-[0.2em] text-[#F1EEFB]/58">Open claims</p>
           <p className="mt-2 font-display text-5xl font-semibold">{warrantyClaims.length}</p>
-          <p className="mt-2 text-sm text-[#F4EBDD]/72">Warranty desk queue</p>
+          <p className="mt-2 text-sm text-[#F1EEFB]/72">Warranty desk queue</p>
         </Card>
         <Card>
           <p className="text-sm font-semibold text-muted-foreground">Pending value</p>
           <p className="mt-4 font-display text-4xl font-semibold">{formatINR(pendingValue)}</p>
-          <p className="mt-2 text-sm font-bold text-[#B87333]">Awaiting OEM action</p>
+          <p className="mt-2 text-sm font-bold text-[#7C3AED]">Awaiting OEM action</p>
         </Card>
         <Card>
           <p className="text-sm font-semibold text-muted-foreground">Average ageing</p>
           <p className="mt-4 font-display text-4xl font-semibold">
             {Math.round(warrantyClaims.reduce((sum, claim) => sum + claim.ageingDays, 0) / warrantyClaims.length)}d
           </p>
-          <p className="mt-2 text-sm font-bold text-[#B87333]">Target under 7 days</p>
+          <p className="mt-2 text-sm font-bold text-[#7C3AED]">Target under 7 days</p>
         </Card>
       </div>
 
@@ -58,7 +58,7 @@ export default function WorkshopWarrantyPage() {
               <tr key={claim.id} className="hover:bg-secondary/35">
                 <td className="px-5 py-4">
                   <p className="font-bold">{claim.id}</p>
-                  <Link href={`/workshop/job-cards/${claim.jobCardId}`} className="mt-1 block text-xs font-bold text-[#B87333]">
+                  <Link href={`/workshop/job-cards/${claim.jobCardId}`} className="mt-1 block text-xs font-bold text-[#7C3AED]">
                     {claim.jobCardId}
                   </Link>
                 </td>

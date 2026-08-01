@@ -35,9 +35,22 @@ const config: Config = {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
         },
-        copper: '#B87333',
-        forest: '#0B3D3A',
-        parchment: '#F4EBDD',
+        violet: {
+          DEFAULT: '#7C3AED',
+          deep: '#6D28D9',
+          light: '#8B5CF6',
+        },
+        sidebar: {
+          DEFAULT: '#171325',
+          deep: '#0D0A16',
+        },
+        surface: {
+          DEFAULT: '#F6F5FC',
+          soft: '#FFFFFF',
+        },
+        copper: '#7C3AED',
+        forest: '#171325',
+        parchment: '#F1EEFB',
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -49,8 +62,8 @@ const config: Config = {
         display: ['var(--font-display)'],
       },
       boxShadow: {
-        command: '0 24px 80px rgba(11, 61, 58, 0.18)',
-        panel: '0 18px 60px rgba(38, 54, 52, 0.12)',
+        command: '0 24px 80px rgba(13, 10, 22, 0.28)',
+        panel: '0 12px 32px rgba(23, 19, 37, 0.08)',
       },
     },
   },

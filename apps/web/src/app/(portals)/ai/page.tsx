@@ -47,23 +47,23 @@ export default function AiCommandCenterPage() {
         ))}
       </div>
 
-      <Card className="bg-[#0B3D3A] text-[#F4EBDD]">
+      <Card className="bg-[#171325] text-[#F1EEFB]">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <div className="flex items-center gap-3">
-              <Bot className="size-8 text-[#B87333]" />
-              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#F4EBDD]/58">Production-shaped AI services</p>
+              <Bot className="size-8 text-[#7C3AED]" />
+              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#F1EEFB]/58">Production-shaped AI services</p>
             </div>
             <h2 className="mt-3 font-display text-3xl font-semibold">Validated fixtures now, domain-ai composition when available</h2>
-            <p className="mt-3 max-w-4xl text-sm leading-6 text-[#F4EBDD]/72">
+            <p className="mt-3 max-w-4xl text-sm leading-6 text-[#F1EEFB]/72">
               APIs use the same route guard and response envelope as other BRD ONE modules. The server composition root can swap from fixture responses to
               `@brd-one/domain-ai` with an in-memory vector store and provider router when the package and provider keys are present.
             </p>
           </div>
-          <div className="rounded-3xl bg-[#F4EBDD]/10 p-5">
-            <p className="text-sm font-semibold text-[#F4EBDD]/64">Today</p>
+          <div className="rounded-3xl bg-[#F1EEFB]/10 p-5">
+            <p className="text-sm font-semibold text-[#F1EEFB]/64">Today</p>
             <p className="mt-2 font-display text-4xl font-semibold">{formatINR(latestUsage?.costInr ?? 0)}</p>
-            <p className="mt-1 text-sm text-[#F4EBDD]/72">{latestUsage?.inferences.toLocaleString('en-IN')} inferences</p>
+            <p className="mt-1 text-sm text-[#F1EEFB]/72">{latestUsage?.inferences.toLocaleString('en-IN')} inferences</p>
           </div>
         </div>
       </Card>
@@ -74,11 +74,11 @@ export default function AiCommandCenterPage() {
 
           return (
             <Link key={module.title} href={module.href}>
-              <Card className="h-full transition hover:-translate-y-1 hover:border-[#B87333]/45">
-                <Icon className="size-7 text-[#B87333]" />
+              <Card className="h-full transition hover:-translate-y-1 hover:border-[#7C3AED]/45">
+                <Icon className="size-7 text-[#7C3AED]" />
                 <h2 className="mt-5 font-display text-2xl font-semibold">{module.title}</h2>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">{module.copy}</p>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#B87333]">
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#7C3AED]">
                   Open AI workspace <ArrowRight className="size-4" />
                 </span>
               </Card>
@@ -109,10 +109,10 @@ export default function AiCommandCenterPage() {
                   </td>
                   <td className="px-5 py-4">{anomaly.branch}</td>
                   <td className="px-5 py-4">
-                    {anomaly.metric}: <span className="font-bold text-[#B87333]">{anomaly.observed}</span>
+                    {anomaly.metric}: <span className="font-bold text-[#7C3AED]">{anomaly.observed}</span>
                   </td>
                   <td className="px-5 py-4">
-                    <span className="rounded-full bg-[#B87333]/12 px-3 py-1 text-xs font-bold text-[#B87333]">
+                    <span className="rounded-full bg-[#7C3AED]/12 px-3 py-1 text-xs font-bold text-[#7C3AED]">
                       {anomaly.status}
                     </span>
                   </td>
@@ -129,10 +129,10 @@ export default function AiCommandCenterPage() {
               <div key={recommendation.id} className="rounded-3xl bg-secondary/45 p-4">
                 <div className="flex items-start justify-between gap-3">
                   <h3 className="font-bold">{recommendation.title}</h3>
-                  <TrendingUp className="size-5 shrink-0 text-[#B87333]" />
+                  <TrendingUp className="size-5 shrink-0 text-[#7C3AED]" />
                 </div>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">{recommendation.impact}</p>
-                <p className="mt-3 text-sm font-bold text-[#0B3D3A] dark:text-[#F4EBDD]">{formatINR(recommendation.expectedValueInr)}</p>
+                <p className="mt-3 text-sm font-bold text-[#171325] dark:text-[#F1EEFB]">{formatINR(recommendation.expectedValueInr)}</p>
               </div>
             ))}
           </div>

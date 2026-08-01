@@ -24,21 +24,21 @@ export function ExecutiveCharts() {
             <AreaChart data={executiveTrend}>
               <defs>
                 <linearGradient id="enquiries" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="5%" stopColor="#0B3D3A" stopOpacity={0.32} />
-                  <stop offset="95%" stopColor="#0B3D3A" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#171325" stopOpacity={0.32} />
+                  <stop offset="95%" stopColor="#171325" stopOpacity={0} />
                 </linearGradient>
                 <linearGradient id="bookings" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="5%" stopColor="#B87333" stopOpacity={0.34} />
-                  <stop offset="95%" stopColor="#B87333" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#7C3AED" stopOpacity={0.34} />
+                  <stop offset="95%" stopColor="#7C3AED" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(11,61,58,0.12)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(23,19,37,0.12)" />
               <XAxis dataKey="month" tickLine={false} axisLine={false} />
               <YAxis tickLine={false} axisLine={false} />
               <Tooltip />
-              <Area type="monotone" dataKey="enquiries" stroke="#0B3D3A" fill="url(#enquiries)" strokeWidth={3} />
-              <Area type="monotone" dataKey="bookings" stroke="#B87333" fill="url(#bookings)" strokeWidth={3} />
-              <Area type="monotone" dataKey="deliveries" stroke="#6F8F86" fill="transparent" strokeWidth={3} />
+              <Area type="monotone" dataKey="enquiries" stroke="#171325" fill="url(#enquiries)" strokeWidth={3} />
+              <Area type="monotone" dataKey="bookings" stroke="#7C3AED" fill="url(#bookings)" strokeWidth={3} />
+              <Area type="monotone" dataKey="deliveries" stroke="#9C8FC2" fill="transparent" strokeWidth={3} />
             </AreaChart>
           </ResponsiveContainer>
         </div>
@@ -49,11 +49,11 @@ export function ExecutiveCharts() {
         <div className="mt-6 h-80">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={stockAging}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(11,61,58,0.12)" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(23,19,37,0.12)" vertical={false} />
               <XAxis dataKey="bucket" tickLine={false} axisLine={false} />
               <YAxis tickLine={false} axisLine={false} />
               <Tooltip />
-              <Bar dataKey="units" fill="#B87333" radius={[12, 12, 0, 0]} />
+              <Bar dataKey="units" fill="#7C3AED" radius={[12, 12, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -65,7 +65,7 @@ export function ExecutiveCharts() {
           {branchPerformance.map((branch) => (
             <div key={branch.branch} className="rounded-3xl bg-secondary/55 p-4">
               <p className="font-bold">{branch.branch}</p>
-              <p className="mt-3 text-3xl font-semibold text-[#0B3D3A] dark:text-[#F4EBDD]">
+              <p className="mt-3 text-3xl font-semibold text-[#171325] dark:text-[#F1EEFB]">
                 {branch.conversion}%
               </p>
               <p className="text-sm text-muted-foreground">{branch.deliveries} deliveries MTD</p>

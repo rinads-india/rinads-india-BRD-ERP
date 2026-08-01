@@ -9,8 +9,8 @@ const labels: Record<BookingPipelineStatus, string> = {
 };
 
 const styles: Record<BookingPipelineStatus, string> = {
-  complete: 'border-[#B87333]/25 bg-[#B87333]/12 text-[#B87333]',
-  in_progress: 'border-[#0B3D3A]/25 bg-[#0B3D3A]/10 text-[#0B3D3A] dark:text-[#F4EBDD]',
+  complete: 'border-[#7C3AED]/25 bg-[#7C3AED]/12 text-[#7C3AED]',
+  in_progress: 'border-[#171325]/25 bg-[#171325]/10 text-[#171325] dark:text-[#F1EEFB]',
   pending: 'border-border bg-secondary/70 text-muted-foreground',
   approved: 'border-emerald-600/25 bg-emerald-600/10 text-emerald-700 dark:text-emerald-300',
 };

@@ -26,21 +26,21 @@ export default function MarketingEventsPage() {
       />
 
       <div className="grid gap-4 md:grid-cols-3">
-        <Card className="bg-[#0B3D3A] text-[#F4EBDD]">
-          <CalendarDays className="size-8 text-[#B87333]" />
-          <p className="mt-5 text-sm font-bold uppercase tracking-[0.2em] text-[#F4EBDD]/58">Events</p>
+        <Card className="bg-[#171325] text-[#F1EEFB]">
+          <CalendarDays className="size-8 text-[#7C3AED]" />
+          <p className="mt-5 text-sm font-bold uppercase tracking-[0.2em] text-[#F1EEFB]/58">Events</p>
           <p className="mt-2 font-display text-5xl font-semibold">{marketingEvents.length}</p>
-          <p className="mt-2 text-sm text-[#F4EBDD]/72">Planned and active dealer events</p>
+          <p className="mt-2 text-sm text-[#F1EEFB]/72">Planned and active dealer events</p>
         </Card>
         <Card>
           <p className="text-sm font-semibold text-muted-foreground">Pipeline budget</p>
           <p className="mt-4 font-display text-4xl font-semibold">{formatINR(pipelineBudget)}</p>
-          <p className="mt-2 text-sm font-bold text-[#B87333]">Vendor and venue spend</p>
+          <p className="mt-2 text-sm font-bold text-[#7C3AED]">Vendor and venue spend</p>
         </Card>
         <Card>
           <p className="text-sm font-semibold text-muted-foreground">Captured leads</p>
           <p className="mt-4 font-display text-4xl font-semibold">{capturedLeads}</p>
-          <p className="mt-2 text-sm font-bold text-[#B87333]">From events in follow-up</p>
+          <p className="mt-2 text-sm font-bold text-[#7C3AED]">From events in follow-up</p>
         </Card>
       </div>
 

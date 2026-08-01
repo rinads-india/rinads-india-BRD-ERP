@@ -57,14 +57,14 @@ export default async function FitmentPdiStagePage({ params }: { params: Promise<
           </div>
         </Card>
 
-        <Card className="bg-[#0B3D3A] text-[#F4EBDD]">
-          <ClipboardCheck className="size-8 text-[#B87333]" />
-          <p className="mt-5 text-sm font-bold uppercase tracking-[0.2em] text-[#F4EBDD]/58">PDI checklist</p>
+        <Card className="bg-[#171325] text-[#F1EEFB]">
+          <ClipboardCheck className="size-8 text-[#7C3AED]" />
+          <p className="mt-5 text-sm font-bold uppercase tracking-[0.2em] text-[#F1EEFB]/58">PDI checklist</p>
           <p className="mt-2 font-display text-6xl font-semibold">100%</p>
           <div className="mt-5 h-3 overflow-hidden rounded-full bg-white/15">
-            <div className="h-full w-full rounded-full bg-[#B87333]" />
+            <div className="h-full w-full rounded-full bg-[#7C3AED]" />
           </div>
-          <p className="mt-4 text-sm leading-6 text-[#F4EBDD]/72">
+          <p className="mt-4 text-sm leading-6 text-[#F1EEFB]/72">
             Final PDI is complete with workshop QA sign-off and road test notes attached.
           </p>
         </Card>
@@ -76,7 +76,7 @@ export default async function FitmentPdiStagePage({ params }: { params: Promise<
           <div className="mt-5 space-y-3">
             {pipelineBooking.pdiChecklist.map((item) => (
               <div key={item} className="flex items-center gap-3 rounded-3xl border border-border bg-card/75 p-4">
-                <CheckCircle2 className="size-5 text-[#B87333]" />
+                <CheckCircle2 className="size-5 text-[#7C3AED]" />
                 <span className="text-sm font-semibold">{item}</span>
               </div>
             ))}
@@ -88,7 +88,7 @@ export default async function FitmentPdiStagePage({ params }: { params: Promise<
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {['Accessory fitment report', 'PDI certificate', 'Road test sheet', 'Photo proof'].map((document) => (
               <div key={document} className="rounded-3xl border border-border bg-card/75 p-4">
-                <FileCheck2 className="size-5 text-[#B87333]" />
+                <FileCheck2 className="size-5 text-[#7C3AED]" />
                 <p className="mt-3 text-sm font-bold">{document}</p>
               </div>
             ))}

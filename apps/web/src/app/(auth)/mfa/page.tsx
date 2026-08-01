@@ -78,7 +78,7 @@ export default function MfaPage() {
         accessToken: payload.data.accessToken,
         refreshToken: payload.data.refreshToken,
       });
-      router.push('/executive');
+      router.push('/dashboard');
     } catch (error) {
       setFormError(error instanceof Error ? error.message : 'Unable to verify authenticator code');
     } finally {
@@ -89,11 +89,11 @@ export default function MfaPage() {
   return (
     <main className="grid min-h-screen place-items-center px-6 py-12">
       <Card className="w-full max-w-xl p-8 md:p-10">
-        <div className="mx-auto grid size-16 place-items-center rounded-3xl bg-[#0B3D3A] text-[#F4EBDD]">
-          <ShieldCheck className="size-8 text-[#B87333]" />
+        <div className="mx-auto grid size-16 place-items-center rounded-3xl bg-[#171325] text-[#F1EEFB]">
+          <ShieldCheck className="size-8 text-[#7C3AED]" />
         </div>
         <div className="mt-6 text-center">
-          <p className="text-sm font-bold uppercase tracking-[0.24em] text-[#B87333]">MFA required</p>
+          <p className="text-sm font-bold uppercase tracking-[0.24em] text-[#7C3AED]">MFA required</p>
           <h1 className="mt-2 font-display text-4xl font-semibold">Approve BRD ONE session</h1>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">
             Confirm your authenticator code before accessing BRD Group tenant data.

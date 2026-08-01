@@ -35,21 +35,21 @@ export default async function WorkshopJobCardDetailPage({ params }: { params: Pr
       />
 
       <div className="grid gap-6 xl:grid-cols-[0.9fr_1.1fr]">
-        <Card className="bg-[#0B3D3A] text-[#F4EBDD]">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#F4EBDD]/58">{jobCard.roNumber}</p>
+        <Card className="bg-[#171325] text-[#F1EEFB]">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#F1EEFB]/58">{jobCard.roNumber}</p>
           <h2 className="mt-4 font-display text-4xl font-semibold">{jobCard.regNo}</h2>
-          <p className="mt-2 text-[#F4EBDD]/72">{jobCard.vin}</p>
+          <p className="mt-2 text-[#F1EEFB]/72">{jobCard.vin}</p>
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
             <div className="rounded-3xl bg-white/[0.07] p-4">
-              <p className="text-sm text-[#F4EBDD]/58">Advisor</p>
+              <p className="text-sm text-[#F1EEFB]/58">Advisor</p>
               <p className="mt-1 font-bold">{jobCard.advisor}</p>
             </div>
             <div className="rounded-3xl bg-white/[0.07] p-4">
-              <p className="text-sm text-[#F4EBDD]/58">Technician</p>
+              <p className="text-sm text-[#F1EEFB]/58">Technician</p>
               <p className="mt-1 font-bold">{jobCard.technician}</p>
             </div>
             <div className="rounded-3xl bg-white/[0.07] p-4">
-              <p className="text-sm text-[#F4EBDD]/58">Bay</p>
+              <p className="text-sm text-[#F1EEFB]/58">Bay</p>
               <p className="mt-1 font-bold">{jobCard.bay}</p>
             </div>
           </div>
@@ -58,7 +58,7 @@ export default async function WorkshopJobCardDetailPage({ params }: { params: Pr
         <Card>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B87333]">Customer</p>
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#7C3AED]">Customer</p>
               <h2 className="mt-2 font-display text-3xl font-semibold">{jobCard.customer}</h2>
               <p className="mt-2 text-sm text-muted-foreground">{formatIndianPhone(jobCard.phone)}</p>
             </div>
@@ -85,17 +85,17 @@ export default async function WorkshopJobCardDetailPage({ params }: { params: Pr
         <Card>
           <p className="text-sm font-semibold text-muted-foreground">Labour total</p>
           <p className="mt-4 font-display text-4xl font-semibold">{formatINR(labourTotal)}</p>
-          <p className="mt-2 text-sm font-bold text-[#B87333]">{jobCard.labour.length} operations</p>
+          <p className="mt-2 text-sm font-bold text-[#7C3AED]">{jobCard.labour.length} operations</p>
         </Card>
         <Card>
           <p className="text-sm font-semibold text-muted-foreground">Parts total</p>
           <p className="mt-4 font-display text-4xl font-semibold">{formatINR(partsTotal)}</p>
-          <p className="mt-2 text-sm font-bold text-[#B87333]">{jobCard.parts.length} issued / ordered lines</p>
+          <p className="mt-2 text-sm font-bold text-[#7C3AED]">{jobCard.parts.length} issued / ordered lines</p>
         </Card>
         <Card>
           <p className="text-sm font-semibold text-muted-foreground">RO estimate</p>
           <p className="mt-4 font-display text-4xl font-semibold">{formatINR(jobCard.estimate)}</p>
-          <p className="mt-2 text-sm font-bold text-[#B87333]">Customer approval captured</p>
+          <p className="mt-2 text-sm font-bold text-[#7C3AED]">Customer approval captured</p>
         </Card>
       </div>
 

@@ -57,7 +57,7 @@ export default async function BookingsPage() {
                 <td className="px-5 py-4">
                   <Link
                     href={`/sales/bookings/${booking.id}`}
-                    className="font-bold text-[#0B3D3A] underline-offset-4 hover:underline dark:text-[#F4EBDD]"
+                    className="font-bold text-[#171325] underline-offset-4 hover:underline dark:text-[#F1EEFB]"
                   >
                     {booking.id}
                   </Link>
@@ -68,7 +68,7 @@ export default async function BookingsPage() {
                 <td className="px-5 py-4">
                   <Link
                     href={bookingStageHref(booking.id, booking.currentStage)}
-                    className="font-semibold text-[#B87333] underline-offset-4 hover:underline"
+                    className="font-semibold text-[#7C3AED] underline-offset-4 hover:underline"
                   >
                     {booking.stageLabel}
                   </Link>
@@ -81,7 +81,7 @@ export default async function BookingsPage() {
                 <td className="px-5 py-4 text-right">
                   <Link
                     href={bookingStageHref(booking.id, booking.currentStage)}
-                    className="inline-flex items-center gap-2 font-bold text-[#0B3D3A] dark:text-[#F4EBDD]"
+                    className="inline-flex items-center gap-2 font-bold text-[#171325] dark:text-[#F1EEFB]"
                   >
                     Open <ArrowRight className="size-4" />
                   </Link>

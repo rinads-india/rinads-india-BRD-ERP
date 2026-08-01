@@ -30,8 +30,8 @@ export default async function ClearanceStagePage({ params }: { params: Promise<{
       <ClearanceBoard items={pipelineBooking.clearanceItems} />
 
       <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
-        <Card className="bg-[#F4EBDD]/55 dark:bg-[#0B3D3A]/25">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B87333]">Allocation result</p>
+        <Card className="bg-[#F1EEFB]/55 dark:bg-[#171325]/25">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#7C3AED]">Allocation result</p>
           <h2 className="mt-3 font-display text-3xl font-semibold">VIN ready for accounts</h2>
           <p className="mt-4 text-sm leading-6 text-muted-foreground">
             The assigned vehicle, exchange evaluation, finance advice, corporate benefit, and customer document

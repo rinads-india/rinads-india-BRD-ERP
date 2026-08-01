@@ -17,20 +17,20 @@ export default function AiAllocationPage() {
       />
 
       <div className="grid gap-4 md:grid-cols-3">
-        <Card className="bg-[#0B3D3A] text-[#F4EBDD]">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#F4EBDD]/58">Suggested matches</p>
+        <Card className="bg-[#171325] text-[#F1EEFB]">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#F1EEFB]/58">Suggested matches</p>
           <p className="mt-4 font-display text-4xl font-semibold">{allocationSuggestions.length}</p>
-          <p className="mt-2 text-sm text-[#F4EBDD]/72">Ready for allocation review</p>
+          <p className="mt-2 text-sm text-[#F1EEFB]/72">Ready for allocation review</p>
         </Card>
         <Card>
           <p className="text-sm font-semibold text-muted-foreground">Avg confidence</p>
           <p className="mt-4 font-display text-4xl font-semibold">{formatPercent(averageConfidence * 100)}</p>
-          <p className="mt-2 text-sm font-bold text-[#B87333]">Model confidence</p>
+          <p className="mt-2 text-sm font-bold text-[#7C3AED]">Model confidence</p>
         </Card>
         <Card>
           <p className="text-sm font-semibold text-muted-foreground">Immediate fit</p>
           <p className="mt-4 font-display text-4xl font-semibold">{immediateMatches}</p>
-          <p className="mt-2 text-sm font-bold text-[#B87333]">ETA one day or less</p>
+          <p className="mt-2 text-sm font-bold text-[#7C3AED]">ETA one day or less</p>
         </Card>
       </div>
 
@@ -62,7 +62,7 @@ export default function AiAllocationPage() {
                   <p className="mt-1 text-xs text-muted-foreground">{suggestion.yard}</p>
                 </td>
                 <td className="px-5 py-4">
-                  <span className="rounded-full bg-[#B87333]/12 px-3 py-1 text-xs font-bold text-[#B87333]">
+                  <span className="rounded-full bg-[#7C3AED]/12 px-3 py-1 text-xs font-bold text-[#7C3AED]">
                     {suggestion.priorityScore}
                   </span>
                 </td>

@@ -22,7 +22,7 @@ export default function LeadsPage() {
             <div key={stage} className="rounded-[1.25rem] border border-border bg-card/75 p-4 shadow-sm">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">{stage}</p>
               <p className="mt-4 font-display text-3xl font-semibold">{stageLeads.length}</p>
-              <p className="mt-1 text-xs font-semibold text-[#B87333]">{formatINR(value)}</p>
+              <p className="mt-1 text-xs font-semibold text-[#7C3AED]">{formatINR(value)}</p>
             </div>
           );
         })}
@@ -45,7 +45,7 @@ export default function LeadsPage() {
             {leads.map((lead) => (
               <tr key={lead.id} className="hover:bg-secondary/35">
                 <td className="px-5 py-4">
-                  <Link href="/sales/customers/CUS-10248" className="font-bold text-[#0B3D3A] underline-offset-4 hover:underline dark:text-[#F4EBDD]">
+                  <Link href="/sales/customers/CUS-10248" className="font-bold text-[#171325] underline-offset-4 hover:underline dark:text-[#F1EEFB]">
                     {lead.id}
                   </Link>
                 </td>

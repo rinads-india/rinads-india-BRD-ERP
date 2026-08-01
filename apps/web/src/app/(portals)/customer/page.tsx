@@ -12,25 +12,25 @@ export default function CustomerPortalPage() {
       />
 
       <div className="grid gap-6 lg:grid-cols-[1fr_0.8fr]">
-        <Card className="bg-[#0B3D3A] text-[#F4EBDD]">
-          <TimerReset className="size-9 text-[#B87333]" />
-          <p className="mt-6 text-sm uppercase tracking-[0.24em] text-[#F4EBDD]/58">
+        <Card className="bg-[#171325] text-[#F1EEFB]">
+          <TimerReset className="size-9 text-[#7C3AED]" />
+          <p className="mt-6 text-sm uppercase tracking-[0.24em] text-[#F1EEFB]/58">
             {customerPortal.bookingId}
           </p>
           <h2 className="mt-2 font-display text-4xl font-semibold">{customerPortal.vehicle}</h2>
-          <p className="mt-3 text-xl font-bold text-[#B87333]">{customerPortal.status}</p>
+          <p className="mt-3 text-xl font-bold text-[#7C3AED]">{customerPortal.status}</p>
           <div className="mt-8 h-3 rounded-full bg-white/10">
             <div
-              className="h-3 rounded-full bg-[#B87333]"
+              className="h-3 rounded-full bg-[#7C3AED]"
               style={{ width: `${customerPortal.completion}%` }}
             />
           </div>
-          <p className="mt-3 text-sm text-[#F4EBDD]/64">{customerPortal.completion}% complete</p>
+          <p className="mt-3 text-sm text-[#F1EEFB]/64">{customerPortal.completion}% complete</p>
         </Card>
 
         <Card>
           <div className="flex items-center gap-3">
-            <Star className="size-7 text-[#B87333]" />
+            <Star className="size-7 text-[#7C3AED]" />
             <h2 className="font-display text-2xl font-semibold">NPS pulse</h2>
           </div>
           <p className="mt-6 font-display text-6xl font-semibold">{customerPortal.nps.score}/10</p>
@@ -41,7 +41,7 @@ export default function CustomerPortalPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <div className="flex items-center gap-3">
-            <FileText className="size-7 text-[#B87333]" />
+            <FileText className="size-7 text-[#7C3AED]" />
             <h2 className="font-display text-2xl font-semibold">Documents</h2>
           </div>
           <div className="mt-5 divide-y divide-border">
@@ -58,13 +58,13 @@ export default function CustomerPortalPage() {
 
         <Card>
           <div className="flex items-center gap-3">
-            <MessageSquareWarning className="size-7 text-[#B87333]" />
+            <MessageSquareWarning className="size-7 text-[#7C3AED]" />
             <h2 className="font-display text-2xl font-semibold">Complaints and recovery</h2>
           </div>
           <div className="mt-5 space-y-3">
             {customerPortal.complaints.map((complaint) => (
               <div key={complaint.id} className="rounded-3xl bg-secondary/55 p-4">
-                <p className="text-sm font-bold text-[#B87333]">{complaint.id}</p>
+                <p className="text-sm font-bold text-[#7C3AED]">{complaint.id}</p>
                 <p className="mt-2 font-semibold">{complaint.title}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{complaint.status}</p>
               </div>

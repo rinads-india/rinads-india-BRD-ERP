@@ -34,7 +34,7 @@ export function SummaryStrip({ summary }: { summary: BookingSummaryStrip }) {
         return (
           <div key={item.label} className="rounded-3xl border border-border/80 bg-card/75 p-4 shadow-sm">
             <div className="flex items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-2xl bg-[#B87333]/12 text-[#B87333]">
+              <span className="grid size-10 place-items-center rounded-2xl bg-[#7C3AED]/12 text-[#7C3AED]">
                 <Icon className="size-5" />
               </span>
               <div className="min-w-0">

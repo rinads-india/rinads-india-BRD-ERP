@@ -41,14 +41,14 @@ export default async function VerificationStagePage({ params }: { params: Promis
           </div>
         </Card>
 
-        <Card className="bg-[#0B3D3A] text-[#F4EBDD]">
-          <Gauge className="size-8 text-[#B87333]" />
-          <p className="mt-5 text-sm font-bold uppercase tracking-[0.2em] text-[#F4EBDD]/58">CIBIL gauge</p>
+        <Card className="bg-[#171325] text-[#F1EEFB]">
+          <Gauge className="size-8 text-[#7C3AED]" />
+          <p className="mt-5 text-sm font-bold uppercase tracking-[0.2em] text-[#F1EEFB]/58">CIBIL gauge</p>
           <p className="mt-2 font-display text-6xl font-semibold">782</p>
           <div className="mt-5 h-3 overflow-hidden rounded-full bg-white/15">
-            <div className="h-full w-[82%] rounded-full bg-[#B87333]" />
+            <div className="h-full w-[82%] rounded-full bg-[#7C3AED]" />
           </div>
-          <p className="mt-4 text-sm leading-6 text-[#F4EBDD]/72">
+          <p className="mt-4 text-sm leading-6 text-[#F1EEFB]/72">
             Strong credit profile. Finance clearance can proceed without manual escalation.
           </p>
         </Card>
@@ -88,7 +88,7 @@ export default async function VerificationStagePage({ params }: { params: Promis
             {pipelineBooking.kycChecklist.map((item) => (
               <div key={item.label} className="flex items-center justify-between gap-3">
                 <span className="flex items-center gap-2 text-sm font-semibold">
-                  <CheckCircle2 className="size-4 text-[#B87333]" />
+                  <CheckCircle2 className="size-4 text-[#7C3AED]" />
                   {item.label}
                 </span>
                 <StatusBadge status={item.status} />
@@ -103,7 +103,7 @@ export default async function VerificationStagePage({ params }: { params: Promis
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {pipelineBooking.documentsUploaded.map((document) => (
             <div key={document} className="rounded-3xl border border-border bg-card/75 p-4">
-              <FileCheck2 className="size-5 text-[#B87333]" />
+              <FileCheck2 className="size-5 text-[#7C3AED]" />
               <p className="mt-3 text-sm font-bold">{document}</p>
             </div>
           ))}

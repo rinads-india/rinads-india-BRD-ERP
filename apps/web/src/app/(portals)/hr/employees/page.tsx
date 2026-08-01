@@ -38,7 +38,7 @@ export default function HrEmployeesPage() {
                 <td className="px-5 py-4">{employee.branch}</td>
                 <td className="px-5 py-4 text-muted-foreground">{employee.manager}</td>
                 <td className="px-5 py-4">
-                  <span className="rounded-full bg-[#B87333]/12 px-3 py-1 text-xs font-bold text-[#B87333]">
+                  <span className="rounded-full bg-[#7C3AED]/12 px-3 py-1 text-xs font-bold text-[#7C3AED]">
                     {employee.status}
                   </span>
                 </td>

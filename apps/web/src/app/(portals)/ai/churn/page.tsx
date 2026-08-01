@@ -15,20 +15,20 @@ export default function AiChurnPage() {
       />
 
       <div className="grid gap-4 md:grid-cols-3">
-        <Card className="bg-[#0B3D3A] text-[#F4EBDD]">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#F4EBDD]/58">At-risk customers</p>
+        <Card className="bg-[#171325] text-[#F1EEFB]">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#F1EEFB]/58">At-risk customers</p>
           <p className="mt-4 font-display text-4xl font-semibold">{churnRisks.length}</p>
-          <p className="mt-2 text-sm text-[#F4EBDD]/72">Seeded watch list</p>
+          <p className="mt-2 text-sm text-[#F1EEFB]/72">Seeded watch list</p>
         </Card>
         <Card>
           <p className="text-sm font-semibold text-muted-foreground">Critical risks</p>
           <p className="mt-4 font-display text-4xl font-semibold">{criticalRisks}</p>
-          <p className="mt-2 text-sm font-bold text-[#B87333]">Manager intervention</p>
+          <p className="mt-2 text-sm font-bold text-[#7C3AED]">Manager intervention</p>
         </Card>
         <Card>
           <p className="text-sm font-semibold text-muted-foreground">Average risk score</p>
           <p className="mt-4 font-display text-4xl font-semibold">{averageRisk}</p>
-          <p className="mt-2 text-sm font-bold text-[#B87333]">Across queue</p>
+          <p className="mt-2 text-sm font-bold text-[#7C3AED]">Across queue</p>
         </Card>
       </div>
 
@@ -56,7 +56,7 @@ export default function AiChurnPage() {
                   <p className="mt-1 text-xs text-muted-foreground">{risk.daysSinceService} days since service</p>
                 </td>
                 <td className="px-5 py-4">
-                  <span className="rounded-full bg-[#B87333]/12 px-3 py-1 text-xs font-bold text-[#B87333]">
+                  <span className="rounded-full bg-[#7C3AED]/12 px-3 py-1 text-xs font-bold text-[#7C3AED]">
                     {risk.riskBand} / {risk.riskScore}
                   </span>
                 </td>

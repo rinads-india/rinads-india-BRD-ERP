@@ -55,7 +55,7 @@ export default async function InvoicingStagePage({ params }: { params: Promise<{
               <tfoot className="border-t border-border bg-secondary/40">
                 <tr>
                   <td className="px-5 py-4 font-bold">Invoice total</td>
-                  <td className="px-5 py-4 text-right font-bold text-[#0B3D3A] dark:text-[#F4EBDD]">
+                  <td className="px-5 py-4 text-right font-bold text-[#171325] dark:text-[#F1EEFB]">
                     {formatINR(invoiceTotal)}
                   </td>
                 </tr>
@@ -65,11 +65,11 @@ export default async function InvoicingStagePage({ params }: { params: Promise<{
         </Card>
 
         <div className="space-y-6">
-          <Card className="bg-[#0B3D3A] text-[#F4EBDD]">
-            <ReceiptText className="size-8 text-[#B87333]" />
-            <p className="mt-5 text-sm font-bold uppercase tracking-[0.2em] text-[#F4EBDD]/58">GST totals</p>
+          <Card className="bg-[#171325] text-[#F1EEFB]">
+            <ReceiptText className="size-8 text-[#7C3AED]" />
+            <p className="mt-5 text-sm font-bold uppercase tracking-[0.2em] text-[#F1EEFB]/58">GST totals</p>
             <p className="mt-3 font-display text-4xl font-semibold">{formatINR(pipelineBooking.ledger.gst)}</p>
-            <p className="mt-2 text-sm text-[#F4EBDD]/68">TCS {formatINR(pipelineBooking.ledger.tcs)}</p>
+            <p className="mt-2 text-sm text-[#F1EEFB]/68">TCS {formatINR(pipelineBooking.ledger.tcs)}</p>
           </Card>
 
           <Card>
@@ -97,7 +97,7 @@ export default async function InvoicingStagePage({ params }: { params: Promise<{
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {['Tax invoice draft', 'Payment receipts', 'GST worksheet', 'Ledger clearance memo'].map((document) => (
               <div key={document} className="rounded-3xl border border-border bg-card/75 p-4">
-                <FileCheck2 className="size-5 text-[#B87333]" />
+                <FileCheck2 className="size-5 text-[#7C3AED]" />
                 <p className="mt-3 text-sm font-bold">{document}</p>
               </div>
             ))}
